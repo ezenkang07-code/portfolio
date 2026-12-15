@@ -1,0 +1,81 @@
+export interface FolderPalette {
+  filter: string
+  cavityTop: string
+  cavityBottom: string
+  tooltipBg: string
+  tooltipStroke: string
+}
+
+export interface HeroFolderItem {
+  id: string
+  label: string
+  positionClass: string
+  palette: FolderPalette
+  previewImages?: string[]
+}
+
+export const HERO_FOLDERS: HeroFolderItem[] = [
+  {
+    id: 'folder-1',
+    label: 'about me',
+    positionClass: 'hero-folder--1',
+    previewImages: ['/images/about-me-img.jpg'],
+    palette: {
+      filter: 'hue-rotate(175deg) saturate(1.05) brightness(1.18)',
+      cavityTop: '#C49D35',
+      cavityBottom: '#D6B046',
+      tooltipBg: '#FEF2C8',
+      tooltipStroke: '#B5891C',
+    },
+  },
+  {
+    id: 'folder-2',
+    label: 'work 01',
+    positionClass: 'hero-folder--2',
+    previewImages: ['/images/melloway01.png', '/images/melloway02.png'],
+    palette: {
+      filter: 'hue-rotate(0deg) saturate(0.88) brightness(1.08)',
+      cavityTop: '#5E96C5',
+      cavityBottom: '#70A8D6',
+      tooltipBg: '#DCEEFF',
+      tooltipStroke: '#3C7BB5',
+    },
+  },
+  {
+    id: 'folder-3',
+    label: 'work 02',
+    positionClass: 'hero-folder--3',
+    previewImages: ['/images/temenos02.jpg', '/images/temenos01.jpg'],
+    palette: {
+      filter: 'hue-rotate(-115deg) saturate(0.95) brightness(1.14)',
+      cavityTop: '#76AF4A',
+      cavityBottom: '#89C25C',
+      tooltipBg: '#E2F6D2',
+      tooltipStroke: '#55912E',
+    },
+  },
+  {
+    id: 'folder-4',
+    label: 'work 03',
+    positionClass: 'hero-folder--4',
+    palette: {
+      filter: 'hue-rotate(135deg) saturate(1.15) brightness(1.02)',
+      cavityTop: '#BC2F5A',
+      cavityBottom: '#CF3C69',
+      tooltipBg: '#FFD6E3',
+      tooltipStroke: '#C42D5C',
+    },
+  },
+  {
+    id: 'folder-5',
+    label: 'work 04',
+    positionClass: 'hero-folder--5',
+    palette: {
+      filter: 'hue-rotate(60deg) saturate(1.05) brightness(1.08)',
+      cavityTop: '#8C44C6',
+      cavityBottom: '#A056DA',
+      tooltipBg: '#EED8FF',
+      tooltipStroke: '#813AB8',
+    },
+  },
+]

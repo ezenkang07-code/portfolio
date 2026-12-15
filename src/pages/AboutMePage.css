@@ -1,0 +1,192 @@
+.about-page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1100px;
+  padding: 36px 32px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.about-page__topbar {
+  display: flex;
+  align-items: center;
+}
+
+.about-page__back {
+  background: none;
+  border: 1px solid #cccccc;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-family: 'Neujoh', sans-serif;
+  font-stretch: 75%;
+  font-size: 14px;
+  color: #111111;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.about-page__back:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  transform: translateX(-2px);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.about-col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Left Photo Frame */
+.about-photo-box {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-photo-box__frame {
+  position: relative;
+  width: 205px;
+  height: auto;
+  border: 1.2px solid #222222;
+  padding: 4px;
+  background-color: #ffffff;
+}
+
+.about-photo-box__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.about-handle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background-color: #ffffff;
+  border: 1.2px solid #222222;
+}
+
+.about-handle--tl { top: -5px; left: -5px; }
+.about-handle--tc { top: -5px; left: 50%; transform: translateX(-50%); }
+.about-handle--tr { top: -5px; right: -5px; }
+.about-handle--ml { top: 50%; left: -5px; transform: translateY(-50%); }
+.about-handle--mr { top: 50%; right: -5px; transform: translateY(-50%); }
+.about-handle--bl { bottom: -5px; left: -5px; }
+.about-handle--bc { bottom: -5px; left: 50%; transform: translateX(-50%); }
+.about-handle--br { bottom: -5px; right: -5px; }
+
+.about-handle-stem {
+  position: absolute;
+  top: 50%;
+  right: -20px;
+  width: 15px;
+  height: 1.2px;
+  background-color: #222222;
+  transform: translateY(-50%);
+}
+
+.about-handle-circle {
+  position: absolute;
+  top: 50%;
+  right: -29px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.2px solid #222222;
+  background-color: #ffffff;
+  transform: translateY(-50%);
+}
+
+.about-photo-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.about-photo-meta__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  background-color: #111111;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.about-photo-meta__text {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.35;
+}
+
+/* Right Column: Experience, Education, Skills */
+.about-col--right {
+  gap: 40px;
+}
+
+.about-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-heading {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111111;
+  letter-spacing: -0.02em;
+}
+
+.about-row-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-row-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.about-row-item__title {
+  color: #222222;
+}
+
+.about-row-item__date {
+  color: #555555;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.about-skills-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #222222;
+}
+
+@media (max-width: 820px) {
+  .about-page {
+    padding: 24px 20px 60px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}

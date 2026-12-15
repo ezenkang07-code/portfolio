@@ -2,16 +2,26 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  padding: 60px 24px 0;
+  max-width: 1400px;
+  height: calc(100vh - 60px);
+  min-height: 540px;
+  padding: 40px 24px;
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
 }
 
 .hero-section__title {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   justify-content: center;
   padding: 16px 20px;
   background-color: #f6f6f6;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-attachment: fixed;
   font-family: 'Tteoksang', sans-serif;
   font-weight: 400;
   font-size: 200px;
@@ -26,8 +36,100 @@
   will-change: transform, opacity;
 }
 
+.hero-folders {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-folder {
+  position: absolute;
+  z-index: 3;
+  pointer-events: auto;
+  background: none;
+  border: none;
+  padding: 0;
+  transform: rotate(var(--folder-rotate, 0deg));
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hero-folder__float {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  will-change: transform;
+}
+
+.hero-folder__label {
+  font-family: 'Neujoh', sans-serif;
+  font-stretch: 75%;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #333333;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.hero-folder:hover,
+.hero-folder:focus-visible {
+  transform: rotate(0deg) scale(1.04) translateY(-2px);
+  outline: none;
+}
+
+.hero-folder--1 {
+  top: 12%;
+  left: 4%;
+  --folder-rotate: -10deg;
+}
+
+.hero-folder--2 {
+  top: 8%;
+  left: 56%;
+  --folder-rotate: 6deg;
+}
+
+.hero-folder--3 {
+  top: 14%;
+  right: 4%;
+  --folder-rotate: -7deg;
+}
+
+.hero-folder--4 {
+  bottom: 10%;
+  left: 10%;
+  --folder-rotate: 8deg;
+}
+
+.hero-folder--5 {
+  bottom: 8%;
+  right: 8%;
+  --folder-rotate: -9deg;
+}
+
 @media (max-width: 768px) {
+  .hero-section {
+    height: auto;
+    min-height: 100vh;
+    padding: 80px 20px 48px;
+    gap: 28px;
+  }
+
   .hero-section__title {
     font-size: clamp(3.5rem, 18vw, 120px);
+  }
+
+  .hero-folders {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    pointer-events: auto;
+  }
+
+  .hero-folder {
+    position: static;
   }
 }

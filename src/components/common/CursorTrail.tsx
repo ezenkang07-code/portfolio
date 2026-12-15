@@ -74,7 +74,7 @@ export function CursorTrail() {
       const target = event.target as HTMLElement | null
       if (
         target?.closest(
-          '.folder-card, .site-header, .hero-section__title, .site-footer__email',
+          '.site-header, .hero-section__title, .hero-folder, .kv-email__link',
         )
       ) {
         lastPosRef.current = { x: event.clientX, y: event.clientY }
