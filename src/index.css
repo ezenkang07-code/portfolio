@@ -1,1 +1,60 @@
-/* Global styles will be added here */
+@font-face {
+  font-family: 'Tteoksang';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2610132210@font-344/font-344/떡상체.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Neujoh';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2610081905@r/r/느좋체R.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  font-stretch: 75%;
+}
+
+@font-face {
+  font-family: 'Tteoksang';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2610132210@font-344/font-344/떡상체.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Neujoh';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2610081905@r/r/느좋체B.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  font-stretch: 75%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background-color: #f6f6f6;
+  color: #111111;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (pointer: fine) {
+  html,
+  body,
+  a,
+  button,
+  [role='button'] {
+    cursor: none;
+  }
+}

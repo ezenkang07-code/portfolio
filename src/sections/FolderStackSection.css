@@ -1,0 +1,15 @@
+.folder-stack-section {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 56px 24px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.folder-stack-section__container {
+  width: 100%;
+  max-width: 1440px;
+  display: flex;
+  flex-direction: column;
+}

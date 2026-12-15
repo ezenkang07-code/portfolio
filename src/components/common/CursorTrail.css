@@ -1,0 +1,23 @@
+.cursor-trail {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cursor-trail__icon {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  user-select: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.12));
+}
+
+@media (pointer: coarse) {
+  .cursor-trail {
+    display: none;
+  }
+}
