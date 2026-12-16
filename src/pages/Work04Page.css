@@ -140,6 +140,9 @@
   max-width: var(--page-max-width);
   margin: 0 auto;
   padding: 96px var(--page-gutter);
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
 }
 
 .work04-brand-guide {
@@ -159,13 +162,19 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(40px, 5vw, 96px);
-  align-items: start;
+  align-items: stretch;
 }
 
 .work04-brand-guide__left {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 72px;
+}
+
+.work04-brand-guide__right {
+  display: flex;
+  flex-direction: column;
 }
 
 .work04-brand-block {
@@ -217,7 +226,7 @@
 }
 
 .work04-values__caption {
-  margin: 4px auto 0;
+  margin: 0 auto;
   text-align: center;
   font-size: 13.5px;
   line-height: 1.75;
@@ -225,18 +234,108 @@
   word-break: keep-all;
 }
 
-.work04-logo-slot {
-  min-height: 220px;
+.work04-brand-block--logo {
+  flex: 1;
+}
+
+.work04-logo-showcase {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.work04-logo-showcase__svg {
+  display: block;
+  width: min(640px, 100%);
+  height: auto;
+  margin: auto 0;
+}
+
+.work04-logo-dashed-accent {
+  stroke: #7ed3fc;
+  stroke-width: 2.2;
+  stroke-dasharray: 8 7;
+  stroke-linecap: round;
+}
+
+.work04-logo-grid-line {
+  stroke: rgba(148, 163, 184, 0.45);
+  stroke-width: 2.8;
+  stroke-dasharray: 8 6;
+}
+
+.work04-logo-showcase__caption {
+  margin: 0 auto;
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #e2e8f0;
+  word-break: keep-all;
+}
+
+.work04-color-graphic {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.work04-color-graphic__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 5vw, 96px);
+  align-items: start;
+}
+
+.work04-color-layout {
+  width: 100%;
+  max-width: 344px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.work04-color-swatch {
+  grid-column: 1;
+  width: 100%;
+}
+
+.work04-color-swatch__fill {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.work04-graphic-box {
+  grid-column: 2;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.work04-logo__img {
+.work04-graphic-box__img {
   display: block;
-  width: clamp(200px, 18vw, 320px);
-  height: auto;
+  object-fit: contain;
   user-select: none;
+}
+
+.work04-graphic-box--primary .work04-graphic-box__img {
+  width: 88%;
+  height: 88%;
+}
+
+.work04-graphic-box--secondary .work04-graphic-box__img {
+  width: 54%;
+  height: 54%;
+}
+
+.work04-color-graphic__right {
+  min-height: 220px;
 }
 
 @media (max-width: 820px) {
@@ -249,6 +348,11 @@
   }
 
   .work04-brand-guide__grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .work04-color-graphic__grid {
     grid-template-columns: 1fr;
     gap: 48px;
   }

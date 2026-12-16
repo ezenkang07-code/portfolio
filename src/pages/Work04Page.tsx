@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import gsap from 'gsap'
 import './Work04Page.css'
 
@@ -6,10 +6,29 @@ interface Work04PageProps {
   onBack: () => void
 }
 
+const RITU_LOGO_PATH =
+  'M0 0H116.455C134.033 0 149.268 1.85547 162.158 5.56641C175.049 9.17969 185.742 14.4531 194.238 21.3867C202.734 28.3203 209.033 36.7676 213.135 46.7285C217.334 56.6895 219.434 67.9688 219.434 80.5664C219.434 89.0625 218.408 97.168 216.357 104.883C214.307 112.5 211.133 119.531 206.836 125.977C202.637 132.422 197.314 138.184 190.869 143.262C184.424 148.242 176.855 152.393 168.164 155.713L217.969 228.955H161.133L118.066 163.916H116.748L46.4355 163.77V228.955H0V0ZM117.627 123.633C126.416 123.633 134.082 122.607 140.625 120.557C147.266 118.506 152.783 115.625 157.178 111.914C161.67 108.203 164.99 103.711 167.139 98.4375C169.385 93.0664 170.508 87.1094 170.508 80.5664C170.508 67.7734 166.113 57.9102 157.324 50.9766C148.535 43.9453 135.303 40.4297 117.627 40.4297H46.4355V123.633H117.627ZM268.652 0H315.381V228.955H268.652V0ZM443.701 40.7227H359.18V0H574.658V40.7227H490.137V228.955H443.701V40.7227ZM615.674 0H662.109V126.123C662.109 136.475 663.525 145.703 666.357 153.809C669.189 161.816 673.389 168.604 678.955 174.17C684.619 179.736 691.602 183.984 699.902 186.914C708.203 189.746 717.871 191.162 728.906 191.162C739.844 191.162 749.463 189.746 757.764 186.914C766.162 183.984 773.145 179.736 778.711 174.17C784.375 168.604 788.623 161.816 791.455 153.809C794.287 145.703 795.703 136.475 795.703 126.123V0H842.139V131.689C842.139 146.729 839.6 160.4 834.521 172.705C829.443 185.01 822.07 195.557 812.402 204.346C802.734 213.135 790.869 219.922 776.807 224.707C762.842 229.492 746.875 231.885 728.906 231.885C710.938 231.885 694.922 229.492 680.859 224.707C666.895 219.922 655.078 213.135 645.41 204.346C635.742 195.557 628.369 185.01 623.291 172.705C618.213 160.4 615.674 146.729 615.674 131.689V0Z'
+
 const BRAND_VALUES = ['IN-HOUSE CRAFT', 'DAILY RITUAL', 'HONEST STANDARD']
+
+const BRAND_COLORS = ['#7DD3FC', '#38BDF8', '#0284C7']
+
+const BRAND_GRAPHICS = [
+  {
+    src: '/icon/ritu-icon01.svg',
+    alt: 'RITU Probiotic Capsules Motif',
+    sizeClass: 'work04-graphic-box--primary',
+  },
+  {
+    src: '/icon/ritu-icon02.svg',
+    alt: 'RITU Moisture Sphere Motif',
+    sizeClass: 'work04-graphic-box--secondary',
+  },
+]
 
 export function Work04Page({ onBack }: Work04PageProps) {
   const heroImgRef = useRef<HTMLImageElement>(null)
+  const logoZoomClipId = useId()
 
   useEffect(() => {
     const imgEl = heroImgRef.current
@@ -117,18 +136,136 @@ export function Work04Page({ onBack }: Work04PageProps) {
               </div>
 
               <div className="work04-brand-guide__right">
-                <div className="work04-brand-block">
+                <div className="work04-brand-block work04-brand-block--logo">
                   <h3 className="work04-brand-block__label">Logo</h3>
-                  <div className="work04-logo-slot">
-                    <img
-                      src="/icon/RITU.svg"
-                      alt="RITU Logo"
-                      className="work04-logo__img"
-                      draggable={false}
-                    />
+                  <div className="work04-logo-showcase">
+                    <svg
+                      className="work04-logo-showcase__svg"
+                      viewBox="0 0 860 485"
+                      fill="none"
+                      aria-label="RITU Logo Design"
+                    >
+                      <defs>
+                        <clipPath id={logoZoomClipId}>
+                          <circle cx="696" cy="345" r="110" />
+                        </clipPath>
+                      </defs>
+
+                      {/* Main wordmark */}
+                      <g transform="translate(219.25 20) scale(0.5)">
+                        <path d={RITU_LOGO_PATH} fill="#F0F9FF" />
+                      </g>
+
+                      {/* Dashed highlight circle on U and diagonal connector */}
+                      <circle
+                        cx="601.25"
+                        cy="105"
+                        r="42"
+                        className="work04-logo-dashed-accent"
+                      />
+                      <line
+                        x1="616.7"
+                        y1="144.1"
+                        x2="655.6"
+                        y2="242.7"
+                        className="work04-logo-dashed-accent"
+                      />
+
+                      {/* Gridded wordmark */}
+                      <g transform="translate(46 293) scale(0.45)">
+                        <line x1="-24" y1="0" x2="866" y2="0" className="work04-logo-grid-line" />
+                        <line x1="-24" y1="40.7" x2="866" y2="40.7" className="work04-logo-grid-line" />
+                        <line x1="-24" y1="123.6" x2="866" y2="123.6" className="work04-logo-grid-line" />
+                        <line x1="-24" y1="163.8" x2="866" y2="163.8" className="work04-logo-grid-line" />
+                        <line x1="-24" y1="231.9" x2="866" y2="231.9" className="work04-logo-grid-line" />
+
+                        <line x1="0" y1="-24" x2="0" y2="256" className="work04-logo-grid-line" />
+                        <line x1="46.4" y1="-24" x2="46.4" y2="256" className="work04-logo-grid-line" />
+                        <line x1="219.4" y1="-24" x2="219.4" y2="256" className="work04-logo-grid-line" />
+                        <line x1="268.7" y1="-24" x2="268.7" y2="256" className="work04-logo-grid-line" />
+                        <line x1="315.4" y1="-24" x2="315.4" y2="256" className="work04-logo-grid-line" />
+                        <line x1="359.2" y1="-24" x2="359.2" y2="256" className="work04-logo-grid-line" />
+                        <line x1="443.7" y1="-24" x2="443.7" y2="256" className="work04-logo-grid-line" />
+                        <line x1="490.1" y1="-24" x2="490.1" y2="256" className="work04-logo-grid-line" />
+                        <line x1="574.7" y1="-24" x2="574.7" y2="256" className="work04-logo-grid-line" />
+                        <line x1="615.7" y1="-24" x2="615.7" y2="256" className="work04-logo-grid-line" />
+                        <line x1="662.1" y1="-24" x2="662.1" y2="256" className="work04-logo-grid-line" />
+                        <line x1="795.7" y1="-24" x2="795.7" y2="256" className="work04-logo-grid-line" />
+                        <line x1="842.1" y1="-24" x2="842.1" y2="256" className="work04-logo-grid-line" />
+
+                        <path d={RITU_LOGO_PATH} fill="#F0F9FF" fillOpacity="0.38" />
+                      </g>
+
+                      {/* Zoomed curve detail */}
+                      <g clipPath={`url(#${logoZoomClipId})`}>
+                        <g transform="translate(-400.2 93.7) scale(1.42)">
+                          <path d={RITU_LOGO_PATH} fill="#F0F9FF" />
+                        </g>
+                      </g>
+                      <circle
+                        cx="696"
+                        cy="345"
+                        r="110"
+                        className="work04-logo-dashed-accent"
+                      />
+                    </svg>
+
+                    <p className="work04-logo-showcase__caption">
+                      정돈된 비례와 부드러운 곡선의 균형으로 리추만의 담백한
+                      정체성을 표현한 로고디자인
+                    </p>
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <div className="work04-color-graphic">
+            <h2 className="work04-brand-guide__heading">BRAND GUIDE</h2>
+
+            <div className="work04-color-graphic__grid">
+              <div className="work04-brand-block">
+                <h3 className="work04-brand-block__label">
+                  Brand Color &amp; Graphic
+                </h3>
+
+                <div
+                  className="work04-color-layout"
+                  aria-label="Brand Color Palette"
+                >
+                  {BRAND_COLORS.map((hex) => (
+                    <div
+                      key={hex}
+                      className="work04-color-swatch"
+                      title={`#F0F9FF → ${hex}`}
+                    >
+                      <span
+                        className="work04-color-swatch__fill"
+                        style={{
+                          background: `linear-gradient(180deg, #F0F9FF 0%, ${hex} 58%, ${hex} 100%)`,
+                        }}
+                      />
+                    </div>
+                  ))}
+
+                  {BRAND_GRAPHICS.map((graphic, index) => (
+                    <div
+                      key={graphic.src}
+                      className={`work04-graphic-box ${graphic.sizeClass}`}
+                      style={{ gridRow: index + 1 }}
+                    >
+                      <img
+                        src={graphic.src}
+                        alt={graphic.alt}
+                        className="work04-graphic-box__img"
+                        draggable={false}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="work04-color-graphic__right" />
             </div>
           </div>
         </div>
