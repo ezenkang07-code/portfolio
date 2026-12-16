@@ -8,6 +8,7 @@ import { HERO_FOLDERS } from './data/heroFolders'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { AboutMePage } from './pages/AboutMePage'
 import { FolderDetailPage } from './pages/FolderDetailPage'
+import { Work04Page } from './pages/Work04Page'
 import { HeroSection } from './sections/HeroSection'
 import { KvEmailSection } from './sections/KvEmailSection'
 
@@ -17,6 +18,14 @@ function App() {
   const pageRef = useRef<HTMLDivElement>(null)
 
   const activeFolder = HERO_FOLDERS.find((item) => item.id === activeFolderId)
+  const isWork04 = activeFolder?.id === 'folder-5'
+
+  useEffect(() => {
+    document.body.classList.toggle('is-work-04', isWork04)
+    return () => {
+      document.body.classList.remove('is-work-04')
+    }
+  }, [isWork04])
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
@@ -42,7 +51,7 @@ function App() {
   }, [activeFolderId])
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell${isWork04 ? ' app-shell--work-04' : ''}`}>
       {!activeFolder && <CursorTrail />}
       <CustomCursor />
       <Header
@@ -57,6 +66,8 @@ function App() {
         >
           {activeFolder?.id === 'folder-1' ? (
             <AboutMePage onBack={() => setActiveFolderId(null)} />
+          ) : isWork04 ? (
+            <Work04Page onBack={() => setActiveFolderId(null)} />
           ) : activeFolder ? (
             <FolderDetailPage
               folder={activeFolder}

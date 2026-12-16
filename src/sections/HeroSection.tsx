@@ -134,6 +134,11 @@ export function HeroSection({ onSelectFolder }: HeroSectionProps) {
     })
   }
 
+  const handleScrollDown = () => {
+    const emailSection = document.querySelector('.kv-email')
+    emailSection?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
     <section ref={sectionRef} className="hero-section" aria-label="Portfolio Title">
       <h2 className="hero-section__title" aria-label="Portfolio">
@@ -171,6 +176,31 @@ export function HeroSection({ onSelectFolder }: HeroSectionProps) {
           </button>
         ))}
       </div>
+
+      <button
+        type="button"
+        className="hero-scroll"
+        aria-label="Scroll down"
+        onClick={handleScrollDown}
+      >
+        <span className="hero-scroll__label">Scroll down</span>
+        <svg
+          className="hero-scroll__icon"
+          width="14"
+          height="14"
+          viewBox="0 0 14 14"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M7 2.5V11.5M7 11.5L3.25 7.75M7 11.5L10.75 7.75"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
     </section>
   )
 }
