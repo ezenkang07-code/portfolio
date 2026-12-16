@@ -32,94 +32,112 @@ export function AboutMePage({ onBack }: AboutMePageProps) {
         </button>
       </div>
 
-      <div className="about-grid">
-        {/* Left Column: Photo Frame + Meta */}
-        <div className="about-col about-col--left">
-          <div className="about-photo-box">
-            <div className="about-photo-box__frame">
-              <img
-                src="/images/about-me-img.jpg"
-                alt="Jiyoon profile"
-                className="about-photo-box__img"
-                draggable={false}
-              />
-              {/* 8 selection handles */}
-              <span className="about-handle about-handle--tl" />
-              <span className="about-handle about-handle--tc" />
-              <span className="about-handle about-handle--tr" />
-              <span className="about-handle about-handle--ml" />
-              <span className="about-handle about-handle--mr" />
-              <span className="about-handle about-handle--bl" />
-              <span className="about-handle about-handle--bc" />
-              <span className="about-handle about-handle--br" />
-              {/* Right connector handle */}
-              <span className="about-handle-stem" />
-              <span className="about-handle-circle" />
-            </div>
-
-            <div className="about-photo-meta">
-              <span className="about-photo-meta__badge">2007.03.20</span>
-              <div className="about-photo-meta__text">
-                <p>
-                  <strong>단순한 시선</strong>을 넘어 <strong>기억</strong>으로 남기는 디자이너{' '}
-                  <strong>강지윤</strong>입니다.
-                </p>
-              </div>
-            </div>
-
-            <dl className="about-contact">
-              <div className="about-contact__row">
-                <dt className="about-contact__label">Call</dt>
-                <dd className="about-contact__value">
-                  <a href="tel:01056186545" className="about-contact__link">
-                    010 5618 6545
-                  </a>
-                </dd>
-              </div>
-              <div className="about-contact__row">
-                <dt className="about-contact__label">Email</dt>
-                <dd className="about-contact__value">
-                  <a href="mailto:ezenkang07@gmail.com" className="about-contact__link">
-                    ezenkang07@gmail.com
-                  </a>
-                </dd>
-              </div>
-            </dl>
-          </div>
+      <div className="about-bento">
+        {/* Row 1: Editorial Top Strip */}
+        <div className="about-cell about-cell--top-left about-line-bottom about-line-right">
+          <span className="about-strip-label">KANG JIYOON</span>
         </div>
 
-        {/* Right Column: Experience, Education, Skills */}
-        <div className="about-col about-col--right">
-          <div className="about-section">
-            <h3 className="about-heading">Experience</h3>
-            <ul className="about-row-list">
-              {EXPERIENCES.map((item) => (
-                <li key={item.id} className="about-row-item">
-                  <span className="about-row-item__title">{item.title}</span>
-                  <span className="about-row-item__date">{item.date}</span>
-                </li>
-              ))}
-            </ul>
+        <div
+          className="about-cell about-cell--top-mid about-line-bottom about-line-right"
+          aria-hidden="true"
+        />
+
+        <div className="about-cell about-cell--top-right about-line-bottom">
+          <span className="about-strip-label">DESIGN PORTFOLIO</span>
+        </div>
+
+        {/* Left Column Rows 2-3: Portrait */}
+        <div className="about-cell about-cell--photo about-line-bottom about-line-right">
+          <img
+            src="/images/about-me-img.jpg"
+            alt="강지윤 프로필 사진"
+            className="about-photo-box__img"
+            draggable={false}
+          />
+        </div>
+
+        {/* Right Row 2 (Cols 2-3): Profile */}
+        <div className="about-cell about-cell--profile">
+          <h1 className="about-profile-heading">Profile</h1>
+          <p className="about-profile-copy">
+            <strong>단순한 시선</strong>을 넘어 <strong>기억</strong>으로 남기는 디자이너{' '}
+            <strong>강지윤</strong>입니다.
+          </p>
+        </div>
+
+        {/* Right Row 3 Col 2: Character */}
+        <div className="about-cell about-cell--character about-line-top about-line-bottom about-line-right">
+          <h2 className="about-section-heading">Character</h2>
+          <p className="about-body-copy">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit
+            <br />
+            Sed do eiusmod tempor incididunt ut labore et dolore
+          </p>
+        </div>
+
+        {/* Right Row 3 Col 3: Experience */}
+        <div className="about-cell about-cell--experience about-line-top about-line-bottom">
+          <h2 className="about-section-heading">Experience</h2>
+          <ul className="about-timeline-list">
+            {EXPERIENCES.map((item) => (
+              <li key={item.id} className="about-timeline-item">
+                <span className="about-timeline-item__date">{item.date}</span>
+                <span className="about-timeline-item__title">{item.title}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Bottom Row Col 1: Name, Birth, Contact */}
+        <div className="about-cell about-cell--identity about-line-right">
+          <div className="about-identity-header">
+            <span className="about-identity-name">강지윤</span>
+            <span className="about-identity-birth">2007. 03. 20</span>
           </div>
 
-          <div className="about-section">
-            <h3 className="about-heading">Education</h3>
-            <ul className="about-row-list">
-              {EDUCATIONS.map((item) => (
-                <li key={item.id} className="about-row-item">
-                  <span className="about-row-item__title">{item.title}</span>
-                  <span className="about-row-item__date">{item.date}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <dl className="about-contact">
+            <div className="about-contact__row">
+              <dt className="about-contact__label">Phone.</dt>
+              <dd className="about-contact__value">
+                <a href="tel:01056186545" className="about-contact__link">
+                  010 5618 6545
+                </a>
+              </dd>
+            </div>
+            <div className="about-contact__row">
+              <dt className="about-contact__label">Email.</dt>
+              <dd className="about-contact__value">
+                <a
+                  href="mailto:ezenkang07@gmail.com"
+                  className="about-contact__link"
+                >
+                  ezenkang07@gmail.com
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
 
-          <div className="about-section">
-            <h3 className="about-heading">Skills</h3>
-            <p className="about-skills-text">
-              Lorem, Ipsum, Dolor, Sit, Amet, Consectetur
-            </p>
-          </div>
+        {/* Bottom Row Col 2: Tools */}
+        <div className="about-cell about-cell--tools about-line-right">
+          <h2 className="about-section-heading">Tools</h2>
+          <p className="about-body-copy">
+            Lorem, Ipsum, Dolor, Sit, Amet, Consectetur
+          </p>
+        </div>
+
+        {/* Bottom Row Col 3: Education */}
+        <div className="about-cell about-cell--education">
+          <h2 className="about-section-heading">Education</h2>
+          <ul className="about-timeline-list">
+            {EDUCATIONS.map((item) => (
+              <li key={item.id} className="about-timeline-item">
+                <span className="about-timeline-item__date">{item.date}</span>
+                <span className="about-timeline-item__title">{item.title}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

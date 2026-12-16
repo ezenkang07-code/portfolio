@@ -26,9 +26,12 @@ const BRAND_GRAPHICS = [
   },
 ]
 
+const PRETENDARD_WEIGHTS = [400, 500, 600, 700, 800]
+
 export function Work04Page({ onBack }: Work04PageProps) {
   const heroImgRef = useRef<HTMLImageElement>(null)
   const logoZoomClipId = useId()
+  const storyRingPathId = useId()
 
   useEffect(() => {
     const imgEl = heroImgRef.current
@@ -263,10 +266,203 @@ export function Work04Page({ onBack }: Work04PageProps) {
                     </div>
                   ))}
                 </div>
+
+                <p className="work04-color-graphic__caption">
+                  아침의 맑은 공기와 차분한 리듬에서 영감을 얻은 컬러 팔레트를
+                  적용했습니다.
+                  <br />
+                  은은하게 이어지는 색감과 정돈된 그래픽 모티프로
+                  <br />
+                  리추만의 신뢰감과 감각적인 무드를 담았습니다.
+                </p>
               </div>
 
-              <div className="work04-color-graphic__right" />
+              <div className="work04-color-graphic__right">
+                <div className="work04-brand-block">
+                  <h3 className="work04-brand-block__label">Typography</h3>
+
+                  <div className="work04-typo-list">
+                    <div className="work04-typo-group">
+                      <p className="work04-typo-sample work04-typo-sample--krona">
+                        A calm morning ritual for a brighter day
+                      </p>
+                      <div className="work04-typo-meta">
+                        <span className="work04-typo-meta__role">
+                          브랜드 영문 폰트
+                        </span>
+                        <span className="work04-typo-meta__name">Krona One</span>
+                      </div>
+                    </div>
+
+                    <div className="work04-typo-group">
+                      <p className="work04-typo-sample work04-typo-sample--point">
+                        A calm morning ritual for a brighter day
+                        <br />
+                        더 맑은 하루를 여는 차분한 아침 루틴
+                      </p>
+                      <div className="work04-typo-meta">
+                        <span className="work04-typo-meta__role">
+                          포인트 폰트
+                        </span>
+                        <span className="work04-typo-meta__name">
+                          GangwonEduSaeeum
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="work04-typo-group work04-typo-group--ko">
+                      <ul
+                        className="work04-typo-weights"
+                        aria-label="Pretendard Font Weights"
+                      >
+                        {PRETENDARD_WEIGHTS.map((weight) => (
+                          <li
+                            key={weight}
+                            className="work04-typo-sample work04-typo-sample--ko"
+                            style={{ fontWeight: weight }}
+                          >
+                            더 맑은 하루를 여는 차분한 아침 루틴
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="work04-typo-meta">
+                        <span className="work04-typo-meta__role">한글 폰트</span>
+                        <span className="work04-typo-meta__name">Pretendard</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="work04-story" aria-label="Brand Story">
+        <div className="work04-story__left">
+          <div className="work04-story__content">
+            <h2 className="work04-story__heading">BRAND STORY</h2>
+
+            <div className="work04-story__body">
+              <div className="work04-story__lang work04-story__lang--ko">
+                <p className="work04-story__stanza">
+                  어쩌면 우린,
+                  <br />
+                  매일 입에 넣고 마주하는 것들의 기준을 쉽게 넘기고 있을지 모릅니다.
+                </p>
+                <p className="work04-story__stanza">
+                  리추는 기획부터 국내 자체 제작까지 직접 챙기며
+                  <br />
+                  눈앞의 화려함보다 본질과 완성도에 집중해
+                  <br />
+                  믿고 이어갈 수 있는 아침 습관을 만드는 브랜드입니다.
+                </p>
+                <p className="work04-story__stanza">
+                  보이지 않는 곳까지 정직하게 다듬어진 기준이
+                  <br />
+                  당신의 하루를 단단하게 지탱하길 바랍니다.
+                </p>
+              </div>
+
+              <div className="work04-story__lang work04-story__lang--en">
+                <p className="work04-story__stanza">
+                  Maybe we are,
+                  <br />
+                  Easily passing by the standards of what we take in every day.
+                </p>
+                <p className="work04-story__stanza">
+                  RITU is a brand that builds trustworthy morning habits,
+                  <br />
+                  Taking charge from planning to domestic in-house production
+                  <br />
+                  And focusing on essence and completeness over showiness.
+                </p>
+                <p className="work04-story__stanza">
+                  I hope standards shaped honestly even where unseen
+                  <br />
+                  Firmly support your day.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="work04-story__right">
+          <svg
+            className="work04-story__ring-svg"
+            viewBox="0 0 420 420"
+            aria-label="A calm morning ritual for a brighter day"
+          >
+            <defs>
+              <path
+                id={storyRingPathId}
+                d="M 210 58 A 152 152 0 1 1 209.9 58"
+              />
+            </defs>
+            <text className="work04-story__ring-text">
+              <textPath
+                href={`#${storyRingPathId}`}
+                textLength="885"
+                lengthAdjust="spacing"
+              >
+                A calm morning ritual for a brighter day
+              </textPath>
+            </text>
+          </svg>
+        </div>
+      </section>
+
+      <section className="work04-package" aria-label="Package Design">
+        <div className="work04-package__inner">
+          <div className="work04-package__header">
+            <h2 className="work04-package__heading">PACKAGE DESIGN</h2>
+            <p className="work04-package__desc">
+              리추가 추구하는 담백하고 정돈된 기준을 담은 패키지 디자인입니다.
+              <br />
+              군더더기 없는 레이아웃과 절제된 컬러 배색을 중심으로 설계했으며,
+              <br />
+              매일 아침 마주하는 순간에도 부담 없이 스며들도록
+              <br />
+              일관된 브랜드 무드와 실용적인 가독성을 함께 담아냈습니다.
+            </p>
+          </div>
+
+          <div className="work04-package__grid">
+            <figure className="work04-package__card work04-package__card--mood">
+              <img
+                src="/images/ritu-bg-img01.jpg"
+                alt="RITU In-House Craft"
+                className="work04-package__bg-img"
+                draggable={false}
+              />
+              <span className="work04-package__scrim" aria-hidden="true" />
+              <figcaption className="work04-package__label">
+                in-house craft
+              </figcaption>
+            </figure>
+
+            <div className="work04-package__card work04-package__card--product">
+              <img
+                src="/images/ritu-center.jpg"
+                alt="RITU 생유산균 데일리 프로바이오틱스 패키지"
+                className="work04-package__product-img"
+                draggable={false}
+              />
+            </div>
+
+            <figure className="work04-package__card work04-package__card--mood work04-package__card--lab">
+              <img
+                src="/images/ritu-bg-img02.jpg"
+                alt="RITU Honest Standard"
+                className="work04-package__bg-img"
+                draggable={false}
+              />
+              <span className="work04-package__scrim" aria-hidden="true" />
+              <figcaption className="work04-package__label">
+                honest standard
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>

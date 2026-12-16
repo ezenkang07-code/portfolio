@@ -7,11 +7,11 @@ interface HeaderProps {
   onSelectFolder: (folderId: string | null) => void
 }
 
-type GlassTheme = 'light' | 'sky' | 'dark'
+type GlassTheme = 'light' | 'sky' | 'dark' | 'ice'
 
 export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
   const [isHidden, setIsHidden] = useState(false)
-  const [isOverDarkSection, setIsOverDarkSection] = useState(false)
+  const [work04Section, setWork04Section] = useState<GlassTheme>('sky')
   const headerRef = useRef<HTMLElement>(null)
   const lastScrollYRef = useRef(0)
   const isKv = activeFolderId === null
@@ -22,12 +22,25 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
     const updateGlassContext = () => {
       const darkSection = document.querySelector<HTMLElement>('.work04-detail')
       if (!darkSection) {
-        setIsOverDarkSection(false)
+        setWork04Section('sky')
         return
       }
       const headerHeight = headerRef.current?.offsetHeight ?? 60
+      const probeY = headerHeight * 0.5
       const rect = darkSection.getBoundingClientRect()
-      setIsOverDarkSection(rect.top <= headerHeight * 0.5)
+      const packageSection =
+        document.querySelector<HTMLElement>('.work04-package')
+      const packageRect = packageSection?.getBoundingClientRect()
+
+      if (rect.top <= probeY && rect.bottom > probeY) {
+        setWork04Section('dark')
+      } else if (packageRect && packageRect.top <= probeY) {
+        setWork04Section('sky')
+      } else if (rect.bottom <= probeY) {
+        setWork04Section('ice')
+      } else {
+        setWork04Section('sky')
+      }
     }
 
     const handleScroll = () => {
@@ -58,11 +71,8 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
     }
   }, [isKv, activeFolderId])
 
-  const glassTheme: GlassTheme = isOverDarkSection
-    ? 'dark'
-    : activeFolderId === 'folder-5'
-      ? 'sky'
-      : 'light'
+  const glassTheme: GlassTheme =
+    activeFolderId === 'folder-5' ? work04Section : 'light'
 
   return (
     <header

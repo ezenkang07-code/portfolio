@@ -36,6 +36,10 @@
   background-color: rgba(126, 211, 252, 0.45);
 }
 
+.site-header--glass-ice {
+  background-color: rgba(240, 249, 255, 0.62);
+}
+
 .site-header--glass-dark {
   background-color: rgba(30, 41, 59, 0.68);
 }
