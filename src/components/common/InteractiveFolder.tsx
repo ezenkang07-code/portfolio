@@ -6,15 +6,24 @@ interface InteractiveFolderProps {
   previewImages?: string[]
 }
 
+function getPreviewLayoutClass(count: number, index: number): string {
+  if (count === 1) return 'interactive-folder__paper--single'
+  if (count >= 3) {
+    return `interactive-folder__paper--trio interactive-folder__paper--trio-${index}`
+  }
+  return `interactive-folder__paper--pair-${index}`
+}
+
 export function InteractiveFolder({
   palette,
   previewImages,
 }: InteractiveFolderProps) {
   const hasPreviews = Boolean(previewImages && previewImages.length > 0)
+  const isTrio = (previewImages?.length ?? 0) >= 3
 
   return (
     <span
-      className="interactive-folder"
+      className={`interactive-folder${isTrio ? ' interactive-folder--trio' : ''}`}
       aria-hidden="true"
       style={{
         ['--folder-filter' as string]: palette.filter,
@@ -36,10 +45,7 @@ export function InteractiveFolder({
       {/* Middle layer: white file or preview photo cards tucked inside */}
       {hasPreviews ? (
         previewImages!.map((src, index) => {
-          const layoutClass =
-            previewImages!.length === 1
-              ? 'interactive-folder__paper--single'
-              : `interactive-folder__paper--pair-${index}`
+          const layoutClass = getPreviewLayoutClass(previewImages!.length, index)
 
           return (
             <span

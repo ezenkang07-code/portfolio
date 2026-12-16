@@ -45,7 +45,7 @@ export const HERO_FOLDERS: HeroFolderItem[] = [
     id: 'folder-3',
     label: 'work 02',
     positionClass: 'hero-folder--3',
-    previewImages: ['/images/temenos02.jpg', '/images/temenos01.jpg'],
+    previewImages: ['/images/valley-slide-3.jpg', '/images/temenos01.jpg'],
     palette: {
       filter: 'hue-rotate(-115deg) saturate(0.95) brightness(1.14)',
       cavityTop: '#76AF4A',
@@ -58,6 +58,11 @@ export const HERO_FOLDERS: HeroFolderItem[] = [
     id: 'folder-4',
     label: 'work 03',
     positionClass: 'hero-folder--4',
+    previewImages: [
+      '/images/beer-apple.png',
+      '/images/beer-berry.png',
+      '/images/beer-lemon.png',
+    ],
     palette: {
       filter: 'hue-rotate(135deg) saturate(1.15) brightness(1.02)',
       cavityTop: '#BC2F5A',
@@ -70,6 +75,7 @@ export const HERO_FOLDERS: HeroFolderItem[] = [
     id: 'folder-5',
     label: 'work 04',
     positionClass: 'hero-folder--5',
+    previewImages: ['/images/probiotics.png', '/images/stick.png'],
     palette: {
       filter: 'hue-rotate(60deg) saturate(1.05) brightness(1.08)',
       cavityTop: '#8C44C6',

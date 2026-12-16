@@ -52,6 +52,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+::selection {
+  background-color: #F66692;
+  color: #111111;
+}
+
 .app-shell {
   min-height: 100vh;
   display: flex;

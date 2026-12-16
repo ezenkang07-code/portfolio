@@ -7,6 +7,18 @@
   filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.1));
 }
 
+.interactive-folder--trio,
+.hero-folder--2 .interactive-folder,
+.hero-folder--5 .interactive-folder {
+  filter: none;
+}
+
+.interactive-folder--trio .interactive-folder__back,
+.hero-folder--2 .interactive-folder__back,
+.hero-folder--5 .interactive-folder__back {
+  filter: var(--folder-filter) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.1));
+}
+
 .interactive-folder__back {
   position: absolute;
   inset: 0;
@@ -56,7 +68,7 @@
   z-index: 3;
   padding: 0;
   background-color: transparent;
-  border-radius: 8px;
+  border-radius: 6px;
   overflow: hidden;
   opacity: 1;
   transition:
@@ -82,11 +94,91 @@
   transform: translate(0, 4px) rotate(5deg) scale(0.95);
 }
 
+.hero-folder--3 .interactive-folder__paper--pair-0 {
+  width: 68%;
+  left: 6%;
+  right: auto;
+  top: -8%;
+  transform: translate(0, 0) rotate(-4deg) scale(1);
+}
+
+.hero-folder--3 .interactive-folder__paper--pair-1 {
+  width: 48%;
+  left: auto;
+  right: 6%;
+  top: -5%;
+  transform: translate(0, 0) rotate(6deg) scale(1);
+}
+
+.hero-folder--5 .interactive-folder__paper--preview {
+  width: auto;
+  height: 76%;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.hero-folder--5 .interactive-folder__preview {
+  width: auto;
+  height: 100%;
+  border-radius: 0;
+}
+
+.hero-folder--5 .interactive-folder__paper--pair-0 {
+  left: 14%;
+  right: auto;
+  top: -3%;
+  transform: translate(0, 0) rotate(-6deg) scale(1);
+}
+
+.hero-folder--5 .interactive-folder__paper--pair-1 {
+  left: auto;
+  right: 22%;
+  top: -5%;
+  transform: translate(0, 0) rotate(8deg) scale(1);
+}
+
+.interactive-folder__paper--trio {
+  width: auto;
+  height: 82%;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.interactive-folder__paper--trio .interactive-folder__preview {
+  width: auto;
+  height: 100%;
+  border-radius: 0;
+}
+
+.interactive-folder__paper--trio-0 {
+  left: 17%;
+  right: auto;
+  top: -4%;
+  transform: translate(0, 0) rotate(-7deg) scale(1);
+}
+
+.interactive-folder__paper--trio-1 {
+  left: 50%;
+  right: auto;
+  top: -7%;
+  transform: translate(-50%, 0) rotate(0deg) scale(1);
+}
+
+.interactive-folder__paper--trio-2 {
+  left: auto;
+  right: 17%;
+  top: -4%;
+  transform: translate(0, 0) rotate(7deg) scale(1);
+}
+
 .interactive-folder__preview {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: 6px;
   user-select: none;
 }
 
@@ -148,6 +240,61 @@
   z-index: 6;
   transform: translate(22px, -32px) rotate(14deg) scale(1.18);
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+}
+
+.hero-folder--2 .interactive-folder__paper--preview,
+.hero-folder--2:hover .interactive-folder__paper--pair-0,
+.hero-folder--2:focus-visible .interactive-folder__paper--pair-0,
+.hero-folder--2:hover .interactive-folder__paper--pair-1,
+.hero-folder--2:focus-visible .interactive-folder__paper--pair-1 {
+  box-shadow: none;
+}
+
+.hero-folder--3:hover .interactive-folder__paper--pair-0,
+.hero-folder--3:focus-visible .interactive-folder__paper--pair-0 {
+  z-index: 6;
+  transform: translate(-42px, -44px) rotate(-10deg) scale(1.38);
+}
+
+.hero-folder--3:hover .interactive-folder__paper--pair-1,
+.hero-folder--3:focus-visible .interactive-folder__paper--pair-1 {
+  z-index: 7;
+  transform: translate(18px, -58px) rotate(12deg) scale(1.24);
+}
+
+.hero-folder--5:hover .interactive-folder__paper--pair-0,
+.hero-folder--5:focus-visible .interactive-folder__paper--pair-0 {
+  z-index: 6;
+  transform: translate(-36px, -84px) rotate(-14deg) scale(1.18);
+  box-shadow: none;
+}
+
+.hero-folder--5:hover .interactive-folder__paper--pair-1,
+.hero-folder--5:focus-visible .interactive-folder__paper--pair-1 {
+  z-index: 6;
+  transform: translate(18px, -82px) rotate(18deg) scale(1.18);
+  box-shadow: none;
+}
+
+.hero-folder:hover .interactive-folder__paper--trio-0,
+.hero-folder:focus-visible .interactive-folder__paper--trio-0 {
+  z-index: 6;
+  transform: translate(-62px, -84px) rotate(-36deg) scale(1.2);
+  transition-delay: 0.02s;
+}
+
+.hero-folder:hover .interactive-folder__paper--trio-1,
+.hero-folder:focus-visible .interactive-folder__paper--trio-1 {
+  z-index: 7;
+  transform: translate(calc(-50% + 16px), -126px) rotate(14deg) scale(1.22);
+  transition-delay: 0.06s;
+}
+
+.hero-folder:hover .interactive-folder__paper--trio-2,
+.hero-folder:focus-visible .interactive-folder__paper--trio-2 {
+  z-index: 6;
+  transform: translate(82px, -32px) rotate(-68deg) scale(1.2);
+  transition-delay: 0.04s;
 }
 
 .hero-folder:hover .interactive-folder__front,

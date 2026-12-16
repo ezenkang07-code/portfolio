@@ -27,7 +27,8 @@ export function AboutMePage({ onBack }: AboutMePageProps) {
     <section className="about-page" aria-label="About Me">
       <div className="about-page__topbar">
         <button type="button" className="about-page__back" onClick={onBack}>
-          ← Back
+          <span className="about-page__back-arrow" aria-hidden="true">←</span>
+          <span>Back</span>
         </button>
       </div>
 
@@ -57,12 +58,33 @@ export function AboutMePage({ onBack }: AboutMePageProps) {
             </div>
 
             <div className="about-photo-meta">
-              <span className="about-photo-meta__badge">Lorem Ipsum</span>
+              <span className="about-photo-meta__badge">2007.03.20</span>
               <div className="about-photo-meta__text">
-                <p>Lorem ipsum dolor</p>
-                <p>Sit amet consectetur</p>
+                <p>
+                  <strong>단순한 시선</strong>을 넘어 <strong>기억</strong>으로 남기는 디자이너{' '}
+                  <strong>강지윤</strong>입니다.
+                </p>
               </div>
             </div>
+
+            <dl className="about-contact">
+              <div className="about-contact__row">
+                <dt className="about-contact__label">Call</dt>
+                <dd className="about-contact__value">
+                  <a href="tel:01056186545" className="about-contact__link">
+                    010 5618 6545
+                  </a>
+                </dd>
+              </div>
+              <div className="about-contact__row">
+                <dt className="about-contact__label">Email</dt>
+                <dd className="about-contact__value">
+                  <a href="mailto:ezenkang07@gmail.com" className="about-contact__link">
+                    ezenkang07@gmail.com
+                  </a>
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
 

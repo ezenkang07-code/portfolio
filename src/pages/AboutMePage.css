@@ -15,6 +15,9 @@
 }
 
 .about-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   background: none;
   border: 1px solid #cccccc;
   border-radius: 999px;
@@ -24,6 +27,13 @@
   font-size: 14px;
   color: #111111;
   transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.about-page__back-arrow {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-stretch: normal;
+  font-size: 14px;
+  line-height: 1;
 }
 
 .about-page__back:hover {
@@ -107,14 +117,18 @@
 
 .about-photo-meta {
   display: flex;
-  align-items: center;
-  gap: 14px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 205px;
 }
 
 .about-photo-meta__badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: 6px 10px;
   background-color: #111111;
   color: #ffffff;
@@ -124,9 +138,52 @@
 }
 
 .about-photo-meta__text {
-  font-size: 12px;
+  width: 100%;
+  max-width: 205px;
+  font-size: 14px;
   color: #333333;
-  line-height: 1.35;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.about-photo-meta__text strong {
+  font-weight: 700;
+  color: #111111;
+}
+
+.about-contact {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 24px;
+  row-gap: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #222222;
+}
+
+.about-contact__row {
+  display: contents;
+}
+
+.about-contact__label {
+  color: #555555;
+  white-space: nowrap;
+}
+
+.about-contact__value {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.about-contact__link {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.about-contact__link:hover {
+  opacity: 0.65;
 }
 
 /* Right Column: Experience, Education, Skills */
