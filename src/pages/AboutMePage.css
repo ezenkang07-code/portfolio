@@ -11,35 +11,7 @@
 }
 
 .about-page__topbar {
-  display: flex;
-  align-items: center;
-}
-
-.about-page__back {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: none;
-  border: 1px solid #cccccc;
-  border-radius: 999px;
-  padding: 6px 16px;
-  font-family: 'Neujoh', sans-serif;
-  font-stretch: 75%;
-  font-size: 14px;
-  color: #111111;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.about-page__back-arrow {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  font-stretch: normal;
-  font-size: 14px;
-  line-height: 1;
-}
-
-.about-page__back:hover {
-  background-color: rgba(0, 0, 0, 0.05);
-  transform: translateX(-2px);
+  min-height: 30px;
 }
 
 /* Editorial 3-Column Bento Grid */

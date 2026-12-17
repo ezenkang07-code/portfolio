@@ -6,12 +6,11 @@ interface FolderDetailPageProps {
   onBack: () => void
 }
 
-export function FolderDetailPage({ folder, onBack }: FolderDetailPageProps) {
+export function FolderDetailPage({ folder, onBack: _onBack }: FolderDetailPageProps) {
+  void _onBack
   return (
     <section className="folder-detail-page" aria-label={folder.label}>
-      <button type="button" className="folder-detail-page__back" onClick={onBack}>
-        ← Back
-      </button>
+      <div className="folder-detail-page__topbar" aria-hidden="true" />
       <h2 className="folder-detail-page__title">{folder.label}</h2>
     </section>
   )

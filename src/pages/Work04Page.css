@@ -18,23 +18,7 @@
 }
 
 .work04-page__topbar {
-  display: flex;
-  align-items: center;
-}
-
-.work04-page__back {
-  background: none;
-  border: 1px solid rgba(17, 17, 17, 0.2);
-  border-radius: 999px;
-  padding: 8px 18px;
-  font-size: 14px;
-  color: #111111;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.work04-page__back:hover {
-  background-color: rgba(255, 255, 255, 0.35);
-  transform: translateX(-2px);
+  min-height: 38px;
 }
 
 .work04-hero {
@@ -67,50 +51,55 @@
   color: #111111;
 }
 
+.work04-hero__bottom {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+}
+
+.work04-hero__col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.work04-hero__label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #111111;
+}
+
 .work04-hero__subtitle {
-  margin-top: 18px;
-  font-size: 20px;
-  font-weight: 400;
+  margin-top: 16px;
+  font-size: 18px;
+  font-weight: 300;
   line-height: 1.5;
-  color: #222222;
+  color: #111111;
   word-break: keep-all;
 }
 
-.work04-hero__rule {
-  display: block;
-  margin-top: 28px;
-  width: 22px;
-  height: 2px;
-  background-color: #111111;
-}
-
 .work04-hero__meta {
-  margin-top: 14px;
-  font-size: 13px;
-  font-weight: 500;
-  color: #222222;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #111111;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .work04-hero__overview {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  max-width: 440px;
-}
-
-.work04-hero__overview-title {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: #666666;
+  gap: 10px;
 }
 
 .work04-hero__overview-text {
   font-size: 14px;
   font-weight: 400;
   line-height: 1.7;
-  color: #666666;
+  color: #111111;
   word-break: keep-all;
 }
 
@@ -140,10 +129,10 @@
   width: 100%;
   max-width: var(--page-max-width);
   margin: 0 auto;
-  padding: 96px var(--page-gutter) 120px;
+  padding: 120px var(--page-gutter) 120px;
   display: flex;
   flex-direction: column;
-  gap: 120px;
+  gap: 180px;
 }
 
 .work04-brand-guide {
@@ -444,7 +433,7 @@
 
 .work04-story__left {
   position: relative;
-  padding: 68px 48px 64px var(--page-gutter);
+  padding: 120px 48px 64px var(--page-gutter);
   display: flex;
   flex-direction: column;
 }
@@ -541,7 +530,7 @@
   width: 100%;
   max-width: var(--page-max-width);
   margin: 0 auto;
-  padding: 68px var(--page-gutter) 104px;
+  padding: 120px var(--page-gutter) 104px;
   display: grid;
   grid-template-columns: minmax(280px, 0.32fr) minmax(0, 1fr);
   align-items: stretch;
@@ -554,23 +543,10 @@
   gap: 36px;
 }
 
-.work04-package__left .work04-package__small-img {
-  margin-top: auto;
-}
-
 .work04-package__header {
   display: flex;
   flex-direction: column;
   gap: 20px;
-}
-
-.work04-package__small-img {
-  display: block;
-  width: 100%;
-  max-width: 360px;
-  height: auto;
-  object-fit: contain;
-  user-select: none;
 }
 
 .work04-package__heading {
@@ -590,24 +566,61 @@
 }
 
 .work04-package__visual {
-  position: relative;
-  width: calc(100% + var(--page-gutter));
-  margin-right: calc(var(--page-gutter) * -1);
+  width: 100%;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: flex-end;
   min-width: 0;
 }
 
-.work04-package__full-img {
+.work04-package__media {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+}
+
+.work04-package__feature-img {
   position: relative;
   z-index: 2;
   display: block;
   width: 100%;
-  max-width: none;
-  max-height: 820px;
+  max-height: 780px;
+  height: auto;
   object-fit: contain;
   user-select: none;
+}
+
+.work04-package__bubble {
+  position: absolute;
+  z-index: 3;
+  height: auto;
+  opacity: 0.8;
+  pointer-events: none;
+  user-select: none;
+}
+
+.work04-package__bubble--1 {
+  right: 2%;
+  top: 14%;
+  width: 14%;
+}
+
+.work04-package__bubble--3 {
+  right: 11%;
+  top: 53%;
+  width: 10%;
+}
+
+.work04-package__bubble--4 {
+  left: -2%;
+  bottom: 10%;
+  width: 10.5%;
+}
+
+.work04-package__bubble--5 {
+  left: 7%;
+  bottom: 1%;
+  width: 6.5%;
 }
 
 .work04-package__grid {
@@ -689,7 +702,7 @@
   width: 100%;
   max-width: var(--page-max-width);
   margin: 0 auto;
-  padding: 88px var(--page-gutter) 112px;
+  padding: 120px var(--page-gutter) 112px;
 }
 
 .work04-detail-showcase__grid {
@@ -863,6 +876,11 @@
 
   .work04-hero__info {
     gap: 40px;
+  }
+
+  .work04-hero__bottom {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 
   .work04-hero__visual {

@@ -28,7 +28,15 @@ const BRAND_GRAPHICS = [
 
 const PRETENDARD_WEIGHTS = [400, 500, 600, 700, 800]
 
-export function Work04Page({ onBack }: Work04PageProps) {
+const PACKAGE_BUBBLES = [
+  'work04-package__bubble--1',
+  'work04-package__bubble--3',
+  'work04-package__bubble--4',
+  'work04-package__bubble--5',
+]
+
+export function Work04Page({ onBack: _onBack }: Work04PageProps) {
+  void _onBack
   const heroImgRef = useRef<HTMLImageElement>(null)
   const logoZoomClipId = useId()
   const storyRingPathId = useId()
@@ -57,38 +65,36 @@ export function Work04Page({ onBack }: Work04PageProps) {
   return (
     <div className="work04-page">
       <section className="work04-hero-section" aria-label="work 04">
-        <div className="work04-page__topbar">
-          <button type="button" className="work04-page__back" onClick={onBack}>
-            ← Back
-          </button>
-        </div>
+        <div className="work04-page__topbar" aria-hidden="true" />
 
         <div className="work04-hero">
           <div className="work04-hero__info">
             <div className="work04-hero__header">
               <h1 className="work04-hero__title">RITU</h1>
               <p className="work04-hero__subtitle">
-                매일의 건강한
-                <br />
-                아침 루틴을 설계하는 브랜드
-                <br />
-                리추(RITU)
+                매일의 건강한 아침 루틴을 설계하는 브랜드 리추(RITU)
               </p>
-              <span className="work04-hero__rule" aria-hidden="true" />
-              <p className="work04-hero__meta">2026.12</p>
             </div>
 
-            <div className="work04-hero__overview">
-              <h2 className="work04-hero__overview-title">OVERVIEW</h2>
-              <p className="work04-hero__overview-text">
-                리추(RITU)는 바쁜 일상 속에서도 꾸준히 이어갈 수 있는 건강한
-                아침 습관을 제안하는 데일리 헬스케어 브랜드입니다.
-              </p>
-              <p className="work04-hero__overview-text">
-                과장된 수식어 대신 탄탄한 제조 기준과 정돈된 정보 구조를 통해,
-                소비자에게 믿고 선택할 수 있는 브랜드의 진정성과 직관적인
-                신뢰감이 전달되도록 구성했습니다.
-              </p>
+            <div className="work04-hero__bottom">
+              <div className="work04-hero__col">
+                <h2 className="work04-hero__label">DATE</h2>
+                <p className="work04-hero__meta">2026.12</p>
+              </div>
+
+              <div className="work04-hero__overview">
+                <h2 className="work04-hero__label">OVERVIEW</h2>
+                <p className="work04-hero__overview-text">
+                  리추(RITU)는 바쁜 일상 속에서도 꾸준히 이어갈 수 있는
+                  <br />
+                  건강한 아침 습관을 제안하는 데일리 헬스케어 브랜드입니다.
+                </p>
+                <p className="work04-hero__overview-text">
+                  과장된 수식어 대신 탄탄한 제조 기준과 정돈된 정보 구조를 통해,
+                  <br />
+                  소비자에게 믿고 선택할 수 있는 브랜드의 진정성과 직관적인 신뢰감이 전달되도록 구성했습니다.
+                </p>
+              </div>
             </div>
           </div>
 
@@ -429,22 +435,27 @@ export function Work04Page({ onBack }: Work04PageProps) {
                   일관된 브랜드 무드와 실용적인 가독성을 함께 담아냈습니다.
                 </p>
               </div>
-
-              <img
-                src="/images/ritu-package03.png"
-                alt="RITU 패키지 보조 이미지"
-                className="work04-package__small-img"
-                draggable={false}
-              />
             </div>
 
             <div className="work04-package__visual">
-              <img
-                src="/images/ritu-package-full.png"
-                alt="RITU 패키지 디자인 전체 이미지"
-                className="work04-package__full-img"
-                draggable={false}
-              />
+              <div className="work04-package__media">
+                <img
+                  src="/images/ritu-package03.png"
+                  alt="RITU 패키지 디자인 이미지"
+                  className="work04-package__feature-img"
+                  draggable={false}
+                />
+                {PACKAGE_BUBBLES.map((posClass) => (
+                  <img
+                    key={posClass}
+                    src="/icon/ritu-icon02.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className={`work04-package__bubble ${posClass}`}
+                    draggable={false}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </section>

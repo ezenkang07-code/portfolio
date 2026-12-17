@@ -22,15 +22,11 @@ const EDUCATIONS = [
   { id: 'edu-3', title: 'Sed do eiusmod tempor incididunt', date: '2023. 02' },
 ]
 
-export function AboutMePage({ onBack }: AboutMePageProps) {
+export function AboutMePage({ onBack: _onBack }: AboutMePageProps) {
+  void _onBack
   return (
     <section className="about-page" aria-label="About Me">
-      <div className="about-page__topbar">
-        <button type="button" className="about-page__back" onClick={onBack}>
-          <span className="about-page__back-arrow" aria-hidden="true">←</span>
-          <span>Back</span>
-        </button>
-      </div>
+      <div className="about-page__topbar" aria-hidden="true" />
 
       <div className="about-bento">
         {/* Row 1: Editorial Top Strip */}

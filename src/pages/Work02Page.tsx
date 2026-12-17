@@ -23,170 +23,98 @@ const LOGO_GRID_X = [
 
 const LOGO_GRID_Y = [0, 54, 109]
 
-type MarqueeSlot =
-  | { kind: 'image'; src: string }
-  | { kind: 'text' }
-
-const HOUSE_TOP_SLOTS: MarqueeSlot[] = [
-  { kind: 'image', src: '/images/slide01.jpg' },
-  { kind: 'image', src: '/images/slide05.jpg' },
-  { kind: 'image', src: '/images/slide03.jpg' },
-  { kind: 'text' },
-  { kind: 'image', src: '/images/slide09.jpg' },
-  { kind: 'image', src: '/images/slide07.jpg' },
-  { kind: 'image', src: '/images/slide11.jpg' },
+const HOUSE_TOP_SLIDES = [
+  '/images/slide01.jpg',
+  '/images/slide05.jpg',
+  '/images/slide03.jpg',
+  '/images/slide09.jpg',
+  '/images/slide07.jpg',
+  '/images/slide11.jpg',
 ]
 
-const HOUSE_BOTTOM_SLOTS: MarqueeSlot[] = [
-  { kind: 'image', src: '/images/slide04.jpg' },
-  { kind: 'text' },
-  { kind: 'image', src: '/images/slide02.jpg' },
-  { kind: 'image', src: '/images/slide08.jpg' },
-  { kind: 'image', src: '/images/slide06.jpg' },
-  { kind: 'image', src: '/images/slide12.jpg' },
-  { kind: 'image', src: '/images/slide10.jpg' },
+const HOUSE_BOTTOM_SLIDES = [
+  '/images/slide04.jpg',
+  '/images/slide02.jpg',
+  '/images/slide08.jpg',
+  '/images/slide06.jpg',
+  '/images/slide12.jpg',
+  '/images/slide10.jpg',
 ]
-
-function HouseTextBlock({ variant = 'bottom' }: { variant?: 'top' | 'bottom' }) {
-  return (
-    <div className="work02-marquee__text-box">
-      {variant === 'top' ? (
-        <>
-          <p>
-            TEMENOS는 바쁘게 흘러가는 시간 속에서 잠시 멈춰 서서, 내면의 호흡과
-            고요한 균형을 되찾는 프라이빗 웰니스 성소입니다.
-          </p>
-          <p>
-            바람에 스치는 나뭇잎 결, 차분한 돌의 질감, 창가에 머무는 부드러운
-            그림자까지 모든 요소가 불필요한 자극을 덜어내어 오롯한 평온을 건넵니다.
-          </p>
-          <p>
-            오직 자연의 속삭임과 고요한 휴식만이 남는 이 공간에서, 말보다 깊은
-            여운과 온전한 숨 고르기가 머무는 시간을 경험해 보세요.
-          </p>
-        </>
-      ) : (
-        <>
-          <p>
-            TEMENOS는 단순한 숙박 공간이 아니라, 일상의 소음에서 벗어나 온전한 쉼과
-            감각의 회복을 마주하는 프라이빗 웰니스 성소입니다.
-          </p>
-          <p>
-            숲과 자연석, 은은한 빛이 어우러지는 정제된 여백 속에서 머무는 모든
-            순간이 깊은 사색과 평온한 기억으로 스며듭니다.
-          </p>
-          <p>
-            &ldquo;Nothing More Than the Whispering Green&rdquo;이라는 슬로건 아래,
-            오직 자연의 속삭임과 고요한 휴식만이 남는 시간을 제안합니다.
-          </p>
-        </>
-      )}
-    </div>
-  )
-}
 
 const BRAND_COLORS = ['#89A164', '#6A5746', '#3A2C1F', '#20201D']
 
 const TYPO_WEIGHTS = [300, 400, 500, 600, 700]
 
-export function Work02Page({ onBack }: Work02PageProps) {
+const CELLAR_ROWS = [
+  {
+    id: 'main-cellar',
+    infoSrc: '/images/main.jpg',
+    infoAlt: 'MAIN CELLAR 안내',
+    photoSrc: '/images/cellar-01.jpg',
+    photoAlt: 'MAIN CELLAR 공간',
+  },
+  {
+    id: 'amber-lounge',
+    infoSrc: '/images/amber.jpg',
+    infoAlt: 'THE AMBER LOUNGE 안내',
+    photoSrc: '/images/cellar-02.jpg',
+    photoAlt: 'THE AMBER LOUNGE 공간',
+  },
+  {
+    id: 'botanica',
+    infoSrc: '/images/botanica.jpg',
+    infoAlt: 'BOTANICA 안내',
+    photoSrc: '/images/cellar-03.jpg',
+    photoAlt: 'BOTANICA 공간',
+  },
+]
+
+
+const TEMENOS_HOME_URL = 'https://temenos-house.vercel.app/'
+
+export function Work02Page({ onBack: _onBack }: Work02PageProps) {
+  void _onBack
   const topTrackRef = useRef<HTMLDivElement>(null)
   const bottomTrackRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const textFullyVisible = { top: false, bottom: false }
-
-    const syncTextVisibility = () => {
-      const activeRow = textFullyVisible.top
-        ? 'top'
-        : textFullyVisible.bottom
-          ? 'bottom'
-          : null
-
-      const topTrack = topTrackRef.current
-      const bottomTrack = bottomTrackRef.current
-
-      topTrack
-        ?.querySelectorAll<HTMLElement>('.work02-marquee__text-box')
-        .forEach((box) => {
-          box.style.opacity = activeRow === 'bottom' ? '0' : '1'
-        })
-
-      bottomTrack
-        ?.querySelectorAll<HTMLElement>('.work02-marquee__text-box')
-        .forEach((box) => {
-          box.style.opacity = activeRow === 'top' ? '0' : '1'
-        })
-    }
-
     const setupRowMarquee = (
       trackEl: HTMLDivElement | null,
       direction: 'left' | 'right',
-      row: 'top' | 'bottom',
     ) => {
-      if (!trackEl) return () => {}
+      if (!trackEl) return () => { }
 
-      const marqueeSpeed = 6
-      const loopDistance = trackEl.scrollWidth / 2
+      const marqueeSpeed = 42
+      const getDuration = () => {
+        const loopDistance = trackEl.scrollWidth / 2
+        return Math.max(loopDistance / marqueeSpeed, 20)
+      }
+
       const tween = gsap.fromTo(
         trackEl,
         { xPercent: direction === 'right' ? -50 : 0 },
         {
           xPercent: direction === 'right' ? 0 : -50,
-          duration: loopDistance / marqueeSpeed,
+          duration: getDuration(),
           ease: 'none',
           repeat: -1,
         },
       )
 
-      const textBoxes = Array.from(
-        trackEl.querySelectorAll<HTMLElement>('.work02-marquee__text-box'),
-      )
-      const enteredFully = new WeakSet<Element>()
-      const exitedAfterFull = new WeakSet<Element>()
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && entry.intersectionRatio >= 0.98) {
-              if (
-                !enteredFully.has(entry.target) &&
-                !exitedAfterFull.has(entry.target)
-              ) {
-                enteredFully.add(entry.target)
-                textFullyVisible[row] = true
-                syncTextVisibility()
-              }
-            } else if (
-              enteredFully.has(entry.target) &&
-              entry.intersectionRatio < 0.98
-            ) {
-              enteredFully.delete(entry.target)
-              exitedAfterFull.add(entry.target)
-              textFullyVisible[row] = Array.from(textBoxes).some((box) =>
-                enteredFully.has(box),
-              )
-              syncTextVisibility()
-            } else if (!entry.isIntersecting) {
-              enteredFully.delete(entry.target)
-              exitedAfterFull.delete(entry.target)
-            }
-          })
-        },
-        { threshold: [0, 0.98] },
-      )
-
-      textBoxes.forEach((box) => observer.observe(box))
+      const resizeObserver = new ResizeObserver(() => {
+        tween.duration(getDuration())
+      })
+      resizeObserver.observe(trackEl)
 
       return () => {
-        observer.disconnect()
+        resizeObserver.disconnect()
         gsap.killTweensOf(tween)
         tween.kill()
       }
     }
 
-    const cleanupTop = setupRowMarquee(topTrackRef.current, 'right', 'top')
-    const cleanupBottom = setupRowMarquee(bottomTrackRef.current, 'left', 'bottom')
+    const cleanupTop = setupRowMarquee(topTrackRef.current, 'right')
+    const cleanupBottom = setupRowMarquee(bottomTrackRef.current, 'left')
 
     return () => {
       cleanupTop()
@@ -204,41 +132,63 @@ export function Work02Page({ onBack }: Work02PageProps) {
         <div className="work02-hero-scrim" aria-hidden="true" />
 
         <div className="work02-hero-inner">
-          <div className="work02-page__topbar">
-            <button type="button" className="work02-page__back" onClick={onBack}>
-              ← Back
-            </button>
-          </div>
+          <div className="work02-page__topbar" aria-hidden="true" />
 
           <div className="work02-hero">
             <div className="work02-hero__info">
               <div className="work02-hero__header">
                 <h1 className="work02-hero__title">TEMENOS</h1>
                 <p className="work02-hero__subtitle">
-                  프라이빗 웰니스 하우스
-                  <br />
-                  테메노스
+                  프라이빗 웰니스 하우스 테메노스
                 </p>
-                <span className="work02-hero__rule" aria-hidden="true" />
-                <p className="work02-hero__meta">2026.11 - 2026.12</p>
               </div>
 
-              <div className="work02-hero__overview">
-                <h2 className="work02-hero__overview-title">OVERVIEW</h2>
-                <p className="work02-hero__overview-text">
-                  테메노스는 숲과 자연석, 은은한 빛이 어우러지는 공간 속에서
-                  <br />
-                  온전한 쉼과 감각의 회복을 제안하는
-                  <br />
-                  프라이빗 웰니스 부티크 리조트입니다.
-                </p>
-                <p className="work02-hero__overview-text">
-                  HOUSE와 SHALA, CELLAR와 객실로 이어지는
-                  <br />
-                  차분한 흐름 속에서 자연의 온기와 고요한 여백을
-                  <br />
-                  온전히 경험할 수 있도록 설계했습니다.
-                </p>
+              <div className="work02-hero__bottom">
+                <div className="work02-hero__col work02-hero__col--date">
+                  <div className="work02-hero__date-group">
+                    <h2 className="work02-hero__label">DATE</h2>
+                    <p className="work02-hero__meta">2026.11 - 2026.12</p>
+                  </div>
+
+                  <a
+                    href={TEMENOS_HOME_URL || '#'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="work02-hero__shortcut"
+                  >
+                    <span>바로가기</span>
+                    <svg
+                      className="work02-hero__shortcut-arrow"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4 10L10 4M10 4H5M10 4V9"
+                        stroke="currentColor"
+                        strokeWidth="1.35"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </div>
+
+                <div className="work02-hero__overview">
+                  <h2 className="work02-hero__label">OVERVIEW</h2>
+                  <p className="work02-hero__overview-text">
+                    테메노스는 숲과 자연석, 은은한 빛이 어우러지는 공간 속에서
+                    <br />
+                    온전한 쉼과 감각의 회복을 제안하는 프라이빗 웰니스 부티크 리조트입니다.
+                  </p>
+                  <p className="work02-hero__overview-text">
+                    HOUSE와 SHALA, CELLAR와 객실로 이어지는 차분한 흐름 속에서
+                    <br />
+                    자연의 온기와 고요한 여백을 온전히 경험할 수 있도록 설계했습니다.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -422,25 +372,38 @@ export function Work02Page({ onBack }: Work02PageProps) {
       >
         <div className="work02-house__inner">
           <h2 className="work02-house__heading">THE HOUSE</h2>
+          <div className="work02-house__desc">
+            <p>
+              TEMENOS는 단순한 숙박 공간이 아니라, 일상의 소음에서 벗어나 온전한 쉼과
+              <br />
+              감각의 회복을 마주하는 프라이빗 웰니스 성소입니다.
+            </p>
+            <p>
+              숲과 자연석, 은은한 빛이 어우러지는 정제된 여백 속에서 머무는 모든 순간이
+              <br />
+              깊은 사색과 평온한 기억으로 스며듭니다.
+            </p>
+            <p>
+              &ldquo;Nothing More Than the Whispering Green&rdquo;이라는 슬로건 아래,
+              <br />
+              오직 자연의 속삭임과 고요한 휴식만이 남는 시간을 제안합니다.
+            </p>
+          </div>
         </div>
 
         <div className="work02-marquee">
           <div className="work02-marquee__row">
             <div ref={topTrackRef} className="work02-marquee__track">
-              {[...HOUSE_TOP_SLOTS, ...HOUSE_TOP_SLOTS].map((slot, idx) => (
+              {[...HOUSE_TOP_SLIDES, ...HOUSE_TOP_SLIDES].map((src, idx) => (
                 <div key={`top-${idx}`} className="work02-marquee__item">
-                  {slot.kind === 'text' ? (
-                    <HouseTextBlock variant="top" />
-                  ) : (
-                    <div className="work02-marquee__frame">
-                      <img
-                        src={slot.src}
-                        alt=""
-                        className="work02-marquee__img"
-                        draggable={false}
-                      />
-                    </div>
-                  )}
+                  <div className="work02-marquee__frame">
+                    <img
+                      src={src}
+                      alt=""
+                      className="work02-marquee__img"
+                      draggable={false}
+                    />
+                  </div>
                 </div>
               ))}
             </div>
@@ -448,25 +411,139 @@ export function Work02Page({ onBack }: Work02PageProps) {
 
           <div className="work02-marquee__row">
             <div ref={bottomTrackRef} className="work02-marquee__track">
-              {[...HOUSE_BOTTOM_SLOTS, ...HOUSE_BOTTOM_SLOTS].map(
-                (slot, idx) => (
-                  <div key={`bottom-${idx}`} className="work02-marquee__item">
-                    {slot.kind === 'text' ? (
-                      <HouseTextBlock />
-                    ) : (
-                      <div className="work02-marquee__frame">
-                        <img
-                          src={slot.src}
-                          alt=""
-                          className="work02-marquee__img"
-                          draggable={false}
-                        />
-                      </div>
-                    )}
+              {[...HOUSE_BOTTOM_SLIDES, ...HOUSE_BOTTOM_SLIDES].map((src, idx) => (
+                <div key={`bottom-${idx}`} className="work02-marquee__item">
+                  <div className="work02-marquee__frame">
+                    <img
+                      src={src}
+                      alt=""
+                      className="work02-marquee__img"
+                      draggable={false}
+                    />
                   </div>
-                ),
-              )}
+                </div>
+              ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="work02-service"
+        aria-label="SERVICE"
+        data-header-theme="charcoal"
+      >
+        <div className="work02-service__grid">
+          <div className="work02-service__cell work02-service__cell--shala">
+            <div className="work02-service__cell-header">
+              <h2 className="work02-service__heading">SERVICE</h2>
+              <h3 className="work02-service__sub">Shala</h3>
+            </div>
+
+            <div className="work02-shala__images">
+              <div className="work02-shala__frame">
+                <img
+                  src="/images/shala02.jpg"
+                  alt="SHALA 요가 공간 1"
+                  className="work02-shala__img"
+                  draggable={false}
+                />
+              </div>
+              <div className="work02-shala__frame">
+                <img
+                  src="/images/shala03.jpg"
+                  alt="SHALA 요가 공간 2"
+                  className="work02-shala__img"
+                  draggable={false}
+                />
+              </div>
+            </div>
+
+            <div className="work02-shala__desc">
+              <p>
+                SHALA는 일상의 분주함과 소음에서 벗어나,
+                <br />
+                오직 자신의 호흡과 내면의 평온에 온전히 집중할 수 있도록 돕는
+                요가 및 웰니스 공간입니다.
+              </p>
+              <p>
+                산스크리트어로 &lsquo;집&rsquo;을 뜻하는 이름처럼 누구에게나
+                편안하고 안전한 안식처가 되어주며,
+                <br />
+                차분한 분위기 속에서 스스로의 몸을 깊이 이해하고 존중하는 시간을
+                제안합니다.
+              </p>
+              <p>
+                단순한 운동을 넘어, 몸과 마음의 진정한 균형을 되찾고
+                <br />
+                건강한 삶을 가꾸어 가는 특별한 여정을 함께합니다.
+              </p>
+            </div>
+          </div>
+
+          <div className="work02-service__cell work02-service__cell--cellar">
+            <div className="work02-service__cell-header">
+              <span
+                className="work02-service__heading work02-service__heading--spacer"
+                aria-hidden="true"
+              >
+                SERVICE
+              </span>
+              <h3 className="work02-service__sub">Cellar</h3>
+            </div>
+            <div className="work02-cellar__cards">
+              {CELLAR_ROWS.map((row) => (
+                <div key={row.id} className="work02-cellar__card">
+                  <img
+                    src={row.infoSrc}
+                    alt={row.infoAlt}
+                    className="work02-cellar__img"
+                    draggable={false}
+                  />
+                </div>
+              ))}
+            </div>
+
+            <div className="work02-cellar__desc">
+              <p>
+                CELLAR는 시간의 깊이와 자연의 풍미가 오롯이 담긴 와인을 엄선하여 선보이는
+                <br />
+                프라이빗 와인 저장고이자 테이스팅 공간입니다.
+              </p>
+              <p>
+                최적의 온도와 습도 속에서 섬세하게 숙성된 빈티지 와인부터,
+                <br />
+                쉽게 만나기 힘든 희귀한 레이블까지 폭넓은 컬렉션을 갖추고 있습니다.
+              </p>
+              <p>
+                차분하고 아늑한 조명 아래에서 소믈리에의 세심한 페어링 제안을 받으며,
+                <br />
+                한 모금의 와인이 선사하는 여운과 깊은 휴식을 온전히 누려보세요.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="work02-mockup"
+        aria-label="TEMENOS Web & Mobile Mockup"
+        data-header-theme="light"
+      >
+        <div className="work02-mockup__inner">
+          <div className="work02-mockup__stage">
+            <img
+              src="/images/temenos-mac.png"
+              alt="TEMENOS 데스크톱 목업"
+              className="work02-mockup__mac"
+              draggable={false}
+            />
+            <img
+              src="/images/temenos-iphone.png"
+              alt="TEMENOS 모바일 목업"
+              className="work02-mockup__iphone"
+              draggable={false}
+            />
           </div>
         </div>
       </section>
