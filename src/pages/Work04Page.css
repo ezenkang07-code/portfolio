@@ -543,9 +543,9 @@
   margin: 0 auto;
   padding: 68px var(--page-gutter) 104px;
   display: grid;
-  grid-template-columns: minmax(280px, 0.38fr) minmax(0, 1fr);
+  grid-template-columns: minmax(280px, 0.32fr) minmax(0, 1fr);
   align-items: stretch;
-  gap: clamp(40px, 5vw, 80px);
+  gap: clamp(32px, 4vw, 64px);
 }
 
 .work04-package__left {
@@ -591,7 +591,8 @@
 
 .work04-package__visual {
   position: relative;
-  width: 100%;
+  width: calc(100% + var(--page-gutter));
+  margin-right: calc(var(--page-gutter) * -1);
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
@@ -603,8 +604,8 @@
   z-index: 2;
   display: block;
   width: 100%;
-  max-width: 1080px;
-  max-height: 720px;
+  max-width: none;
+  max-height: 820px;
   object-fit: contain;
   user-select: none;
 }
