@@ -132,6 +132,12 @@ body {
   color: #111111;
 }
 
+body.is-work-02 ::selection,
+body.is-work-02::selection {
+  background-color: #BFEA98;
+  color: #111111;
+}
+
 body.is-work-04 ::selection,
 body.is-work-04::selection {
   background-color: #7DD3FC;

@@ -8,6 +8,7 @@ import { HERO_FOLDERS } from './data/heroFolders'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { AboutMePage } from './pages/AboutMePage'
 import { FolderDetailPage } from './pages/FolderDetailPage'
+import { Work02Page } from './pages/Work02Page'
 import { Work04Page } from './pages/Work04Page'
 import { HeroSection } from './sections/HeroSection'
 import { KvEmailSection } from './sections/KvEmailSection'
@@ -18,14 +19,17 @@ function App() {
   const pageRef = useRef<HTMLDivElement>(null)
 
   const activeFolder = HERO_FOLDERS.find((item) => item.id === activeFolderId)
+  const isWork02 = activeFolder?.id === 'folder-3'
   const isWork04 = activeFolder?.id === 'folder-5'
 
   useEffect(() => {
+    document.body.classList.toggle('is-work-02', isWork02)
     document.body.classList.toggle('is-work-04', isWork04)
     return () => {
+      document.body.classList.remove('is-work-02')
       document.body.classList.remove('is-work-04')
     }
-  }, [isWork04])
+  }, [isWork02, isWork04])
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
@@ -66,6 +70,8 @@ function App() {
         >
           {activeFolder?.id === 'folder-1' ? (
             <AboutMePage onBack={() => setActiveFolderId(null)} />
+          ) : activeFolder?.id === 'folder-3' ? (
+            <Work02Page onBack={() => setActiveFolderId(null)} />
           ) : isWork04 ? (
             <Work04Page onBack={() => setActiveFolderId(null)} />
           ) : activeFolder ? (

@@ -7,11 +7,12 @@ interface HeaderProps {
   onSelectFolder: (folderId: string | null) => void
 }
 
-type GlassTheme = 'light' | 'sky' | 'dark' | 'ice'
+type GlassTheme = 'light' | 'sky' | 'dark' | 'ice' | 'charcoal'
 
 export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
   const [isHidden, setIsHidden] = useState(false)
   const [work04Section, setWork04Section] = useState<GlassTheme>('sky')
+  const [themedSection, setThemedSection] = useState<GlassTheme>('dark')
   const headerRef = useRef<HTMLElement>(null)
   const lastScrollYRef = useRef(0)
   const isKv = activeFolderId === null
@@ -20,13 +21,29 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
     lastScrollYRef.current = window.scrollY
 
     const updateGlassContext = () => {
+      const headerHeight = headerRef.current?.offsetHeight ?? 60
+      const probeY = headerHeight * 0.5
+
+      const themedEls =
+        document.querySelectorAll<HTMLElement>('[data-header-theme]')
+      if (themedEls.length > 0) {
+        for (const el of themedEls) {
+          const rect = el.getBoundingClientRect()
+          if (rect.top <= probeY && rect.bottom > probeY) {
+            const theme = el.dataset.headerTheme as GlassTheme | undefined
+            if (theme) {
+              setThemedSection(theme)
+              break
+            }
+          }
+        }
+      }
+
       const darkSection = document.querySelector<HTMLElement>('.work04-detail')
       if (!darkSection) {
         setWork04Section('sky')
         return
       }
-      const headerHeight = headerRef.current?.offsetHeight ?? 60
-      const probeY = headerHeight * 0.5
       const rect = darkSection.getBoundingClientRect()
       const packageSection =
         document.querySelector<HTMLElement>('.work04-package')
@@ -72,7 +89,11 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
   }, [isKv, activeFolderId])
 
   const glassTheme: GlassTheme =
-    activeFolderId === 'folder-5' ? work04Section : 'light'
+    activeFolderId === 'folder-5'
+      ? work04Section
+      : activeFolderId === 'folder-3'
+        ? themedSection
+        : 'light'
 
   return (
     <header

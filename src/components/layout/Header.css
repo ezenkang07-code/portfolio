@@ -44,24 +44,39 @@
   background-color: rgba(30, 41, 59, 0.68);
 }
 
+.site-header--glass-charcoal {
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
 .site-header--glass .site-header__divider {
   background-color: rgba(17, 17, 17, 0.1);
 }
 
-.site-header--glass-dark .site-header__brand {
+.site-header--glass-dark .site-header__brand,
+.site-header--glass-charcoal .site-header__brand {
   color: #f8fafc;
 }
 
-.site-header--glass-dark .site-header__link {
+.site-header--glass-dark .site-header__link,
+.site-header--glass-charcoal .site-header__link {
   color: #94a3b8;
 }
 
+.site-header--glass-charcoal .site-header__link {
+  color: rgba(248, 250, 252, 0.68);
+}
+
 .site-header--glass-dark .site-header__link:hover,
-.site-header--glass-dark .site-header__link--active {
+.site-header--glass-dark .site-header__link--active,
+.site-header--glass-charcoal .site-header__link:hover,
+.site-header--glass-charcoal .site-header__link--active {
   color: #f8fafc;
 }
 
-.site-header--glass-dark .site-header__divider {
+.site-header--glass-dark .site-header__divider,
+.site-header--glass-charcoal .site-header__divider {
   background-color: rgba(248, 250, 252, 0.14);
 }
 
