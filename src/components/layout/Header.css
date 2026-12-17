@@ -50,6 +50,10 @@
   -webkit-backdrop-filter: none;
 }
 
+.site-header--glass-olive {
+  background-color: rgba(193, 188, 158, 0.72);
+}
+
 .site-header--glass .site-header__divider {
   background-color: rgba(17, 17, 17, 0.1);
 }
@@ -137,6 +141,73 @@
 .site-header__link--active {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.site-header__dropdown-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-header__dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  min-width: 112px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 30;
+}
+
+.site-header--glass-dark .site-header__dropdown,
+.site-header--glass-charcoal .site-header__dropdown {
+  background: rgba(24, 24, 28, 0.9);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+}
+
+.site-header__dropdown-item {
+  width: 100%;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  text-align: left;
+  font-family: 'Neujoh', sans-serif;
+  font-stretch: 75%;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.3;
+  color: #444444;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.site-header__dropdown-item:hover,
+.site-header__dropdown-item--active {
+  background-color: rgba(17, 17, 17, 0.06);
+  color: #111111;
+}
+
+.site-header--glass-dark .site-header__dropdown-item,
+.site-header--glass-charcoal .site-header__dropdown-item {
+  color: rgba(248, 250, 252, 0.72);
+}
+
+.site-header--glass-dark .site-header__dropdown-item:hover,
+.site-header--glass-dark .site-header__dropdown-item--active,
+.site-header--glass-charcoal .site-header__dropdown-item:hover,
+.site-header--glass-charcoal .site-header__dropdown-item--active {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
 }
 
 .site-header__divider {

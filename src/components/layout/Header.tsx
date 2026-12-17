@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { HERO_FOLDERS } from '../../data/heroFolders'
+import { scrollToTop } from '../../hooks/useSmoothScroll'
 import './Header.css'
 
 interface HeaderProps {
@@ -7,15 +8,47 @@ interface HeaderProps {
   onSelectFolder: (folderId: string | null) => void
 }
 
-type GlassTheme = 'light' | 'sky' | 'dark' | 'ice' | 'charcoal'
+type GlassTheme = 'light' | 'sky' | 'dark' | 'ice' | 'charcoal' | 'olive'
+
+const ABOUT_FOLDER = HERO_FOLDERS.find((item) => item.id === 'folder-1')
+const WORK_FOLDERS = HERO_FOLDERS.filter((item) => item.id !== 'folder-1')
 
 export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
   const [isHidden, setIsHidden] = useState(false)
+  const [isWorkOpen, setIsWorkOpen] = useState(false)
   const [work04Section, setWork04Section] = useState<GlassTheme>('sky')
-  const [themedSection, setThemedSection] = useState<GlassTheme>('dark')
+  const [themedSection, setThemedSection] = useState<GlassTheme>('charcoal')
   const headerRef = useRef<HTMLElement>(null)
+  const workMenuRef = useRef<HTMLDivElement>(null)
   const lastScrollYRef = useRef(0)
   const isKv = activeFolderId === null
+  const isWorkActive = WORK_FOLDERS.some((item) => item.id === activeFolderId)
+
+  useEffect(() => {
+    if (!isWorkOpen) return
+
+    const handlePointerDown = (event: MouseEvent) => {
+      if (
+        workMenuRef.current &&
+        !workMenuRef.current.contains(event.target as Node)
+      ) {
+        setIsWorkOpen(false)
+      }
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsWorkOpen(false)
+      }
+    }
+
+    window.addEventListener('mousedown', handlePointerDown)
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('mousedown', handlePointerDown)
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isWorkOpen])
 
   useEffect(() => {
     lastScrollYRef.current = window.scrollY
@@ -72,6 +105,7 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
 
       if (currentY > lastScrollYRef.current && currentY > 60) {
         setIsHidden(true)
+        setIsWorkOpen(false)
       } else if (currentY < lastScrollYRef.current) {
         setIsHidden(false)
       }
@@ -108,25 +142,72 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
         <button
           type="button"
           className="site-header__brand"
-          onClick={() => onSelectFolder(null)}
+          onClick={() => {
+            setIsWorkOpen(false)
+            onSelectFolder(null)
+            scrollToTop()
+          }}
         >
           Jiyoon’s Portfolio
         </button>
 
-        <nav className="site-header__nav" aria-label="Portfolio Navigation">
-          {HERO_FOLDERS.map((folder) => (
-            <button
-              key={folder.id}
-              type="button"
-              className={`site-header__link ${
-                activeFolderId === folder.id ? 'site-header__link--active' : ''
-              }`}
-              onClick={() => onSelectFolder(folder.id)}
-            >
-              {folder.label}
-            </button>
-          ))}
-        </nav>
+        {!isKv && (
+          <nav className="site-header__nav" aria-label="Portfolio Navigation">
+            {ABOUT_FOLDER && (
+              <button
+                type="button"
+                className={`site-header__link ${
+                  activeFolderId === ABOUT_FOLDER.id
+                    ? 'site-header__link--active'
+                    : ''
+                }`}
+                onClick={() => {
+                  setIsWorkOpen(false)
+                  onSelectFolder(ABOUT_FOLDER.id)
+                }}
+              >
+                {ABOUT_FOLDER.label}
+              </button>
+            )}
+
+            <div ref={workMenuRef} className="site-header__dropdown-wrap">
+              <button
+                type="button"
+                className={`site-header__link site-header__work-trigger ${
+                  isWorkActive ? 'site-header__link--active' : ''
+                }`}
+                aria-expanded={isWorkOpen}
+                aria-haspopup="menu"
+                onClick={() => setIsWorkOpen((prev) => !prev)}
+              >
+                work
+              </button>
+
+              {isWorkOpen && (
+                <div className="site-header__dropdown" role="menu">
+                  {WORK_FOLDERS.map((folder) => (
+                    <button
+                      key={folder.id}
+                      type="button"
+                      role="menuitem"
+                      className={`site-header__dropdown-item ${
+                        activeFolderId === folder.id
+                          ? 'site-header__dropdown-item--active'
+                          : ''
+                      }`}
+                      onClick={() => {
+                        onSelectFolder(folder.id)
+                        setIsWorkOpen(false)
+                      }}
+                    >
+                      {folder.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </nav>
+        )}
       </div>
 
       <div className="site-header__divider" aria-hidden="true" />

@@ -5,7 +5,7 @@ import { CustomCursor } from './components/common/CustomCursor'
 import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
 import { HERO_FOLDERS } from './data/heroFolders'
-import { useSmoothScroll } from './hooks/useSmoothScroll'
+import { scrollToTop, useSmoothScroll } from './hooks/useSmoothScroll'
 import { AboutMePage } from './pages/AboutMePage'
 import { FolderDetailPage } from './pages/FolderDetailPage'
 import { Work02Page } from './pages/Work02Page'
@@ -32,7 +32,7 @@ function App() {
   }, [isWork02, isWork04])
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' })
+    scrollToTop()
 
     const pageEl = pageRef.current
     if (!pageEl) return
