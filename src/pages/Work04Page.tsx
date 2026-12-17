@@ -416,46 +416,35 @@ export function Work04Page({ onBack }: Work04PageProps) {
 
         <section className="work04-package" aria-label="Package Design">
           <div className="work04-package__inner">
-            <div className="work04-package__header">
-              <h2 className="work04-package__heading">PACKAGE DESIGN</h2>
-              <p className="work04-package__desc">
-                리추가 추구하는 담백하고 정돈된 기준을 담은 패키지 디자인입니다.
-                <br />
-                군더더기 없는 레이아웃과 절제된 컬러 배색을 중심으로 설계했으며,
-                <br />
-                매일 아침 마주하는 순간에도 부담 없이 스며들도록
-                <br />
-                일관된 브랜드 무드와 실용적인 가독성을 함께 담아냈습니다.
-              </p>
+            <div className="work04-package__left">
+              <div className="work04-package__header">
+                <h2 className="work04-package__heading">PACKAGE DESIGN</h2>
+                <p className="work04-package__desc">
+                  리추가 추구하는 담백하고 정돈된 기준을 담은 패키지 디자인입니다.
+                  <br />
+                  군더더기 없는 레이아웃과 절제된 컬러 배색을 중심으로 설계했으며,
+                  <br />
+                  매일 아침 마주하는 순간에도 부담 없이 스며들도록
+                  <br />
+                  일관된 브랜드 무드와 실용적인 가독성을 함께 담아냈습니다.
+                </p>
+              </div>
+
+              <img
+                src="/images/ritu-package03.png"
+                alt="RITU 패키지 보조 이미지"
+                className="work04-package__small-img"
+                draggable={false}
+              />
             </div>
 
-            <div className="work04-package__grid">
-              <div className="work04-package__card work04-package__card--mood">
-                <img
-                  src="/images/ritu-package-01.jpg"
-                  alt="RITU 패키지 디자인 01"
-                  className="work04-package__bg-img"
-                  draggable={false}
-                />
-              </div>
-
-              <div className="work04-package__card work04-package__card--product">
-                <img
-                  src="/images/ritu-center.jpg"
-                  alt="RITU 생유산균 데일리 프로바이오틱스 패키지"
-                  className="work04-package__product-img"
-                  draggable={false}
-                />
-              </div>
-
-              <div className="work04-package__card work04-package__card--mood">
-                <img
-                  src="/images/ritu-package-02.jpg"
-                  alt="RITU 패키지 디자인 02"
-                  className="work04-package__bg-img"
-                  draggable={false}
-                />
-              </div>
+            <div className="work04-package__visual">
+              <img
+                src="/images/ritu-package-full.png"
+                alt="RITU 패키지 디자인 전체 이미지"
+                className="work04-package__full-img"
+                draggable={false}
+              />
             </div>
           </div>
         </section>

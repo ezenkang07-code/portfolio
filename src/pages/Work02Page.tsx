@@ -47,21 +47,40 @@ const HOUSE_BOTTOM_SLOTS: MarqueeSlot[] = [
   { kind: 'image', src: '/images/slide10.jpg' },
 ]
 
-function HouseTextBlock() {
+function HouseTextBlock({ variant = 'bottom' }: { variant?: 'top' | 'bottom' }) {
   return (
     <div className="work02-marquee__text-box">
-      <p>
-        TEMENOS는 단순한 숙박 공간이 아니라, 일상의 소음에서 벗어나 온전한 쉼과
-        감각의 회복을 마주하는 프라이빗 웰니스 성소입니다.
-      </p>
-      <p>
-        숲과 자연석, 은은한 빛이 어우러지는 정제된 여백 속에서 머무는 모든
-        순간이 깊은 사색과 평온한 기억으로 스며듭니다.
-      </p>
-      <p>
-        &ldquo;Nothing More Than the Whispering Green&rdquo;이라는 슬로건 아래,
-        오직 자연의 속삭임과 고요한 휴식만이 남는 시간을 제안합니다.
-      </p>
+      {variant === 'top' ? (
+        <>
+          <p>
+            TEMENOS는 바쁘게 흘러가는 시간 속에서 잠시 멈춰 서서, 내면의 호흡과
+            고요한 균형을 되찾는 프라이빗 웰니스 성소입니다.
+          </p>
+          <p>
+            바람에 스치는 나뭇잎 결, 차분한 돌의 질감, 창가에 머무는 부드러운
+            그림자까지 모든 요소가 불필요한 자극을 덜어내어 오롯한 평온을 건넵니다.
+          </p>
+          <p>
+            오직 자연의 속삭임과 고요한 휴식만이 남는 이 공간에서, 말보다 깊은
+            여운과 온전한 숨 고르기가 머무는 시간을 경험해 보세요.
+          </p>
+        </>
+      ) : (
+        <>
+          <p>
+            TEMENOS는 단순한 숙박 공간이 아니라, 일상의 소음에서 벗어나 온전한 쉼과
+            감각의 회복을 마주하는 프라이빗 웰니스 성소입니다.
+          </p>
+          <p>
+            숲과 자연석, 은은한 빛이 어우러지는 정제된 여백 속에서 머무는 모든
+            순간이 깊은 사색과 평온한 기억으로 스며듭니다.
+          </p>
+          <p>
+            &ldquo;Nothing More Than the Whispering Green&rdquo;이라는 슬로건 아래,
+            오직 자연의 속삭임과 고요한 휴식만이 남는 시간을 제안합니다.
+          </p>
+        </>
+      )}
     </div>
   )
 }
@@ -75,18 +94,46 @@ export function Work02Page({ onBack }: Work02PageProps) {
   const bottomTrackRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    const textFullyVisible = { top: false, bottom: false }
+
+    const syncTextVisibility = () => {
+      const activeRow = textFullyVisible.top
+        ? 'top'
+        : textFullyVisible.bottom
+          ? 'bottom'
+          : null
+
+      const topTrack = topTrackRef.current
+      const bottomTrack = bottomTrackRef.current
+
+      topTrack
+        ?.querySelectorAll<HTMLElement>('.work02-marquee__text-box')
+        .forEach((box) => {
+          box.style.opacity = activeRow === 'bottom' ? '0' : '1'
+        })
+
+      bottomTrack
+        ?.querySelectorAll<HTMLElement>('.work02-marquee__text-box')
+        .forEach((box) => {
+          box.style.opacity = activeRow === 'top' ? '0' : '1'
+        })
+    }
+
     const setupRowMarquee = (
       trackEl: HTMLDivElement | null,
       direction: 'left' | 'right',
+      row: 'top' | 'bottom',
     ) => {
       if (!trackEl) return () => {}
 
+      const marqueeSpeed = 6
+      const loopDistance = trackEl.scrollWidth / 2
       const tween = gsap.fromTo(
         trackEl,
         { xPercent: direction === 'right' ? -50 : 0 },
         {
           xPercent: direction === 'right' ? 0 : -50,
-          duration: 95,
+          duration: loopDistance / marqueeSpeed,
           ease: 'none',
           repeat: -1,
         },
@@ -97,20 +144,6 @@ export function Work02Page({ onBack }: Work02PageProps) {
       )
       const enteredFully = new WeakSet<Element>()
       const exitedAfterFull = new WeakSet<Element>()
-      let restoreTimer: number | undefined
-
-      const restoreSpeed = () => {
-        if (restoreTimer !== undefined) {
-          window.clearTimeout(restoreTimer)
-          restoreTimer = undefined
-        }
-        gsap.to(tween, {
-          timeScale: 1,
-          duration: 0.8,
-          ease: 'power2.inOut',
-          overwrite: 'auto',
-        })
-      }
 
       const observer = new IntersectionObserver(
         (entries) => {
@@ -121,19 +154,8 @@ export function Work02Page({ onBack }: Work02PageProps) {
                 !exitedAfterFull.has(entry.target)
               ) {
                 enteredFully.add(entry.target)
-
-                if (restoreTimer !== undefined) {
-                  window.clearTimeout(restoreTimer)
-                }
-
-                gsap.to(tween, {
-                  timeScale: 0.14,
-                  duration: 0.7,
-                  ease: 'power2.out',
-                  overwrite: 'auto',
-                })
-
-                restoreTimer = window.setTimeout(restoreSpeed, 4500)
+                textFullyVisible[row] = true
+                syncTextVisibility()
               }
             } else if (
               enteredFully.has(entry.target) &&
@@ -141,7 +163,10 @@ export function Work02Page({ onBack }: Work02PageProps) {
             ) {
               enteredFully.delete(entry.target)
               exitedAfterFull.add(entry.target)
-              restoreSpeed()
+              textFullyVisible[row] = Array.from(textBoxes).some((box) =>
+                enteredFully.has(box),
+              )
+              syncTextVisibility()
             } else if (!entry.isIntersecting) {
               enteredFully.delete(entry.target)
               exitedAfterFull.delete(entry.target)
@@ -154,17 +179,14 @@ export function Work02Page({ onBack }: Work02PageProps) {
       textBoxes.forEach((box) => observer.observe(box))
 
       return () => {
-        if (restoreTimer !== undefined) {
-          window.clearTimeout(restoreTimer)
-        }
         observer.disconnect()
         gsap.killTweensOf(tween)
         tween.kill()
       }
     }
 
-    const cleanupTop = setupRowMarquee(topTrackRef.current, 'right')
-    const cleanupBottom = setupRowMarquee(bottomTrackRef.current, 'left')
+    const cleanupTop = setupRowMarquee(topTrackRef.current, 'right', 'top')
+    const cleanupBottom = setupRowMarquee(bottomTrackRef.current, 'left', 'bottom')
 
     return () => {
       cleanupTop()
@@ -408,7 +430,7 @@ export function Work02Page({ onBack }: Work02PageProps) {
               {[...HOUSE_TOP_SLOTS, ...HOUSE_TOP_SLOTS].map((slot, idx) => (
                 <div key={`top-${idx}`} className="work02-marquee__item">
                   {slot.kind === 'text' ? (
-                    <HouseTextBlock />
+                    <HouseTextBlock variant="top" />
                   ) : (
                     <div className="work02-marquee__frame">
                       <img
