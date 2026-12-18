@@ -11,48 +11,59 @@ const MELLOWAY_SITE_URL = ''
 const MELLOWAY_DESIGN_URL = ''
 const MELLOWAY_PLAN_URL = ''
 
-const HERO_VANS = [
-  { src: '/images/Grand-Cruiser-side.png', alt: 'MELLOWAY Grand Cruiser' },
-  { src: '/images/Retro-Home-side.png', alt: 'MELLOWAY Retro Home' },
-  { src: '/images/Adventure-Van-side.png', alt: 'MELLOWAY Adventure Van' },
-  { src: '/images/Urban-Escape-img.png', alt: 'MELLOWAY Urban Escape' },
-]
-
 export function Work01Page({ onBack: _onBack }: Work01PageProps) {
   void _onBack
   const heroActionsRef = useRef<HTMLDivElement>(null)
-  const visualRef = useRef<HTMLDivElement>(null)
+  const visualImgRef = useRef<HTMLImageElement>(null)
+  const visualShadowRef = useRef<HTMLDivElement>(null)
 
   useMagneticButtons(heroActionsRef)
 
   useEffect(() => {
-    const visualEl = visualRef.current
-    if (!visualEl) return
-
-    const vans = Array.from(
-      visualEl.querySelectorAll<HTMLElement>('.work01-hero__img'),
-    )
-    const offsets = [
-      { y: -14, x: 6, rotation: 2.2, duration: 2.4 },
-      { y: 12, x: -6, rotation: -2, duration: 2.7 },
-      { y: -12, x: -5, rotation: 1.8, duration: 2.5 },
-      { y: 14, x: 6, rotation: -2.2, duration: 2.8 },
-    ]
+    const imgEl = visualImgRef.current
+    const shadowEl = visualShadowRef.current
+    if (!imgEl) return
 
     const ctx = gsap.context(() => {
-      vans.forEach((van, index) => {
-        const config = offsets[index % offsets.length]
-        gsap.to(van, {
-          y: config.y,
-          x: config.x,
-          rotation: config.rotation,
-          duration: config.duration,
+      gsap.from(imgEl, {
+        x: 42,
+        opacity: 0,
+        duration: 1.0,
+        ease: 'power3.out',
+        clearProps: 'opacity',
+      })
+
+      gsap.to(imgEl, {
+        x: -28,
+        y: -5,
+        rotation: -0.8,
+        duration: 2.6,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        delay: 0.9,
+      })
+
+      if (shadowEl) {
+        gsap.from(shadowEl, {
+          x: 42,
+          opacity: 0,
+          duration: 1.0,
+          ease: 'power3.out',
+          clearProps: 'opacity',
+        })
+
+        gsap.to(shadowEl, {
+          x: -28,
+          scaleX: 0.94,
+          duration: 2.6,
           repeat: -1,
           yoyo: true,
           ease: 'sine.inOut',
+          delay: 0.9,
         })
-      })
-    }, visualEl)
+      }
+    }, imgEl)
 
     return () => {
       ctx.revert()
@@ -144,17 +155,19 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
               </div>
             </div>
 
-            <div ref={visualRef} className="work01-hero__visual">
-              {HERO_VANS.map((van) => (
-                <div key={van.src} className="work01-hero__van">
-                  <img
-                    src={van.src}
-                    alt={van.alt}
-                    className="work01-hero__img"
-                    draggable={false}
-                  />
-                </div>
-              ))}
+            <div className="work01-hero__visual">
+              <img
+                ref={visualImgRef}
+                src="/images/Urban-Escape-img.png"
+                alt="MELLOWAY Urban Escape"
+                className="work01-hero__img"
+                draggable={false}
+              />
+              <div
+                ref={visualShadowRef}
+                className="work01-hero__shadow"
+                aria-hidden="true"
+              />
             </div>
           </div>
         </div>
