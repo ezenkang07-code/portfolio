@@ -145,6 +145,12 @@ body.is-work-04::selection {
   color: #111111;
 }
 
+body.is-work-03 ::selection,
+body.is-work-03::selection {
+  background-color: #E53C30;
+  color: #111111;
+}
+
 .app-shell {
   min-height: 100vh;
   display: flex;
@@ -159,6 +165,15 @@ body.is-work-04,
     linear-gradient(180deg, #7ed3fc 0%, #f0f9ff 100%);
   background-size: 20px 20px, 100% 100%;
   background-attachment: fixed, fixed;
+}
+
+body.is-work-03,
+.app-shell--work-03 {
+  background-color: #070402;
+}
+
+body.is-work-03 .site-footer__copy {
+  color: rgba(248, 250, 252, 0.58);
 }
 
 .app-main {

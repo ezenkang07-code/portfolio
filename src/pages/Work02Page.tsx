@@ -527,21 +527,15 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
 
       <section
         className="work02-mockup"
-        aria-label="TEMENOS Web & Mobile Mockup"
+        aria-label="TEMENOS Mobile Mockup"
         data-header-theme="light"
       >
         <div className="work02-mockup__inner">
           <div className="work02-mockup__stage">
             <img
-              src="/images/temenos-mac.png"
-              alt="TEMENOS 데스크톱 목업"
-              className="work02-mockup__mac"
-              draggable={false}
-            />
-            <img
-              src="/images/temenos-iphone.png"
+              src="/images/temenos-mobile.png"
               alt="TEMENOS 모바일 목업"
-              className="work02-mockup__iphone"
+              className="work02-mockup__image"
               draggable={false}
             />
           </div>

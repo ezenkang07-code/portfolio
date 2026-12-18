@@ -125,7 +125,7 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
   const glassTheme: GlassTheme =
     activeFolderId === 'folder-5'
       ? work04Section
-      : activeFolderId === 'folder-3'
+      : activeFolderId === 'folder-3' || activeFolderId === 'folder-4'
         ? themedSection
         : 'light'
 

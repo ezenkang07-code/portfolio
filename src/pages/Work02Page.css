@@ -667,21 +667,12 @@
 .work02-mockup__stage {
   width: 100%;
   display: flex;
-  align-items: flex-end;
   justify-content: center;
-  gap: clamp(20px, 3vw, 48px);
 }
 
-.work02-mockup__mac {
+.work02-mockup__image {
   display: block;
-  width: clamp(280px, 56vw, 820px);
-  height: auto;
-  user-select: none;
-}
-
-.work02-mockup__iphone {
-  display: block;
-  width: clamp(92px, 15vw, 210px);
+  width: min(100%, 1100px);
   height: auto;
   user-select: none;
 }
