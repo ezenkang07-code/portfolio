@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef } from 'react'
 import gsap from 'gsap'
+import { useMagneticButtons } from '../hooks/useMagneticButtons'
 import './Work04Page.css'
 
 interface Work04PageProps {
@@ -40,7 +41,10 @@ const PACKAGE_BUBBLES = [
 export function Work04Page({ onBack: _onBack }: Work04PageProps) {
   void _onBack
   const heroImgRef = useRef<HTMLImageElement>(null)
+  const heroActionsRef = useRef<HTMLDivElement>(null)
   const logoZoomClipId = useId()
+
+  useMagneticButtons(heroActionsRef)
   const storyRingPathId = useId()
 
   useEffect(() => {
@@ -76,32 +80,39 @@ export function Work04Page({ onBack: _onBack }: Work04PageProps) {
               <p className="work04-hero__subtitle">
                 매일의 건강한 아침 루틴을 설계하는 브랜드 리추(RITU)
               </p>
-              <div className="work04-hero__actions" aria-label="RITU links">
-                <a
-                  href={RITU_DESIGN_URL || undefined}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="work04-hero__action"
-                  aria-disabled={!RITU_DESIGN_URL}
-                >
-                  Design
-                  <svg
-                    className="work04-hero__action-arrow"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    aria-hidden="true"
+              <div
+                ref={heroActionsRef}
+                className="work04-hero__actions"
+                aria-label="RITU links"
+              >
+                <span data-magnetic-zone>
+                  <a
+                    href={RITU_DESIGN_URL || undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="work04-hero__action"
+                    aria-disabled={!RITU_DESIGN_URL}
+                    data-magnetic-btn
                   >
-                    <path
-                      d="M3 8h10m0 0-4-4m4 4-4 4"
-                      stroke="currentColor"
-                      strokeWidth="1.35"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </a>
+                    Design
+                    <svg
+                      className="work04-hero__action-arrow"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M3 8h10m0 0-4-4m4 4-4 4"
+                        stroke="currentColor"
+                        strokeWidth="1.35"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </span>
               </div>
             </div>
 

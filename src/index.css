@@ -154,6 +154,12 @@ body {
   color: #111111;
 }
 
+body.is-work-01 ::selection,
+body.is-work-01::selection {
+  background-color: #F7F8FC;
+  color: #111111;
+}
+
 body.is-work-02 ::selection,
 body.is-work-02::selection {
   background-color: #BFEA98;
@@ -209,6 +215,12 @@ body.is-work-03 .site-footer__copy {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+[data-magnetic-zone] {
+  display: inline-flex;
+  padding: 10px;
+  margin: -10px;
 }
 
 @media (pointer: fine) {

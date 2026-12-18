@@ -103,12 +103,12 @@
   color: #f8fafc;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease;
+  will-change: transform;
 }
 
 .work02-hero__action:not([aria-disabled='true']):hover {
   background-color: rgba(255, 255, 255, 0.14);
-  transform: translate(2px, -2px);
 }
 
 .work02-hero__action[aria-disabled='true'] {

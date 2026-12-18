@@ -8,6 +8,7 @@ import { HERO_FOLDERS } from './data/heroFolders'
 import { scrollToTop, useSmoothScroll } from './hooks/useSmoothScroll'
 import { AboutMePage } from './pages/AboutMePage'
 import { FolderDetailPage } from './pages/FolderDetailPage'
+import { Work01Page } from './pages/Work01Page'
 import { Work02Page } from './pages/Work02Page'
 import { Work03Page } from './pages/Work03Page'
 import { Work04Page } from './pages/Work04Page'
@@ -20,20 +21,23 @@ function App() {
   const pageRef = useRef<HTMLDivElement>(null)
 
   const activeFolder = HERO_FOLDERS.find((item) => item.id === activeFolderId)
+  const isWork01 = activeFolder?.id === 'folder-2'
   const isWork02 = activeFolder?.id === 'folder-3'
   const isWork03 = activeFolder?.id === 'folder-4'
   const isWork04 = activeFolder?.id === 'folder-5'
 
   useEffect(() => {
+    document.body.classList.toggle('is-work-01', isWork01)
     document.body.classList.toggle('is-work-02', isWork02)
     document.body.classList.toggle('is-work-03', isWork03)
     document.body.classList.toggle('is-work-04', isWork04)
     return () => {
+      document.body.classList.remove('is-work-01')
       document.body.classList.remove('is-work-02')
       document.body.classList.remove('is-work-03')
       document.body.classList.remove('is-work-04')
     }
-  }, [isWork02, isWork03, isWork04])
+  }, [isWork01, isWork02, isWork03, isWork04])
 
   useEffect(() => {
     scrollToTop()
@@ -76,6 +80,8 @@ function App() {
         >
           {activeFolder?.id === 'folder-1' ? (
             <AboutMePage onBack={() => setActiveFolderId(null)} />
+          ) : isWork01 ? (
+            <Work01Page onBack={() => setActiveFolderId(null)} />
           ) : activeFolder?.id === 'folder-3' ? (
             <Work02Page onBack={() => setActiveFolderId(null)} />
           ) : isWork03 ? (

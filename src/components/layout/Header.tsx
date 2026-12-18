@@ -22,6 +22,7 @@ const WORK_FOLDERS = HERO_FOLDERS.filter((item) => item.id !== 'folder-1')
 
 export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
   const [isHidden, setIsHidden] = useState(false)
+  const [isAtTop, setIsAtTop] = useState(true)
   const [isWorkOpen, setIsWorkOpen] = useState(false)
   const [work04Section, setWork04Section] = useState<GlassTheme>('sky')
   const [themedSection, setThemedSection] = useState<GlassTheme>('charcoal')
@@ -61,6 +62,7 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
     lastScrollYRef.current = window.scrollY
 
     const updateGlassContext = () => {
+      setIsAtTop(window.scrollY <= 20)
       const headerHeight = headerRef.current?.offsetHeight ?? 60
       const probeY = headerHeight * 0.5
 
@@ -132,7 +134,9 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
   const glassTheme: GlassTheme =
     activeFolderId === 'folder-5'
       ? work04Section
-      : activeFolderId === 'folder-3' || activeFolderId === 'folder-4'
+      : activeFolderId === 'folder-2' ||
+          activeFolderId === 'folder-3' ||
+          activeFolderId === 'folder-4'
         ? themedSection
         : 'light'
 
@@ -141,7 +145,9 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
       ref={headerRef}
       className={`site-header${
         !isKv ? ` site-header--glass site-header--glass-${glassTheme}` : ''
-      }${!isKv && isHidden ? ' site-header--hidden' : ''}`}
+      }${!isKv && isAtTop ? ' site-header--kv-transparent' : ''}${
+        !isKv && isHidden ? ' site-header--hidden' : ''
+      }`}
     >
       <div className="site-header__inner">
         <div className="site-header__spacer" aria-hidden="true" />

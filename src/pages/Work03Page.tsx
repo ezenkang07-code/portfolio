@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import { useMagneticButtons } from '../hooks/useMagneticButtons'
 import './Work03Page.css'
 
 interface Work03PageProps {
@@ -32,7 +34,6 @@ const BRAND_VALUES = [
 ]
 
 const SPOQA_FONT_WEIGHTS = [400, 500, 600]
-const DESIRE_TEXT = 'What do you Desire?'
 
 const BRAND_COLORS = [
   {
@@ -72,6 +73,9 @@ const BRAND_GRAPHICS = [
 
 export function Work03Page({ onBack: _onBack }: Work03PageProps) {
   void _onBack
+  const heroActionsRef = useRef<HTMLDivElement>(null)
+
+  useMagneticButtons(heroActionsRef)
 
   return (
     <div className="work03-page">
@@ -89,57 +93,67 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
               <p className="work03-hero__subtitle">
                 한 모금의 여유, 크래프트 맥주 SIPD
               </p>
-              <div className="work03-hero__actions" aria-label="SIPD links">
-                <a
-                  href={SIPD_SITE_URL || undefined}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="work03-hero__action"
-                  aria-disabled={!SIPD_SITE_URL}
-                >
-                  Web
-                  <svg
-                    className="work03-hero__action-arrow"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    aria-hidden="true"
+              <div
+                ref={heroActionsRef}
+                className="work03-hero__actions"
+                aria-label="SIPD links"
+              >
+                <span data-magnetic-zone>
+                  <a
+                    href={SIPD_SITE_URL || undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="work03-hero__action"
+                    aria-disabled={!SIPD_SITE_URL}
+                    data-magnetic-btn
                   >
-                    <path
-                      d="M3 8h10m0 0-4-4m4 4-4 4"
-                      stroke="currentColor"
-                      strokeWidth="1.35"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </a>
-                <a
-                  href={SIPD_DESIGN_URL || undefined}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="work03-hero__action"
-                  aria-disabled={!SIPD_DESIGN_URL}
-                >
-                  Design
-                  <svg
-                    className="work03-hero__action-arrow"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    aria-hidden="true"
+                    Web
+                    <svg
+                      className="work03-hero__action-arrow"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M3 8h10m0 0-4-4m4 4-4 4"
+                        stroke="currentColor"
+                        strokeWidth="1.35"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </span>
+                <span data-magnetic-zone>
+                  <a
+                    href={SIPD_DESIGN_URL || undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="work03-hero__action"
+                    aria-disabled={!SIPD_DESIGN_URL}
+                    data-magnetic-btn
                   >
-                    <path
-                      d="M3 8h10m0 0-4-4m4 4-4 4"
-                      stroke="currentColor"
-                      strokeWidth="1.35"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </a>
+                    Design
+                    <svg
+                      className="work03-hero__action-arrow"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M3 8h10m0 0-4-4m4 4-4 4"
+                        stroke="currentColor"
+                        strokeWidth="1.35"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </span>
               </div>
             </div>
 
@@ -419,36 +433,6 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
                 </div>
               </div>
             </div>
-          </div>
-          <div className="work03-story__desire" aria-hidden="true">
-            <p className="work03-story__desire-line">
-              {Array.from(DESIRE_TEXT).map((character, index) => (
-                <span
-                  key={index}
-                  className={
-                    character === ' '
-                      ? 'work03-story__desire-space'
-                      : 'work03-story__desire-char'
-                  }
-                >
-                  {character === ' ' ? '\u00a0' : character}
-                </span>
-              ))}
-            </p>
-            <p className="work03-story__desire-line work03-story__desire-line--flipped">
-              {Array.from(DESIRE_TEXT).map((character, index) => (
-                <span
-                  key={index}
-                  className={
-                    character === ' '
-                      ? 'work03-story__desire-space'
-                      : 'work03-story__desire-char'
-                  }
-                >
-                  {character === ' ' ? '\u00a0' : character}
-                </span>
-              ))}
-            </p>
           </div>
         </section>
 

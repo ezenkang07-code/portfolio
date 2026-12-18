@@ -17,25 +17,19 @@
   padding: 36px var(--page-gutter) 72px;
   background-color: #1a1a1a;
   background-image:
-    linear-gradient(
-      180deg,
+    linear-gradient(180deg,
       rgba(7, 4, 2, 0) 38%,
-      rgba(7, 4, 2, 0.68) 100%
-    ),
-    linear-gradient(
-      45deg,
+      rgba(7, 4, 2, 0.68) 100%),
+    linear-gradient(45deg,
       #070402 25%,
       transparent 25%,
       transparent 75%,
-      #070402 75%
-    ),
-    linear-gradient(
-      45deg,
+      #070402 75%),
+    linear-gradient(45deg,
       #070402 25%,
       transparent 25%,
       transparent 75%,
-      #070402 75%
-    );
+      #070402 75%);
   background-size: 100% 100%, 112px 112px, 112px 112px;
   background-position: 0 0, 0 0, 56px 56px;
   background-attachment: scroll, fixed, fixed;
@@ -125,7 +119,8 @@
   font-size: 14px;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease;
+  will-change: transform;
 }
 
 .work03-hero__action-arrow {
@@ -140,7 +135,6 @@
 
 .work03-hero__action:not([aria-disabled='true']):hover {
   background-color: rgba(255, 255, 255, 0.14);
-  transform: translate(2px, -2px);
 }
 
 .work03-hero__action[aria-disabled='true'] {
@@ -547,20 +541,16 @@
   width: 100%;
   background-color: #FBF8EC;
   background-image:
-    linear-gradient(
-      45deg,
+    linear-gradient(45deg,
       rgba(26, 26, 26, 0.045) 25%,
       transparent 25%,
       transparent 75%,
-      rgba(26, 26, 26, 0.045) 75%
-    ),
-    linear-gradient(
-      45deg,
+      rgba(26, 26, 26, 0.045) 75%),
+    linear-gradient(45deg,
       rgba(26, 26, 26, 0.045) 25%,
       transparent 25%,
       transparent 75%,
-      rgba(26, 26, 26, 0.045) 75%
-    ),
+      rgba(26, 26, 26, 0.045) 75%),
     linear-gradient(180deg, #FBF8EC 0%, #E53C30 100%);
   background-size: 112px 112px, 112px 112px, 100% 100%;
   background-position: 0 0, 56px 56px, 0 0;
@@ -570,14 +560,14 @@
 
 .work03-story {
   width: 100%;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  min-height: clamp(560px, 68vh, 720px);
 }
 
 .work03-story__left {
   position: relative;
-  padding: 120px 48px 64px var(--page-gutter);
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 120px var(--page-gutter) 80px;
   display: flex;
   flex-direction: column;
 }
@@ -597,8 +587,8 @@
 
 .work03-story__body {
   display: flex;
-  flex-direction: column;
-  gap: 48px;
+  align-items: flex-start;
+  gap: clamp(40px, 5vw, 72px);
 }
 
 .work03-story__lang {
@@ -625,66 +615,6 @@
   color: rgba(26, 26, 26, 0.8);
 }
 
-.work03-story__desire {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(36px, 5vw, 72px);
-  overflow: hidden;
-  padding: 48px var(--page-gutter);
-}
-
-.work03-story__desire-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(3px, 0.45vw, 7px);
-  width: 100%;
-  max-width: 640px;
-  color: rgba(229, 60, 48, 0.5);
-  font-family: 'Dela Gothic One', sans-serif;
-  font-size: clamp(28px, 4vw, 58px);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-
-.work03-story__desire-char {
-  display: inline-flex;
-  flex: 0 0 0.82em;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 1;
-  font-size: 0.62em;
-}
-
-.work03-story__desire-space {
-  flex: 0 0 0.32em;
-}
-
-.work03-story__desire-char:nth-child(4n + 1) {
-  transform: translateY(-0.1em) rotate(-3deg);
-}
-
-.work03-story__desire-char:nth-child(4n + 2) {
-  transform: translateY(0.12em) rotate(2deg);
-}
-
-.work03-story__desire-char:nth-child(4n + 3) {
-  transform: translateY(-0.06em) rotate(3deg);
-}
-
-.work03-story__desire-char:nth-child(4n) {
-  transform: translateY(0.14em) rotate(-2deg);
-}
-
-.work03-story__desire-line--flipped {
-  color: rgba(21, 165, 182, 0.5);
-  transform: scaleY(-1);
-}
-
 .work03-story__stanza {
   color: #1a1a1a;
   font-size: 14px;
@@ -701,7 +631,7 @@
   width: 100%;
   max-width: var(--page-max-width);
   margin: 0 auto;
-  padding: 120px var(--page-gutter) 104px;
+  padding: 112px var(--page-gutter) 104px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
@@ -795,13 +725,9 @@
     gap: 52px;
   }
 
-  .work03-story {
-    grid-template-columns: 1fr;
-    min-height: auto;
-  }
-
-  .work03-story__desire {
-    display: none;
+  .work03-story__body {
+    flex-direction: column;
+    gap: 40px;
   }
 
   .work03-package__inner {

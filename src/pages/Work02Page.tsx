@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { useMagneticButtons } from '../hooks/useMagneticButtons'
 import './Work02Page.css'
 
 interface Work02PageProps {
@@ -78,6 +79,9 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
   void _onBack
   const topTrackRef = useRef<HTMLDivElement>(null)
   const bottomTrackRef = useRef<HTMLDivElement>(null)
+  const heroActionsRef = useRef<HTMLDivElement>(null)
+
+  useMagneticButtons(heroActionsRef)
 
   useEffect(() => {
     const setupRowMarquee = (
@@ -143,38 +147,44 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
                 <p className="work02-hero__subtitle">
                   프라이빗 웰니스 하우스 테메노스
                 </p>
-                <div className="work02-hero__actions" aria-label="TEMENOS links">
+                <div
+                  ref={heroActionsRef}
+                  className="work02-hero__actions"
+                  aria-label="TEMENOS links"
+                >
                   {[
                     { label: 'Web', url: TEMENOS_SITE_URL },
                     { label: 'Design', url: TEMENOS_DESIGN_URL },
                     { label: 'Proposal', url: TEMENOS_PLAN_URL },
                   ].map(({ label, url }) => (
-                    <a
-                      key={label}
-                      href={url || undefined}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="work02-hero__action"
-                      aria-disabled={!url}
-                    >
-                      {label}
-                      <svg
-                        className="work02-hero__action-arrow"
-                        width="14"
-                        height="14"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        aria-hidden="true"
+                    <span key={label} data-magnetic-zone>
+                      <a
+                        href={url || undefined}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="work02-hero__action"
+                        aria-disabled={!url}
+                        data-magnetic-btn
                       >
-                        <path
-                          d="M3 8h10m0 0-4-4m4 4-4 4"
-                          stroke="currentColor"
-                          strokeWidth="1.35"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </a>
+                        {label}
+                        <svg
+                          className="work02-hero__action-arrow"
+                          width="14"
+                          height="14"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M3 8h10m0 0-4-4m4 4-4 4"
+                            stroke="currentColor"
+                            strokeWidth="1.35"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </a>
+                    </span>
                   ))}
                 </div>
               </div>
