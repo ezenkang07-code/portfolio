@@ -70,7 +70,9 @@ const CELLAR_ROWS = [
 ]
 
 
-const TEMENOS_HOME_URL = 'https://temenos-house.vercel.app/'
+const TEMENOS_SITE_URL = 'https://temenos-house.vercel.app/'
+const TEMENOS_DESIGN_URL = 'https://www.figma.com/design/6BRg1AAj1gm7peGDusJJYE/%EA%B0%9C%EC%9D%B8%EC%82%AC%EC%9D%B4%ED%8A%B8?node-id=84-1878&t=tkgDptDCxM9CyWpj-1'
+const TEMENOS_PLAN_URL = 'https://www.figma.com/design/6BRg1AAj1gm7peGDusJJYE/%EA%B0%9C%EC%9D%B8%EC%82%AC%EC%9D%B4%ED%8A%B8?node-id=0-1&t=tkgDptDCxM9CyWpj-1'
 
 export function Work02Page({ onBack: _onBack }: Work02PageProps) {
   void _onBack
@@ -141,6 +143,40 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
                 <p className="work02-hero__subtitle">
                   프라이빗 웰니스 하우스 테메노스
                 </p>
+                <div className="work02-hero__actions" aria-label="TEMENOS links">
+                  {[
+                    { label: 'Web', url: TEMENOS_SITE_URL },
+                    { label: 'Design', url: TEMENOS_DESIGN_URL },
+                    { label: 'Proposal', url: TEMENOS_PLAN_URL },
+                  ].map(({ label, url }) => (
+                    <a
+                      key={label}
+                      href={url || undefined}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="work02-hero__action"
+                      aria-disabled={!url}
+                    >
+                      {label}
+                      <svg
+                        className="work02-hero__action-arrow"
+                        width="14"
+                        height="14"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M3 8h10m0 0-4-4m4 4-4 4"
+                          stroke="currentColor"
+                          strokeWidth="1.35"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </a>
+                  ))}
+                </div>
               </div>
 
               <div className="work02-hero__bottom">
@@ -149,31 +185,6 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
                     <h2 className="work02-hero__label">DATE</h2>
                     <p className="work02-hero__meta">2026.11 - 2026.12</p>
                   </div>
-
-                  <a
-                    href={TEMENOS_HOME_URL || '#'}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="work02-hero__shortcut"
-                  >
-                    <span>바로가기</span>
-                    <svg
-                      className="work02-hero__shortcut-arrow"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 14 14"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M4 10L10 4M10 4H5M10 4V9"
-                        stroke="currentColor"
-                        strokeWidth="1.35"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </a>
                 </div>
 
                 <div className="work02-hero__overview">

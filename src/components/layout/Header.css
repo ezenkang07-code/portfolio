@@ -45,9 +45,11 @@
 }
 
 .site-header--glass-charcoal {
-  background-color: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  background-color: rgba(7, 4, 2, 0.72);
+}
+
+.site-header--glass-graphite {
+  background-color: rgba(26, 26, 26, 0.72);
 }
 
 .site-header--glass-olive {
@@ -59,28 +61,34 @@
 }
 
 .site-header--glass-dark .site-header__brand,
-.site-header--glass-charcoal .site-header__brand {
+.site-header--glass-charcoal .site-header__brand,
+.site-header--glass-graphite .site-header__brand {
   color: #f8fafc;
 }
 
 .site-header--glass-dark .site-header__link,
-.site-header--glass-charcoal .site-header__link {
+.site-header--glass-charcoal .site-header__link,
+.site-header--glass-graphite .site-header__link {
   color: #94a3b8;
 }
 
-.site-header--glass-charcoal .site-header__link {
+.site-header--glass-charcoal .site-header__link,
+.site-header--glass-graphite .site-header__link {
   color: rgba(248, 250, 252, 0.68);
 }
 
 .site-header--glass-dark .site-header__link:hover,
 .site-header--glass-dark .site-header__link--active,
 .site-header--glass-charcoal .site-header__link:hover,
-.site-header--glass-charcoal .site-header__link--active {
+.site-header--glass-charcoal .site-header__link--active,
+.site-header--glass-graphite .site-header__link:hover,
+.site-header--glass-graphite .site-header__link--active {
   color: #f8fafc;
 }
 
 .site-header--glass-dark .site-header__divider,
-.site-header--glass-charcoal .site-header__divider {
+.site-header--glass-charcoal .site-header__divider,
+.site-header--glass-graphite .site-header__divider {
   background-color: rgba(248, 250, 252, 0.14);
 }
 
@@ -168,7 +176,8 @@
 }
 
 .site-header--glass-dark .site-header__dropdown,
-.site-header--glass-charcoal .site-header__dropdown {
+.site-header--glass-charcoal .site-header__dropdown,
+.site-header--glass-graphite .site-header__dropdown {
   background: rgba(24, 24, 28, 0.9);
   border-color: rgba(255, 255, 255, 0.14);
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
@@ -198,14 +207,17 @@
 }
 
 .site-header--glass-dark .site-header__dropdown-item,
-.site-header--glass-charcoal .site-header__dropdown-item {
+.site-header--glass-charcoal .site-header__dropdown-item,
+.site-header--glass-graphite .site-header__dropdown-item {
   color: rgba(248, 250, 252, 0.72);
 }
 
 .site-header--glass-dark .site-header__dropdown-item:hover,
 .site-header--glass-dark .site-header__dropdown-item--active,
 .site-header--glass-charcoal .site-header__dropdown-item:hover,
-.site-header--glass-charcoal .site-header__dropdown-item--active {
+.site-header--glass-charcoal .site-header__dropdown-item--active,
+.site-header--glass-graphite .site-header__dropdown-item:hover,
+.site-header--glass-graphite .site-header__dropdown-item--active {
   background-color: rgba(255, 255, 255, 0.1);
   color: #f8fafc;
 }

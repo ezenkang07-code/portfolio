@@ -8,7 +8,14 @@ interface HeaderProps {
   onSelectFolder: (folderId: string | null) => void
 }
 
-type GlassTheme = 'light' | 'sky' | 'dark' | 'ice' | 'charcoal' | 'olive'
+type GlassTheme =
+  | 'light'
+  | 'sky'
+  | 'dark'
+  | 'ice'
+  | 'charcoal'
+  | 'graphite'
+  | 'olive'
 
 const ABOUT_FOLDER = HERO_FOLDERS.find((item) => item.id === 'folder-1')
 const WORK_FOLDERS = HERO_FOLDERS.filter((item) => item.id !== 'folder-1')
