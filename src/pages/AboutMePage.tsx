@@ -5,21 +5,23 @@ interface AboutMePageProps {
 }
 
 const EXPERIENCES = [
-  { id: 'exp-1', title: 'Lorem ipsum dolor sit amet (2개월)', date: '2021. 06' },
-  { id: 'exp-2', title: 'Consectetur adipiscing elit sed do', date: '2023. 12' },
-  { id: 'exp-3', title: 'Eiusmod tempor incididunt ut labore', date: '2024. 03' },
-  { id: 'exp-4', title: 'Dolore magna aliqua ut enim ad minim', date: '2024. 05' },
-  { id: 'exp-5', title: 'Veniam quis nostrud exercitation ullamco', date: '2024. 09' },
-  { id: 'exp-6', title: 'Laboris nisi ut aliquip ex ea commodo', date: '2024. 10' },
-  { id: 'exp-7', title: 'Consequat duis aute irure dolor in', date: '2025. 02' },
-  { id: 'exp-8', title: 'Reprehenderit in voluptate velit esse', date: '2025. 05' },
-  { id: 'exp-9', title: 'Cillum dolore eu fugiat nulla pariatur', date: '2025. 09' },
+  {
+    id: 'exp-1',
+    date: '2026.08 - 2027.01',
+    title: (
+      <>
+        이젠아카데미컴퓨터학원 인천직영캠퍼스
+        <br />
+        &lsquo;SEO 최적화 디지털 브랜딩 UI/UX 웹서비스 구현&rsquo; 과정
+      </>
+    ),
+  },
+  { id: 'exp-2', title: 'KFC 아르바이트', date: '2025.12 - 2026.01' },
 ]
 
 const EDUCATIONS = [
-  { id: 'edu-1', title: 'Lorem ipsum dolor sit amet', date: '2014. 02' },
-  { id: 'edu-2', title: 'Consectetur adipiscing elit', date: '2018. 02' },
-  { id: 'edu-3', title: 'Sed do eiusmod tempor incididunt', date: '2023. 02' },
+  { id: 'edu-1', title: '연수여자고등학교 졸업', date: '2026.02' },
+  { id: 'edu-2', title: '연성중학교 졸업', date: '2023.02' },
 ]
 
 export function AboutMePage({ onBack: _onBack }: AboutMePageProps) {
@@ -30,18 +32,20 @@ export function AboutMePage({ onBack: _onBack }: AboutMePageProps) {
 
       <div className="about-bento">
         {/* Row 1: Editorial Top Strip */}
-        <div className="about-cell about-cell--top-left about-line-bottom about-line-right">
-          <span className="about-strip-label">KANG JIYOON</span>
-        </div>
+        <div
+          className="about-cell about-cell--top-left about-line-bottom about-line-right"
+          aria-hidden="true"
+        />
 
         <div
           className="about-cell about-cell--top-mid about-line-bottom about-line-right"
           aria-hidden="true"
         />
 
-        <div className="about-cell about-cell--top-right about-line-bottom">
-          <span className="about-strip-label">DESIGN PORTFOLIO</span>
-        </div>
+        <div
+          className="about-cell about-cell--top-right about-line-bottom"
+          aria-hidden="true"
+        />
 
         {/* Left Column Rows 2-3: Portrait */}
         <div className="about-cell about-cell--photo about-line-bottom about-line-right">
@@ -66,9 +70,9 @@ export function AboutMePage({ onBack: _onBack }: AboutMePageProps) {
         <div className="about-cell about-cell--character about-line-top about-line-bottom about-line-right">
           <h2 className="about-section-heading">Character</h2>
           <p className="about-body-copy">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit
+            열정 넘치는, 긍정적인, 도전하는, 유연한,
             <br />
-            Sed do eiusmod tempor incididunt ut labore et dolore
+            성실한, 빠른 실행력, 그리고 진심
           </p>
         </div>
 
@@ -119,7 +123,7 @@ export function AboutMePage({ onBack: _onBack }: AboutMePageProps) {
         <div className="about-cell about-cell--tools about-line-right">
           <h2 className="about-section-heading">Tools</h2>
           <p className="about-body-copy">
-            Lorem, Ipsum, Dolor, Sit, Amet, Consectetur
+            Photoshop, Figma, Visual Studio Code, Antigravity
           </p>
         </div>
 

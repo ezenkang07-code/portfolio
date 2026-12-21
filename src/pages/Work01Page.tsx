@@ -11,6 +11,9 @@ const MELLOWAY_SITE_URL = ''
 const MELLOWAY_DESIGN_URL = ''
 const MELLOWAY_PLAN_URL = ''
 
+// TODO: 준비중 안내 해제 시 false로 변경하세요.
+const IS_MELLOWAY_COMING_SOON = true
+
 export function Work01Page({ onBack: _onBack }: Work01PageProps) {
   void _onBack
   const heroActionsRef = useRef<HTMLDivElement>(null)
@@ -69,6 +72,25 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
       ctx.revert()
     }
   }, [])
+
+  if (IS_MELLOWAY_COMING_SOON) {
+    return (
+      <div className="work01-page">
+        <section
+          className="work01-coming-soon"
+          aria-label="MELLOWAY 준비중"
+          data-header-theme="light"
+        >
+          <div className="work01-coming-soon__inner">
+            <h1 className="work01-coming-soon__title">MELLOWAY</h1>
+            <p className="work01-coming-soon__message">
+              현재 페이지 준비중입니다.
+            </p>
+          </div>
+        </section>
+      </div>
+    )
+  }
 
   return (
     <div className="work01-page">

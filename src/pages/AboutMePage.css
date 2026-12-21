@@ -229,7 +229,7 @@
 
 .about-timeline-item {
   display: grid;
-  grid-template-columns: 74px minmax(0, 1fr);
+  grid-template-columns: 120px minmax(0, 1fr);
   column-gap: 16px;
   align-items: baseline;
   font-size: 13.5px;

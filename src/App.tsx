@@ -15,10 +15,48 @@ import { Work04Page } from './pages/Work04Page'
 import { HeroSection } from './sections/HeroSection'
 import { KvEmailSection } from './sections/KvEmailSection'
 
+function getFolderIdFromHash(): string | null {
+  const hash = window.location.hash.replace(/^#/, '')
+  if (!hash) return null
+  const decoded = decodeURIComponent(hash)
+  const matched = HERO_FOLDERS.find(
+    (item) => item.id === decoded || item.label === decoded,
+  )
+  return matched ? matched.id : null
+}
+
+function getHashForFolder(folderId: string | null): string {
+  if (!folderId) return `${window.location.pathname}${window.location.search}`
+  const folder = HERO_FOLDERS.find((item) => item.id === folderId)
+  const slug = folder ? encodeURIComponent(folder.label) : folderId
+  return `#${slug}`
+}
+
 function App() {
   useSmoothScroll()
-  const [activeFolderId, setActiveFolderId] = useState<string | null>(null)
+  const [activeFolderId, setActiveFolderId] = useState<string | null>(() =>
+    getFolderIdFromHash(),
+  )
   const pageRef = useRef<HTMLDivElement>(null)
+
+  const handleSelectFolder = (folderId: string | null) => {
+    if (folderId === activeFolderId) return
+    setActiveFolderId(folderId)
+    window.history.pushState({ folderId }, '', getHashForFolder(folderId))
+  }
+
+  useEffect(() => {
+    const handlePopState = (event: PopStateEvent) => {
+      const stateFolderId =
+        (event.state as { folderId?: string | null } | null)?.folderId ?? null
+      setActiveFolderId(stateFolderId ?? getFolderIdFromHash())
+    }
+
+    window.addEventListener('popstate', handlePopState)
+    return () => {
+      window.removeEventListener('popstate', handlePopState)
+    }
+  }, [])
 
   const activeFolder = HERO_FOLDERS.find((item) => item.id === activeFolderId)
   const isWork01 = activeFolder?.id === 'folder-2'
@@ -70,7 +108,7 @@ function App() {
       <CustomCursor />
       <Header
         activeFolderId={activeFolderId}
-        onSelectFolder={setActiveFolderId}
+        onSelectFolder={handleSelectFolder}
       />
       <main className="app-main">
         <div
@@ -79,23 +117,23 @@ function App() {
           className="app-page-transition"
         >
           {activeFolder?.id === 'folder-1' ? (
-            <AboutMePage onBack={() => setActiveFolderId(null)} />
+            <AboutMePage onBack={() => handleSelectFolder(null)} />
           ) : isWork01 ? (
-            <Work01Page onBack={() => setActiveFolderId(null)} />
+            <Work01Page onBack={() => handleSelectFolder(null)} />
           ) : activeFolder?.id === 'folder-3' ? (
-            <Work02Page onBack={() => setActiveFolderId(null)} />
+            <Work02Page onBack={() => handleSelectFolder(null)} />
           ) : isWork03 ? (
-            <Work03Page onBack={() => setActiveFolderId(null)} />
+            <Work03Page onBack={() => handleSelectFolder(null)} />
           ) : isWork04 ? (
-            <Work04Page onBack={() => setActiveFolderId(null)} />
+            <Work04Page onBack={() => handleSelectFolder(null)} />
           ) : activeFolder ? (
             <FolderDetailPage
               folder={activeFolder}
-              onBack={() => setActiveFolderId(null)}
+              onBack={() => handleSelectFolder(null)}
             />
           ) : (
             <>
-              <HeroSection onSelectFolder={setActiveFolderId} />
+              <HeroSection onSelectFolder={handleSelectFolder} />
               <KvEmailSection />
             </>
           )}

@@ -6,6 +6,38 @@
   flex-direction: column;
 }
 
+.work01-coming-soon {
+  width: 100%;
+  min-height: calc(100vh - 60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px var(--page-gutter);
+}
+
+.work01-coming-soon__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.work01-coming-soon__title {
+  font-family: 'Bagel Fat One', system-ui;
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #111111;
+}
+
+.work01-coming-soon__message {
+  font-size: 16px;
+  font-weight: 400;
+  color: #555555;
+}
+
 .work01-hero-section {
   position: relative;
   width: 100%;

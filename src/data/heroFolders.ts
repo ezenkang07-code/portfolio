@@ -30,7 +30,7 @@ export const HERO_FOLDERS: HeroFolderItem[] = [
   },
   {
     id: 'folder-2',
-    label: 'work 01',
+    label: 'MELLOWAY',
     positionClass: 'hero-folder--2',
     previewImages: ['/images/melloway01.png', '/images/melloway02.png'],
     palette: {
@@ -43,7 +43,7 @@ export const HERO_FOLDERS: HeroFolderItem[] = [
   },
   {
     id: 'folder-3',
-    label: 'work 02',
+    label: 'TEMENOS',
     positionClass: 'hero-folder--3',
     previewImages: ['/images/valley-slide-3.jpg', '/images/temenos01.jpg'],
     palette: {
@@ -56,7 +56,7 @@ export const HERO_FOLDERS: HeroFolderItem[] = [
   },
   {
     id: 'folder-4',
-    label: 'work 03',
+    label: 'SIPD',
     positionClass: 'hero-folder--4',
     previewImages: [
       '/images/beer-apple.png',
@@ -73,7 +73,7 @@ export const HERO_FOLDERS: HeroFolderItem[] = [
   },
   {
     id: 'folder-5',
-    label: 'work 04',
+    label: 'RITU',
     positionClass: 'hero-folder--5',
     previewImages: ['/images/probiotics.png', '/images/stick.png'],
     palette: {

@@ -3,8 +3,8 @@ import './KvEmailSection.css'
 export function KvEmailSection() {
   return (
     <section className="kv-email" aria-label="Contact Email">
-      <a href="mailto:ezenkang07@gmail.com" className="kv-email__link">
-        ezenkang07@gmail.com
+      <a href="mailto:kangjy0320@naver.com" className="kv-email__link">
+        kangjy0320@naver.com
       </a>
     </section>
   )

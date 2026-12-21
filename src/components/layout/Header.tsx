@@ -164,63 +164,61 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
           Jiyoon’s Portfolio
         </button>
 
-        {!isKv && (
-          <nav className="site-header__nav" aria-label="Portfolio Navigation">
-            {ABOUT_FOLDER && (
-              <button
-                type="button"
-                className={`site-header__link ${
-                  activeFolderId === ABOUT_FOLDER.id
-                    ? 'site-header__link--active'
-                    : ''
-                }`}
-                onClick={() => {
-                  setIsWorkOpen(false)
-                  onSelectFolder(ABOUT_FOLDER.id)
-                }}
-              >
-                {ABOUT_FOLDER.label}
-              </button>
+        <nav className="site-header__nav" aria-label="Portfolio Navigation">
+          {ABOUT_FOLDER && (
+            <button
+              type="button"
+              className={`site-header__link ${
+                activeFolderId === ABOUT_FOLDER.id
+                  ? 'site-header__link--active'
+                  : ''
+              }`}
+              onClick={() => {
+                setIsWorkOpen(false)
+                onSelectFolder(ABOUT_FOLDER.id)
+              }}
+            >
+              {ABOUT_FOLDER.label}
+            </button>
+          )}
+
+          <div ref={workMenuRef} className="site-header__dropdown-wrap">
+            <button
+              type="button"
+              className={`site-header__link site-header__work-trigger ${
+                isWorkActive ? 'site-header__link--active' : ''
+              }`}
+              aria-expanded={isWorkOpen}
+              aria-haspopup="menu"
+              onClick={() => setIsWorkOpen((prev) => !prev)}
+            >
+              work
+            </button>
+
+            {isWorkOpen && (
+              <div className="site-header__dropdown" role="menu">
+                {WORK_FOLDERS.map((folder) => (
+                  <button
+                    key={folder.id}
+                    type="button"
+                    role="menuitem"
+                    className={`site-header__dropdown-item ${
+                      activeFolderId === folder.id
+                        ? 'site-header__dropdown-item--active'
+                        : ''
+                    }`}
+                    onClick={() => {
+                      onSelectFolder(folder.id)
+                      setIsWorkOpen(false)
+                    }}
+                  >
+                    {folder.label}
+                  </button>
+                ))}
+              </div>
             )}
-
-            <div ref={workMenuRef} className="site-header__dropdown-wrap">
-              <button
-                type="button"
-                className={`site-header__link site-header__work-trigger ${
-                  isWorkActive ? 'site-header__link--active' : ''
-                }`}
-                aria-expanded={isWorkOpen}
-                aria-haspopup="menu"
-                onClick={() => setIsWorkOpen((prev) => !prev)}
-              >
-                work
-              </button>
-
-              {isWorkOpen && (
-                <div className="site-header__dropdown" role="menu">
-                  {WORK_FOLDERS.map((folder) => (
-                    <button
-                      key={folder.id}
-                      type="button"
-                      role="menuitem"
-                      className={`site-header__dropdown-item ${
-                        activeFolderId === folder.id
-                          ? 'site-header__dropdown-item--active'
-                          : ''
-                      }`}
-                      onClick={() => {
-                        onSelectFolder(folder.id)
-                        setIsWorkOpen(false)
-                      }}
-                    >
-                      {folder.label}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          </nav>
-        )}
+          </div>
+        </nav>
       </div>
 
       <div className="site-header__divider" aria-hidden="true" />
