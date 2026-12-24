@@ -145,7 +145,7 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
                     aria-disabled={!SIPD_DESIGN_URL}
                     data-magnetic-btn
                   >
-                    Design
+                    Figma
                     <svg
                       className="work03-hero__action-arrow"
                       width="14"
@@ -540,7 +540,7 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
                 aria-disabled={!SIPD_DESIGN_URL}
                 data-magnetic-btn
               >
-                Design
+                Figma
                 <svg
                   className="work03-hero__action-arrow"
                   width="14"

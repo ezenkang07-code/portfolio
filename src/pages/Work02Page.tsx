@@ -164,7 +164,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
                 >
                   {[
                     { label: 'Web', url: TEMENOS_SITE_URL },
-                    { label: 'Design', url: TEMENOS_DESIGN_URL },
+                    { label: 'Figma', url: TEMENOS_DESIGN_URL },
                     { label: 'Proposal', url: TEMENOS_PLAN_URL },
                   ].map(({ label, url }) => (
                     <span key={label} data-magnetic-zone>
@@ -596,7 +596,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
           >
             {[
               { label: 'Web', url: TEMENOS_SITE_URL },
-              { label: 'Design', url: TEMENOS_DESIGN_URL },
+              { label: 'Figma', url: TEMENOS_DESIGN_URL },
               { label: 'Proposal', url: TEMENOS_PLAN_URL },
             ].map(({ label, url }) => (
               <span key={label} data-magnetic-zone>

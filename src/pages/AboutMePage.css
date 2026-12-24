@@ -4,7 +4,8 @@
   width: 100%;
   max-width: var(--page-max-width);
   margin: 0 auto;
-  padding: 28px var(--page-gutter) 72px;
+  padding: 64px var(--page-gutter) 96px;
+  scroll-margin-top: 60px;
   display: flex;
   flex-direction: column;
   gap: 20px;

@@ -79,32 +79,32 @@
 }
 
 .hero-folder--1 {
-  top: 12%;
-  left: 4%;
+  top: 22%;
+  left: 5%;
   --folder-rotate: -10deg;
 }
 
 .hero-folder--2 {
   top: 15%;
-  left: 56%;
+  left: 48%;
   --folder-rotate: 6deg;
 }
 
 .hero-folder--3 {
   top: 14%;
-  right: 4%;
+  right: 9%;
   --folder-rotate: -7deg;
 }
 
 .hero-folder--4 {
   bottom: 10%;
-  left: 10%;
+  left: 11%;
   --folder-rotate: 8deg;
 }
 
 .hero-folder--5 {
   bottom: 8%;
-  right: 8%;
+  right: 13%;
   --folder-rotate: -9deg;
 }
 

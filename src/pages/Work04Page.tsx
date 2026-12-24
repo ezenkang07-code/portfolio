@@ -95,41 +95,13 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
                 aria-label="RITU links"
               >
                 <span data-magnetic-zone>
-                  <a
-                    href={RITU_DESIGN_URL || undefined}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="work04-hero__action"
-                    aria-disabled={!RITU_DESIGN_URL}
-                    data-magnetic-btn
-                  >
-                    Design
-                    <svg
-                      className="work04-hero__action-arrow"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M3 8h10m0 0-4-4m4 4-4 4"
-                        stroke="currentColor"
-                        strokeWidth="1.35"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </a>
-                </span>
-                <span data-magnetic-zone>
                   <button
                     type="button"
                     className="work04-hero__action"
                     onClick={onOpenPage}
                     data-magnetic-btn
                   >
-                    Page
+                    Detail
                     <svg
                       className="work04-hero__action-arrow"
                       width="14"
@@ -147,6 +119,34 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
                       />
                     </svg>
                   </button>
+                </span>
+                <span data-magnetic-zone>
+                  <a
+                    href={RITU_DESIGN_URL || undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="work04-hero__action"
+                    aria-disabled={!RITU_DESIGN_URL}
+                    data-magnetic-btn
+                  >
+                    Figma
+                    <svg
+                      className="work04-hero__action-arrow"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M3 8h10m0 0-4-4m4 4-4 4"
+                        stroke="currentColor"
+                        strokeWidth="1.35"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </a>
                 </span>
               </div>
             </div>
@@ -614,41 +614,13 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
               aria-label="RITU links"
             >
               <span data-magnetic-zone>
-                <a
-                  href={RITU_DESIGN_URL || undefined}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="work04-hero__action"
-                  aria-disabled={!RITU_DESIGN_URL}
-                  data-magnetic-btn
-                >
-                  Design
-                  <svg
-                    className="work04-hero__action-arrow"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M3 8h10m0 0-4-4m4 4-4 4"
-                      stroke="currentColor"
-                      strokeWidth="1.35"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </a>
-              </span>
-              <span data-magnetic-zone>
                 <button
                   type="button"
                   className="work04-hero__action"
                   onClick={onOpenPage}
                   data-magnetic-btn
                 >
-                  Page
+                  Detail
                   <svg
                     className="work04-hero__action-arrow"
                     width="14"
@@ -666,6 +638,34 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
                     />
                   </svg>
                 </button>
+              </span>
+              <span data-magnetic-zone>
+                <a
+                  href={RITU_DESIGN_URL || undefined}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="work04-hero__action"
+                  aria-disabled={!RITU_DESIGN_URL}
+                  data-magnetic-btn
+                >
+                  Figma
+                  <svg
+                    className="work04-hero__action-arrow"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 8h10m0 0-4-4m4 4-4 4"
+                      stroke="currentColor"
+                      strokeWidth="1.35"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </a>
               </span>
             </div>
           </div>

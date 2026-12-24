@@ -1,7 +1,7 @@
 import './AboutMePage.css'
 
 interface AboutMePageProps {
-  onBack: () => void
+  onBack?: () => void
 }
 
 const EXPERIENCES = [
@@ -24,10 +24,10 @@ const EDUCATIONS = [
   { id: 'edu-2', title: '연성중학교 졸업', date: '2023.02' },
 ]
 
-export function AboutMePage({ onBack: _onBack }: AboutMePageProps) {
+export function AboutMePage({ onBack: _onBack }: AboutMePageProps = {}) {
   void _onBack
   return (
-    <section className="about-page" aria-label="About Me">
+    <section id="about-me" className="about-page" aria-label="About Me">
       <div className="about-page__topbar" aria-hidden="true" />
 
       <div className="about-bento">

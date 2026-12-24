@@ -17,15 +17,18 @@ export interface HeroFolderItem {
 export const HERO_FOLDERS: HeroFolderItem[] = [
   {
     id: 'folder-1',
-    label: 'about me',
+    label: 'dewly',
     positionClass: 'hero-folder--1',
-    previewImages: ['/images/about-me-img.jpg'],
+    previewImages: [
+      '/icon/dewly-package.svg',
+      '/icon/dewly-package-2.svg',
+    ],
     palette: {
-      filter: 'hue-rotate(175deg) saturate(1.05) brightness(1.18)',
-      cavityTop: '#C49D35',
-      cavityBottom: '#D6B046',
+      filter: 'hue-rotate(205deg) saturate(0.8) brightness(1.2)',
+      cavityTop: '#D4AC4A',
+      cavityBottom: '#E6BF5E',
       tooltipBg: '#FEF2C8',
-      tooltipStroke: '#B5891C',
+      tooltipStroke: '#C89B2B',
     },
   },
   {

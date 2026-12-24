@@ -2,8 +2,8 @@
   position: relative;
   width: 100%;
   min-height: 100vh;
-  background-color: #7dd3fc;
-  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+  background-color: #111010;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
   background-size: 20px 20px;
   background-attachment: fixed;
 }
@@ -30,7 +30,7 @@
   display: block;
   width: clamp(160px, 16vw, 240px);
   height: auto;
-  filter: brightness(0);
+  filter: brightness(0) invert(1);
   user-select: none;
 }
 
@@ -39,16 +39,16 @@
   align-items: center;
   gap: 6px;
   background: none;
-  border: 1px solid rgba(17, 17, 17, 0.28);
+  border: 1px solid rgba(248, 250, 252, 0.28);
   border-radius: 999px;
   padding: 8px 18px;
   font-size: 14px;
-  color: #111111;
+  color: #f8fafc;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .ritu-detail-viewer__back:hover {
-  background-color: rgba(17, 17, 17, 0.08);
+  background-color: rgba(248, 250, 252, 0.12);
   transform: translateX(-2px);
 }
 

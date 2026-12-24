@@ -118,7 +118,7 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
                 >
                   {[
                     { label: 'Web', url: MELLOWAY_SITE_URL },
-                    { label: 'Design', url: MELLOWAY_DESIGN_URL },
+                    { label: 'Figma', url: MELLOWAY_DESIGN_URL },
                     { label: 'Proposal', url: MELLOWAY_PLAN_URL },
                   ].map(({ label, url }) => (
                     <span key={label} data-magnetic-zone>

@@ -6,21 +6,26 @@ import './Header.css'
 interface HeaderProps {
   activeFolderId: string | null
   onSelectFolder: (folderId: string | null) => void
+  onSelectAbout: () => void
 }
 
 type GlassTheme =
   | 'light'
   | 'sky'
+  | 'cream'
   | 'dark'
   | 'ice'
   | 'charcoal'
   | 'graphite'
   | 'olive'
 
-const ABOUT_FOLDER = HERO_FOLDERS.find((item) => item.id === 'folder-1')
-const WORK_FOLDERS = HERO_FOLDERS.filter((item) => item.id !== 'folder-1')
+const WORK_FOLDERS = HERO_FOLDERS
 
-export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
+export function Header({
+  activeFolderId,
+  onSelectFolder,
+  onSelectAbout,
+}: HeaderProps) {
   const [isHidden, setIsHidden] = useState(false)
   const [isAtTop, setIsAtTop] = useState(true)
   const [isWorkOpen, setIsWorkOpen] = useState(false)
@@ -134,7 +139,8 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
   const glassTheme: GlassTheme =
     activeFolderId === 'folder-5'
       ? work04Section
-      : activeFolderId === 'folder-2' ||
+      : activeFolderId === 'folder-1' ||
+          activeFolderId === 'folder-2' ||
           activeFolderId === 'folder-3' ||
           activeFolderId === 'folder-4'
         ? themedSection
@@ -165,22 +171,16 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
         </button>
 
         <nav className="site-header__nav" aria-label="Portfolio Navigation">
-          {ABOUT_FOLDER && (
-            <button
-              type="button"
-              className={`site-header__link ${
-                activeFolderId === ABOUT_FOLDER.id
-                  ? 'site-header__link--active'
-                  : ''
-              }`}
-              onClick={() => {
-                setIsWorkOpen(false)
-                onSelectFolder(ABOUT_FOLDER.id)
-              }}
-            >
-              {ABOUT_FOLDER.label}
-            </button>
-          )}
+          <button
+            type="button"
+            className="site-header__link"
+            onClick={() => {
+              setIsWorkOpen(false)
+              onSelectAbout()
+            }}
+          >
+            about me
+          </button>
 
           <div ref={workMenuRef} className="site-header__dropdown-wrap">
             <button

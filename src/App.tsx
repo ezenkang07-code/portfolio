@@ -7,6 +7,8 @@ import { Header } from './components/layout/Header'
 import { HERO_FOLDERS } from './data/heroFolders'
 import { scrollToTop, useSmoothScroll } from './hooks/useSmoothScroll'
 import { AboutMePage } from './pages/AboutMePage'
+import { DewlyDetailPage } from './pages/DewlyDetailPage'
+import { DewlyPage } from './pages/DewlyPage'
 import { FolderDetailPage } from './pages/FolderDetailPage'
 import { RituDetailPage } from './pages/RituDetailPage'
 import { Work01Page } from './pages/Work01Page'
@@ -17,12 +19,14 @@ import { HeroSection } from './sections/HeroSection'
 import { KvEmailSection } from './sections/KvEmailSection'
 
 const RITU_DETAIL_ID = 'ritu-detail'
+const DEWLY_DETAIL_ID = 'dewly-detail'
 
 function getFolderIdFromHash(): string | null {
   const hash = window.location.hash.replace(/^#/, '')
   if (!hash) return null
   const decoded = decodeURIComponent(hash)
   if (decoded === RITU_DETAIL_ID) return RITU_DETAIL_ID
+  if (decoded === DEWLY_DETAIL_ID) return DEWLY_DETAIL_ID
   const matched = HERO_FOLDERS.find(
     (item) => item.id === decoded || item.label === decoded,
   )
@@ -32,6 +36,7 @@ function getFolderIdFromHash(): string | null {
 function getHashForFolder(folderId: string | null): string {
   if (!folderId) return `${window.location.pathname}${window.location.search}`
   if (folderId === RITU_DETAIL_ID) return `#${RITU_DETAIL_ID}`
+  if (folderId === DEWLY_DETAIL_ID) return `#${DEWLY_DETAIL_ID}`
   const folder = HERO_FOLDERS.find((item) => item.id === folderId)
   const slug = folder ? encodeURIComponent(folder.label) : folderId
   return `#${slug}`
@@ -43,11 +48,25 @@ function App() {
     getFolderIdFromHash(),
   )
   const pageRef = useRef<HTMLDivElement>(null)
+  const pendingScrollToAboutRef = useRef(false)
 
   const handleSelectFolder = (folderId: string | null) => {
+    pendingScrollToAboutRef.current = false
     if (folderId === activeFolderId) return
     setActiveFolderId(folderId)
     window.history.pushState({ folderId }, '', getHashForFolder(folderId))
+  }
+
+  const handleSelectAbout = () => {
+    if (activeFolderId === null) {
+      document
+        .getElementById('about-me')
+        ?.scrollIntoView({ behavior: 'smooth' })
+      return
+    }
+    pendingScrollToAboutRef.current = true
+    setActiveFolderId(null)
+    window.history.pushState({ folderId: null }, '', getHashForFolder(null))
   }
 
   useEffect(() => {
@@ -64,29 +83,43 @@ function App() {
   }, [])
 
   const activeFolder = HERO_FOLDERS.find((item) => item.id === activeFolderId)
+  const isDewly = activeFolder?.id === 'folder-1'
   const isWork01 = activeFolder?.id === 'folder-2'
   const isWork02 = activeFolder?.id === 'folder-3'
   const isWork03 = activeFolder?.id === 'folder-4'
   const isWork04 = activeFolder?.id === 'folder-5'
   const isRituDetail = activeFolderId === RITU_DETAIL_ID
+  const isDewlyDetail = activeFolderId === DEWLY_DETAIL_ID
+  const isDetailViewer = isRituDetail || isDewlyDetail
 
   useEffect(() => {
+    document.body.classList.toggle('is-dewly', isDewly)
     document.body.classList.toggle('is-work-01', isWork01)
     document.body.classList.toggle('is-work-02', isWork02)
     document.body.classList.toggle('is-work-03', isWork03)
     document.body.classList.toggle('is-work-04', isWork04)
-    document.body.classList.toggle('is-ritu-detail', isRituDetail)
+    document.body.classList.toggle('is-ritu-detail', isDetailViewer)
     return () => {
+      document.body.classList.remove('is-dewly')
       document.body.classList.remove('is-work-01')
       document.body.classList.remove('is-work-02')
       document.body.classList.remove('is-work-03')
       document.body.classList.remove('is-work-04')
       document.body.classList.remove('is-ritu-detail')
     }
-  }, [isWork01, isWork02, isWork03, isWork04, isRituDetail])
+  }, [isDewly, isWork01, isWork02, isWork03, isWork04, isDetailViewer])
 
   useEffect(() => {
-    scrollToTop()
+    if (pendingScrollToAboutRef.current && activeFolderId === null) {
+      pendingScrollToAboutRef.current = false
+      requestAnimationFrame(() => {
+        document
+          .getElementById('about-me')
+          ?.scrollIntoView({ behavior: 'smooth' })
+      })
+    } else {
+      scrollToTop()
+    }
 
     const pageEl = pageRef.current
     if (!pageEl) return
@@ -110,14 +143,15 @@ function App() {
 
   return (
     <div
-      className={`app-shell${isWork03 ? ' app-shell--work-03' : ''}${isWork04 ? ' app-shell--work-04' : ''}${isRituDetail ? ' app-shell--ritu-detail' : ''}`}
+      className={`app-shell${isDewly ? ' app-shell--dewly' : ''}${isWork03 ? ' app-shell--work-03' : ''}${isWork04 ? ' app-shell--work-04' : ''}${isDetailViewer ? ' app-shell--ritu-detail' : ''}`}
     >
-      {!activeFolder && !isRituDetail && <CursorTrail />}
+      {!activeFolder && !isDetailViewer && <CursorTrail />}
       <CustomCursor />
-      {!isRituDetail && (
+      {!isDetailViewer && (
         <Header
           activeFolderId={activeFolderId}
           onSelectFolder={handleSelectFolder}
+          onSelectAbout={handleSelectAbout}
         />
       )}
       <main className="app-main">
@@ -126,8 +160,11 @@ function App() {
           ref={pageRef}
           className="app-page-transition"
         >
-          {activeFolder?.id === 'folder-1' ? (
-            <AboutMePage onBack={() => handleSelectFolder(null)} />
+          {isDewly ? (
+            <DewlyPage
+              onBack={() => handleSelectFolder(null)}
+              onOpenPage={() => handleSelectFolder(DEWLY_DETAIL_ID)}
+            />
           ) : isWork01 ? (
             <Work01Page onBack={() => handleSelectFolder(null)} />
           ) : activeFolder?.id === 'folder-3' ? (
@@ -141,6 +178,8 @@ function App() {
             />
           ) : isRituDetail ? (
             <RituDetailPage onBack={() => handleSelectFolder('folder-5')} />
+          ) : isDewlyDetail ? (
+            <DewlyDetailPage onBack={() => handleSelectFolder('folder-1')} />
           ) : activeFolder ? (
             <FolderDetailPage
               folder={activeFolder}
@@ -149,12 +188,13 @@ function App() {
           ) : (
             <>
               <HeroSection onSelectFolder={handleSelectFolder} />
+              <AboutMePage />
               <KvEmailSection />
             </>
           )}
         </div>
       </main>
-      {!isRituDetail && <Footer />}
+      {!isDetailViewer && <Footer />}
     </div>
   )
 }
