@@ -202,7 +202,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
       <section
         className="dewly-detail"
         aria-label="dewly detail"
-        data-header-theme="dark"
+        data-header-theme="espresso"
       >
         <div className="dewly-detail__inner">
           <div className="dewly-brand-guide">
@@ -379,7 +379,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
         <section
           className="dewly-story"
           aria-label="Brand Story"
-          data-header-theme="light"
+          data-header-theme="ivory"
         >
           <div className="dewly-story__left">
             <div className="dewly-story__content">
@@ -456,7 +456,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
         <section
           className="dewly-package"
           aria-label="Package Design"
-          data-header-theme="light"
+          data-header-theme="cream"
         >
           <div className="dewly-package__inner">
             <div className="dewly-package__left">
@@ -498,7 +498,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
         <section
           className="dewly-detail-showcase"
           aria-label="dewly Detail Page"
-          data-header-theme="light"
+          data-header-theme="cream"
         >
           <div className="dewly-detail-showcase__inner">
             <div className="dewly-detail-showcase__grid">

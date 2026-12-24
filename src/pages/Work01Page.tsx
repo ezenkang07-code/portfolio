@@ -1,5 +1,4 @@
-import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
+import { useId, useRef } from 'react'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
 import './Work01Page.css'
 
@@ -11,86 +10,27 @@ const MELLOWAY_SITE_URL = ''
 const MELLOWAY_DESIGN_URL = ''
 const MELLOWAY_PLAN_URL = ''
 
-// TODO: 준비중 안내 해제 시 false로 변경하세요.
-const IS_MELLOWAY_COMING_SOON = true
+const BRAND_VALUES = ['Freedom', 'Together', 'Possibility']
+
+const BRAND_COLORS = ['#F7F8FC', '#C2E4FC', '#85C9F9', '#2B8CE6']
+
+const TYPO_WEIGHTS = [300, 400, 500, 600]
+
+const MELLOWAY_FLEET = [
+  { src: '/images/Urban-Escape-img.png', alt: 'MELLOWAY Urban Escape' },
+  { src: '/images/Adventure-Van-side.png', alt: 'MELLOWAY Adventure Van' },
+  { src: '/images/Retro-Home-side.png', alt: 'MELLOWAY Retro Home' },
+  { src: '/images/Grand-Cruiser-side.png', alt: 'MELLOWAY Grand Cruiser' },
+]
 
 export function Work01Page({ onBack: _onBack }: Work01PageProps) {
   void _onBack
   const heroActionsRef = useRef<HTMLDivElement>(null)
-  const visualImgRef = useRef<HTMLImageElement>(null)
-  const visualShadowRef = useRef<HTMLDivElement>(null)
+  const bottomActionsRef = useRef<HTMLDivElement>(null)
+  const storyRingPathId = useId()
 
   useMagneticButtons(heroActionsRef)
-
-  useEffect(() => {
-    const imgEl = visualImgRef.current
-    const shadowEl = visualShadowRef.current
-    if (!imgEl) return
-
-    const ctx = gsap.context(() => {
-      gsap.from(imgEl, {
-        x: 42,
-        opacity: 0,
-        duration: 1.0,
-        ease: 'power3.out',
-        clearProps: 'opacity',
-      })
-
-      gsap.to(imgEl, {
-        x: -28,
-        y: -5,
-        rotation: -0.8,
-        duration: 2.6,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        delay: 0.9,
-      })
-
-      if (shadowEl) {
-        gsap.from(shadowEl, {
-          x: 42,
-          opacity: 0,
-          duration: 1.0,
-          ease: 'power3.out',
-          clearProps: 'opacity',
-        })
-
-        gsap.to(shadowEl, {
-          x: -28,
-          scaleX: 0.94,
-          duration: 2.6,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-          delay: 0.9,
-        })
-      }
-    }, imgEl)
-
-    return () => {
-      ctx.revert()
-    }
-  }, [])
-
-  if (IS_MELLOWAY_COMING_SOON) {
-    return (
-      <div className="work01-page">
-        <section
-          className="work01-coming-soon"
-          aria-label="MELLOWAY 준비중"
-          data-header-theme="light"
-        >
-          <div className="work01-coming-soon__inner">
-            <h1 className="work01-coming-soon__title">MELLOWAY</h1>
-            <p className="work01-coming-soon__message">
-              현재 페이지 준비중입니다.
-            </p>
-          </div>
-        </section>
-      </div>
-    )
-  }
+  useMagneticButtons(bottomActionsRef)
 
   return (
     <div className="work01-page">
@@ -183,21 +123,397 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
 
             <div className="work01-hero__visual">
               <img
-                ref={visualImgRef}
-                src="/images/Urban-Escape-img.png"
-                alt="MELLOWAY Urban Escape"
+                src="/images/melloway-kv-img.png"
+                alt="MELLOWAY 웹 및 모바일 목업"
                 className="work01-hero__img"
                 draggable={false}
-              />
-              <div
-                ref={visualShadowRef}
-                className="work01-hero__shadow"
-                aria-hidden="true"
               />
             </div>
           </div>
         </div>
       </section>
+
+      <section
+        className="work01-detail"
+        aria-label="work 01 detail"
+        data-header-theme="melloway-dark"
+      >
+        <div className="work01-detail__inner">
+          <div className="work01-brand-guide">
+            <h2 className="work01-brand-guide__heading">BRAND GUIDE</h2>
+
+            <div className="work01-brand-guide__grid">
+              <div className="work01-brand-guide__left">
+                <div className="work01-brand-block">
+                  <h3 className="work01-brand-block__label">Naming</h3>
+                  <p className="work01-naming__text">
+                    MELLOWAY는 부드럽고 편안함을 뜻하는 &lsquo;Mellow&rsquo;와
+                    길·여정을 의미하는 &lsquo;Way&rsquo;의 합성어입니다.
+                    <br />
+                    복잡한 준비 없이 누구나 가볍고 여유롭게 떠나는 캠핑카 여행의
+                    본질을 담았습니다.
+                    <br />
+                    일상의 속도를 잠시 늦추고, 부드럽게 이어지는 나만의 휴식의
+                    길을 제안합니다.
+                  </p>
+                </div>
+
+                <div className="work01-brand-block">
+                  <h3 className="work01-brand-block__label">Value</h3>
+                  <ul className="work01-values" aria-label="Brand Values">
+                    {BRAND_VALUES.map((value) => (
+                      <li key={value} className="work01-values__circle">
+                        <span>{value}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="work01-values__caption">
+                    길 위에서 만나는 편안한 휴식과 새로운 여정을 제안하는
+                    브랜드입니다.
+                  </p>
+                </div>
+              </div>
+
+              <div className="work01-brand-guide__right">
+                <div className="work01-brand-block work01-brand-block--logo">
+                  <h3 className="work01-brand-block__label">Logo</h3>
+                  <div className="work01-logo-showcase">
+                    <img
+                      src="/images/melloway-logo.jpg"
+                      alt="MELLOWAY Logo Design"
+                      className="work01-logo-showcase__img"
+                      draggable={false}
+                    />
+                    <p className="work01-logo-showcase__caption">
+                      각진 곳 없이 둥글게 다듬어진 타이포그래피로 일상 속 가볍고
+                      포근한 캠핑 경험을 표현한 로고디자인
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="work01-color-graphic">
+            <h2 className="work01-brand-guide__heading">BRAND GUIDE</h2>
+
+            <div className="work01-color-graphic__grid">
+              <div className="work01-brand-block work01-color-graphic__left">
+                <h3 className="work01-brand-block__label">Brand Color</h3>
+
+                <div className="work01-color-content">
+                  <div
+                    className="work01-color-layout"
+                    aria-label="Brand Color Palette"
+                  >
+                    {BRAND_COLORS.map((hex) => (
+                      <div
+                        key={hex}
+                        className="work01-color-swatch"
+                        title={hex}
+                      >
+                        <span
+                          className="work01-color-swatch__fill"
+                          style={{ backgroundColor: hex }}
+                        />
+                      </div>
+                    ))}
+                  </div>
+
+                  <p className="work01-color-graphic__caption">
+                    일상과 자연의 경계를 잇는 맑고 차분한 쿨 톤 컬러 팔레트를
+                    적용했습니다.
+                    <br />
+                    시각적 부담을 덜어낸 깨끗하고 선명한 색감의 조화로,
+                    멜로웨이가 지향하는
+                    <br />
+                    누구나 부담 없이 떠나는 여유로운 흐름을 표현했습니다.
+                  </p>
+                </div>
+              </div>
+
+              <div className="work01-color-graphic__right">
+                <div className="work01-brand-block">
+                  <h3 className="work01-brand-block__label">Typography</h3>
+
+                  <div className="work01-typo-list">
+                    <div className="work01-typo-group">
+                      <p className="work01-typo-sample work01-typo-sample--en">
+                        SLOW DOWN, FOLLOW THE MELLOW WAY.
+                      </p>
+                      <div className="work01-typo-meta">
+                        <span className="work01-typo-meta__role">
+                          브랜드 영문 폰트
+                        </span>
+                        <span className="work01-typo-meta__name">
+                          Bagel Fat One
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="work01-typo-group work01-typo-group--ko">
+                      <ul
+                        className="work01-typo-weights"
+                        aria-label="Pretendard Font Weights"
+                      >
+                        {TYPO_WEIGHTS.map((weight) => (
+                          <li
+                            key={weight}
+                            className="work01-typo-sample work01-typo-sample--ko"
+                            style={{ fontWeight: weight }}
+                          >
+                            속도를 늦추면 비로소 보이는 나만의 길
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="work01-typo-meta">
+                        <span className="work01-typo-meta__role">한글 폰트</span>
+                        <span className="work01-typo-meta__name">
+                          Pretendard
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="work01-fleet" aria-label="MELLOWAY Fleet">
+            <div className="work01-fleet__grid">
+              {MELLOWAY_FLEET.map((van) => (
+                <div key={van.src} className="work01-fleet__item">
+                  <img
+                    src={van.src}
+                    alt={van.alt}
+                    className="work01-fleet__img"
+                    draggable={false}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div
+        className="work01-blue-flow"
+        aria-label="MELLOWAY story showcase"
+        data-header-theme="light"
+      >
+        <section className="work01-story" aria-label="Brand Story">
+          <div className="work01-story__left">
+            <div className="work01-story__content">
+              <h2 className="work01-story__heading">BRAND STORY</h2>
+
+              <div className="work01-story__body">
+                <div className="work01-story__lang work01-story__lang--ko">
+                  <p className="work01-story__stanza">
+                    우리는 가끔,
+                    <br />
+                    하루의 속도에 쫓겨 나를 돌보는 방식을 잊고 지냅니다.
+                  </p>
+                  <p className="work01-story__stanza">
+                    멜로웨이는 기획부터 국내 자체 제작까지 꼼꼼하게 챙기며
+                    <br />
+                    자극적인 화려함 대신 본질과 편안함에 집중합니다.
+                    <br />
+                    당신의 일상이 조금 더 부드럽고 단단하게 흐르도록 돕는
+                    브랜드입니다.
+                  </p>
+                  <p className="work01-story__stanza">
+                    보이지 않는 과정까지 정직하게 담아낸 기준이
+                    <br />
+                    당신이 나아가는 모든 길에 기분 좋은 여유가 되기를 바랍니다.
+                  </p>
+                </div>
+
+                <div className="work01-story__lang work01-story__lang--en">
+                  <p className="work01-story__stanza">
+                    Sometimes,
+                    <br />
+                    We forget how to care for ourselves while chasing the pace
+                    of the day.
+                  </p>
+                  <p className="work01-story__stanza">
+                    Melloway takes charge from planning to domestic in-house
+                    production,
+                    <br />
+                    Focusing on essence and comfort over fleeting showiness.
+                    <br />
+                    We are a brand that helps your daily life flow a little
+                    softer and stronger.
+                  </p>
+                  <p className="work01-story__stanza">
+                    May our standards, shaped honestly even where unseen,
+                    <br />
+                    Become a pleasant ease on every path you take.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="work01-story__right">
+            <div className="work01-story__orbit">
+              <img
+                src="/icon/earth.svg"
+                alt="MELLOWAY 지구 아이콘"
+                className="work01-story__earth"
+                draggable={false}
+              />
+              <svg
+                className="work01-story__ring-svg"
+                viewBox="0 0 500 500"
+                aria-label="일상을 잠시 멈추고, 새로운 내일을 향해 달려요. 여행의 길이 넓어질수록, 가능성도 커지니까. 길 위에서 시작되는 가장 자유로운 나의 시간."
+              >
+                <defs>
+                  <path
+                    id={storyRingPathId}
+                    d="M 250 40 A 210 210 0 1 1 249.9 40"
+                  />
+                </defs>
+                <text className="work01-story__ring-text">
+                  <textPath href={`#${storyRingPathId}`} startOffset="0%">
+                    일상을 잠시 멈추고, 새로운 내일을 향해 달려요.
+                  </textPath>
+                </text>
+                <text className="work01-story__ring-text">
+                  <textPath href={`#${storyRingPathId}`} startOffset="36%">
+                    여행의 길이 넓어질수록, 가능성도 커지니까.
+                  </textPath>
+                </text>
+                <text className="work01-story__ring-text">
+                  <textPath href={`#${storyRingPathId}`} startOffset="68%">
+                    길 위에서 시작되는 가장 자유로운 나의 시간.
+                  </textPath>
+                </text>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <section className="work01-service" aria-label="SERVICE">
+          <div className="work01-service__inner">
+            <h2 className="work01-service__heading">SERVICE</h2>
+
+            <div className="work01-service__rows">
+              {/* Row 1: Package (Left: Image, Right: Title + Description) */}
+              <div className="work01-service__row work01-service__row--package">
+                <div className="work01-service__media-col">
+                  <img
+                    src="/images/melloway-service-package.png"
+                    alt="MELLOWAY 맞춤형 패키지"
+                    className="work01-service__img"
+                    draggable={false}
+                  />
+                </div>
+
+                <div className="work01-service__text-col">
+                  <h3 className="work01-service__subheading">Package</h3>
+                  <div className="work01-service__desc">
+                    <p>
+                      커플, 가족, 반려견까지 함께하는 동행인과 여행의 스타일에
+                      맞춰
+                      <br />
+                      최적의 차량과 필수 장비를 한 번에 제안하는
+                      <br />
+                      멜로웨이만의 맞춤형 패키지 서비스입니다.
+                    </p>
+                    <p>
+                      번거로운 준비나 장비 고민 없이,
+                      <br />
+                      원하는 패키지 하나만 선택해 가장 편안하고 온전한 휴식을
+                      시작해 보세요.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Row 2: Event (Left: Title + Description, Right: Image) */}
+              <div className="work01-service__row work01-service__row--event">
+                <div className="work01-service__text-col">
+                  <h3 className="work01-service__subheading">Event</h3>
+                  <div className="work01-service__desc">
+                    <p>
+                      맞춤형 할인 프로모션부터 매월 업데이트되는 차박 루트
+                      가이드까지,
+                      <br />
+                      여행의 부담은 낮추고 즐거움은 높이는
+                      <br />
+                      멜로웨이의 상시 혜택과 콘텐츠를 만나보세요.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="work01-service__media-col">
+                  <img
+                    src="/images/melloway-event.png"
+                    alt="MELLOWAY 상시 혜택 및 이벤트"
+                    className="work01-service__img"
+                    draggable={false}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="work01-mockup" aria-label="MELLOWAY Mockup">
+          <div className="work01-mockup__inner">
+            <div className="work01-mockup__stage">
+              <img
+                src="/images/melloway-ios.png"
+                alt="MELLOWAY 모바일 및 웹 목업"
+                className="work01-mockup__image"
+                draggable={false}
+              />
+            </div>
+
+            <div
+              ref={bottomActionsRef}
+              className="work01-bottom-actions"
+              aria-label="MELLOWAY links"
+            >
+              {[
+                { label: 'Web', url: MELLOWAY_SITE_URL },
+                { label: 'Figma', url: MELLOWAY_DESIGN_URL },
+                { label: 'Proposal', url: MELLOWAY_PLAN_URL },
+              ].map(({ label, url }) => (
+                <span key={label} data-magnetic-zone>
+                  <a
+                    href={url || undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="work01-hero__action"
+                    aria-disabled={!url}
+                    data-magnetic-btn
+                  >
+                    {label}
+                    <svg
+                      className="work01-hero__action-arrow"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M3 8h10m0 0-4-4m4 4-4 4"
+                        stroke="currentColor"
+                        strokeWidth="1.35"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   )
 }

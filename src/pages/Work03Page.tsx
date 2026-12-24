@@ -498,6 +498,15 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
             </div>
           </div>
 
+          <div className="work03-mockup__stage">
+            <img
+              src="/images/sipd-ios.png"
+              alt="SIPD 모바일 및 웹 목업"
+              className="work03-mockup__image"
+              draggable={false}
+            />
+          </div>
+
           <div
             ref={bottomActionsRef}
             className="work03-bottom-actions"

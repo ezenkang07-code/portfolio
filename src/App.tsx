@@ -48,25 +48,11 @@ function App() {
     getFolderIdFromHash(),
   )
   const pageRef = useRef<HTMLDivElement>(null)
-  const pendingScrollToAboutRef = useRef(false)
 
   const handleSelectFolder = (folderId: string | null) => {
-    pendingScrollToAboutRef.current = false
     if (folderId === activeFolderId) return
     setActiveFolderId(folderId)
     window.history.pushState({ folderId }, '', getHashForFolder(folderId))
-  }
-
-  const handleSelectAbout = () => {
-    if (activeFolderId === null) {
-      document
-        .getElementById('about-me')
-        ?.scrollIntoView({ behavior: 'smooth' })
-      return
-    }
-    pendingScrollToAboutRef.current = true
-    setActiveFolderId(null)
-    window.history.pushState({ folderId: null }, '', getHashForFolder(null))
   }
 
   useEffect(() => {
@@ -110,16 +96,7 @@ function App() {
   }, [isDewly, isWork01, isWork02, isWork03, isWork04, isDetailViewer])
 
   useEffect(() => {
-    if (pendingScrollToAboutRef.current && activeFolderId === null) {
-      pendingScrollToAboutRef.current = false
-      requestAnimationFrame(() => {
-        document
-          .getElementById('about-me')
-          ?.scrollIntoView({ behavior: 'smooth' })
-      })
-    } else {
-      scrollToTop()
-    }
+    scrollToTop()
 
     const pageEl = pageRef.current
     if (!pageEl) return
@@ -151,7 +128,6 @@ function App() {
         <Header
           activeFolderId={activeFolderId}
           onSelectFolder={handleSelectFolder}
-          onSelectAbout={handleSelectAbout}
         />
       )}
       <main className="app-main">

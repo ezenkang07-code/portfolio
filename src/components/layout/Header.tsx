@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
 import { HERO_FOLDERS } from '../../data/heroFolders'
 import { scrollToTop } from '../../hooks/useSmoothScroll'
 import './Header.css'
@@ -6,13 +7,15 @@ import './Header.css'
 interface HeaderProps {
   activeFolderId: string | null
   onSelectFolder: (folderId: string | null) => void
-  onSelectAbout: () => void
 }
 
 type GlassTheme =
   | 'light'
   | 'sky'
   | 'cream'
+  | 'ivory'
+  | 'espresso'
+  | 'melloway-dark'
   | 'dark'
   | 'ice'
   | 'charcoal'
@@ -21,37 +24,127 @@ type GlassTheme =
 
 const WORK_FOLDERS = HERO_FOLDERS
 
-export function Header({
-  activeFolderId,
-  onSelectFolder,
-  onSelectAbout,
-}: HeaderProps) {
+export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
   const [isHidden, setIsHidden] = useState(false)
   const [isAtTop, setIsAtTop] = useState(true)
   const [isWorkOpen, setIsWorkOpen] = useState(false)
   const [work04Section, setWork04Section] = useState<GlassTheme>('sky')
   const [themedSection, setThemedSection] = useState<GlassTheme>('charcoal')
   const headerRef = useRef<HTMLElement>(null)
-  const workMenuRef = useRef<HTMLDivElement>(null)
+  const menuWrapRef = useRef<HTMLDivElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+  const menuBtnRef = useRef<HTMLButtonElement>(null)
+  const barTopRef = useRef<SVGLineElement>(null)
+  const barMidRef = useRef<SVGLineElement>(null)
+  const barBotRef = useRef<SVGLineElement>(null)
+  const tlRef = useRef<gsap.core.Timeline | null>(null)
+  const isOpenRef = useRef(false)
   const lastScrollYRef = useRef(0)
   const isKv = activeFolderId === null
   const isWorkActive = WORK_FOLDERS.some((item) => item.id === activeFolderId)
+
+  const setMenuOpenState = useCallback((nextOpen: boolean) => {
+    isOpenRef.current = nextOpen
+    setIsWorkOpen(nextOpen)
+    const tl = tlRef.current
+    if (!tl) return
+
+    if (nextOpen) {
+      tl.play()
+    } else {
+      tl.reverse()
+    }
+  }, [])
+
+  useEffect(() => {
+    const panel = panelRef.current
+    const barTop = barTopRef.current
+    const barMid = barMidRef.current
+    const barBot = barBotRef.current
+    if (!panel || !barTop || !barMid || !barBot) {
+      return
+    }
+
+    const links = Array.from(
+      panel.querySelectorAll<HTMLElement>('.site-header__menu-link'),
+    )
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ paused: true })
+      tl.to(
+        barMid,
+        { opacity: 0, duration: 0.15, ease: 'power2.in', easeReverse: true },
+        0,
+      )
+        .to(
+          barTop,
+          {
+            attr: { x1: 3, y1: 3, x2: 13, y2: 13 },
+            duration: 0.28,
+            ease: 'power3.inOut',
+          },
+          0,
+        )
+        .to(
+          barBot,
+          {
+            attr: { x1: 13, y1: 3, x2: 3, y2: 13 },
+            duration: 0.28,
+            ease: 'power3.inOut',
+          },
+          0,
+        )
+        .from(
+          panel,
+          {
+            autoAlpha: 0,
+            yPercent: -10,
+            scale: 0.6,
+            duration: 0.8,
+            transformOrigin: 'top right',
+            ease: 'back.out(2)',
+            easeReverse: 'power3.out',
+          },
+          0.08,
+        )
+        .from(
+          links,
+          {
+            opacity: 0,
+            y: 6,
+            duration: 0.32,
+            ease: 'power2.out',
+            easeReverse: true,
+            stagger: 0.05,
+          },
+          0.2,
+        )
+
+      tlRef.current = tl
+    })
+
+    return () => {
+      tlRef.current = null
+      ctx.revert()
+    }
+  }, [])
 
   useEffect(() => {
     if (!isWorkOpen) return
 
     const handlePointerDown = (event: MouseEvent) => {
       if (
-        workMenuRef.current &&
-        !workMenuRef.current.contains(event.target as Node)
+        menuWrapRef.current &&
+        !menuWrapRef.current.contains(event.target as Node)
       ) {
-        setIsWorkOpen(false)
+        setMenuOpenState(false)
       }
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setIsWorkOpen(false)
+        setMenuOpenState(false)
+        menuBtnRef.current?.focus()
       }
     }
 
@@ -61,7 +154,7 @@ export function Header({
       window.removeEventListener('mousedown', handlePointerDown)
       window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [isWorkOpen])
+  }, [isWorkOpen, setMenuOpenState])
 
   useEffect(() => {
     lastScrollYRef.current = window.scrollY
@@ -119,7 +212,9 @@ export function Header({
 
       if (currentY > lastScrollYRef.current && currentY > 60) {
         setIsHidden(true)
-        setIsWorkOpen(false)
+        if (isOpenRef.current) {
+          setMenuOpenState(false)
+        }
       } else if (currentY < lastScrollYRef.current) {
         setIsHidden(false)
       }
@@ -134,7 +229,7 @@ export function Header({
       window.removeEventListener('scroll', handleScroll)
       window.removeEventListener('resize', updateGlassContext)
     }
-  }, [isKv, activeFolderId])
+  }, [isKv, activeFolderId, setMenuOpenState])
 
   const glassTheme: GlassTheme =
     activeFolderId === 'folder-5'
@@ -152,8 +247,8 @@ export function Header({
       className={`site-header${
         !isKv ? ` site-header--glass site-header--glass-${glassTheme}` : ''
       }${!isKv && isAtTop ? ' site-header--kv-transparent' : ''}${
-        !isKv && isHidden ? ' site-header--hidden' : ''
-      }`}
+        !isKv && isHidden && !isWorkOpen ? ' site-header--hidden' : ''
+      }${isWorkOpen ? ' site-header--menu-open' : ''}`}
     >
       <div className="site-header__inner">
         <div className="site-header__spacer" aria-hidden="true" />
@@ -162,7 +257,7 @@ export function Header({
           type="button"
           className="site-header__brand"
           onClick={() => {
-            setIsWorkOpen(false)
+            if (isOpenRef.current) setMenuOpenState(false)
             onSelectFolder(null)
             scrollToTop()
           }}
@@ -171,52 +266,96 @@ export function Header({
         </button>
 
         <nav className="site-header__nav" aria-label="Portfolio Navigation">
-          <button
-            type="button"
-            className="site-header__link"
-            onClick={() => {
-              setIsWorkOpen(false)
-              onSelectAbout()
-            }}
-          >
-            about me
-          </button>
-
-          <div ref={workMenuRef} className="site-header__dropdown-wrap">
+          <div ref={menuWrapRef} className="site-header__menu-wrap">
             <button
+              ref={menuBtnRef}
               type="button"
-              className={`site-header__link site-header__work-trigger ${
-                isWorkActive ? 'site-header__link--active' : ''
+              className={`site-header__hamburger${isWorkOpen ? ' site-header__hamburger--open' : ''}${
+                isWorkActive ? ' site-header__hamburger--active' : ''
               }`}
+              aria-label={
+                isWorkOpen ? 'Close navigation menu' : 'Open navigation menu'
+              }
               aria-expanded={isWorkOpen}
+              aria-controls="site-menu-panel"
               aria-haspopup="menu"
-              onClick={() => setIsWorkOpen((prev) => !prev)}
+              onClick={() => setMenuOpenState(!isOpenRef.current)}
             >
-              work
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <line
+                  ref={barTopRef}
+                  className="site-header__bar"
+                  x1="2"
+                  y1="5"
+                  x2="14"
+                  y2="5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+                <line
+                  ref={barMidRef}
+                  className="site-header__bar"
+                  x1="2"
+                  y1="8"
+                  x2="14"
+                  y2="8"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+                <line
+                  ref={barBotRef}
+                  className="site-header__bar"
+                  x1="2"
+                  y1="11"
+                  x2="14"
+                  y2="11"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+              </svg>
             </button>
 
-            {isWorkOpen && (
-              <div className="site-header__dropdown" role="menu">
-                {WORK_FOLDERS.map((folder) => (
+            <div
+              ref={panelRef}
+              id="site-menu-panel"
+              className="site-header__panel"
+              role="menu"
+              aria-hidden={!isWorkOpen}
+            >
+              <nav className="site-header__panel-nav" aria-label="Work Projects">
+                {WORK_FOLDERS.map((folder, index) => (
                   <button
                     key={folder.id}
                     type="button"
                     role="menuitem"
-                    className={`site-header__dropdown-item ${
+                    tabIndex={isWorkOpen ? 0 : -1}
+                    className={`site-header__menu-link${
                       activeFolderId === folder.id
-                        ? 'site-header__dropdown-item--active'
+                        ? ' site-header__menu-link--active'
                         : ''
                     }`}
                     onClick={() => {
                       onSelectFolder(folder.id)
-                      setIsWorkOpen(false)
+                      setMenuOpenState(false)
                     }}
                   >
-                    {folder.label}
+                    <span>{folder.label}</span>
+                    <span className="site-header__link-num">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
                   </button>
                 ))}
-              </div>
-            )}
+              </nav>
+            </div>
           </div>
         </nav>
       </div>

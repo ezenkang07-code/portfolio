@@ -18,6 +18,10 @@
     background-color 0.25s ease;
 }
 
+.site-header--menu-open {
+  z-index: 1000;
+}
+
 .site-header--hidden {
   transform: translateY(-100%);
 }
@@ -37,7 +41,19 @@
 }
 
 .site-header--glass-cream {
-  background-color: rgba(253, 227, 155, 0.45);
+  background-color: rgba(253, 227, 155, 0.56);
+}
+
+.site-header--glass-ivory {
+  background-color: rgba(250, 249, 242, 0.68);
+}
+
+.site-header--glass-espresso {
+  background-color: rgba(54, 50, 50, 0.74);
+}
+
+.site-header--glass-melloway-dark {
+  background-color: rgba(34, 37, 42, 0.74);
 }
 
 .site-header--glass-ice {
@@ -73,18 +89,24 @@
 
 .site-header--glass-dark .site-header__brand,
 .site-header--glass-charcoal .site-header__brand,
-.site-header--glass-graphite .site-header__brand {
+.site-header--glass-graphite .site-header__brand,
+.site-header--glass-espresso .site-header__brand,
+.site-header--glass-melloway-dark .site-header__brand {
   color: #f8fafc;
 }
 
 .site-header--glass-dark .site-header__link,
 .site-header--glass-charcoal .site-header__link,
-.site-header--glass-graphite .site-header__link {
+.site-header--glass-graphite .site-header__link,
+.site-header--glass-espresso .site-header__link,
+.site-header--glass-melloway-dark .site-header__link {
   color: #94a3b8;
 }
 
 .site-header--glass-charcoal .site-header__link,
-.site-header--glass-graphite .site-header__link {
+.site-header--glass-graphite .site-header__link,
+.site-header--glass-espresso .site-header__link,
+.site-header--glass-melloway-dark .site-header__link {
   color: rgba(248, 250, 252, 0.68);
 }
 
@@ -93,13 +115,19 @@
 .site-header--glass-charcoal .site-header__link:hover,
 .site-header--glass-charcoal .site-header__link--active,
 .site-header--glass-graphite .site-header__link:hover,
-.site-header--glass-graphite .site-header__link--active {
+.site-header--glass-graphite .site-header__link--active,
+.site-header--glass-espresso .site-header__link:hover,
+.site-header--glass-espresso .site-header__link--active,
+.site-header--glass-melloway-dark .site-header__link:hover,
+.site-header--glass-melloway-dark .site-header__link--active {
   color: #f8fafc;
 }
 
 .site-header--glass-dark .site-header__divider,
 .site-header--glass-charcoal .site-header__divider,
-.site-header--glass-graphite .site-header__divider {
+.site-header--glass-graphite .site-header__divider,
+.site-header--glass-espresso .site-header__divider,
+.site-header--glass-melloway-dark .site-header__divider {
   background-color: rgba(248, 250, 252, 0.14);
 }
 
@@ -162,75 +190,136 @@
   text-underline-offset: 4px;
 }
 
-.site-header__dropdown-wrap {
+.site-header__hamburger {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  color: #555555;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.18s ease;
+}
+
+.site-header__hamburger svg {
+  display: block;
+  overflow: visible;
+}
+
+.site-header__hamburger:hover,
+.site-header__hamburger--active,
+.site-header__hamburger--open {
+  color: #111111;
+}
+
+.site-header--glass-dark .site-header__hamburger,
+.site-header--glass-charcoal .site-header__hamburger,
+.site-header--glass-graphite .site-header__hamburger,
+.site-header--glass-espresso .site-header__hamburger,
+.site-header--glass-melloway-dark .site-header__hamburger {
+  color: rgba(248, 250, 252, 0.72);
+}
+
+.site-header--glass-dark .site-header__hamburger:hover,
+.site-header--glass-dark .site-header__hamburger--active,
+.site-header--glass-dark .site-header__hamburger--open,
+.site-header--glass-charcoal .site-header__hamburger:hover,
+.site-header--glass-charcoal .site-header__hamburger--active,
+.site-header--glass-charcoal .site-header__hamburger--open,
+.site-header--glass-graphite .site-header__hamburger:hover,
+.site-header--glass-graphite .site-header__hamburger--active,
+.site-header--glass-graphite .site-header__hamburger--open,
+.site-header--glass-espresso .site-header__hamburger:hover,
+.site-header--glass-espresso .site-header__hamburger--active,
+.site-header--glass-espresso .site-header__hamburger--open,
+.site-header--glass-melloway-dark .site-header__hamburger:hover,
+.site-header--glass-melloway-dark .site-header__hamburger--active,
+.site-header--glass-melloway-dark .site-header__hamburger--open {
+  color: #f8fafc;
+}
+
+.site-header__menu-wrap {
   position: relative;
   display: inline-flex;
   align-items: center;
 }
 
-.site-header__dropdown {
+.site-header__panel {
   position: absolute;
+  visibility: hidden;
   top: calc(100% + 12px);
   right: 0;
-  min-width: 112px;
-  padding: 8px 6px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.92);
+  width: min(260px, 82vw);
+  padding: 0.375rem;
+  border-radius: 18px;
+  border: 1.5px solid rgba(17, 17, 17, 0.12);
+  background: rgba(246, 246, 246, 0.96);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(17, 17, 17, 0.08);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.18),
+    0 6px 16px rgba(0, 0, 0, 0.1);
   z-index: 30;
 }
 
-.site-header--glass-dark .site-header__dropdown,
-.site-header--glass-charcoal .site-header__dropdown,
-.site-header--glass-graphite .site-header__dropdown {
-  background: rgba(24, 24, 28, 0.9);
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+.site-header__panel-nav {
+  display: flex;
+  flex-direction: column;
 }
 
-.site-header__dropdown-item {
+.site-header__menu-link {
   width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
   background: none;
   border: none;
-  border-radius: 8px;
-  padding: 6px 12px;
+  border-radius: 10px;
   text-align: left;
   font-family: 'Neujoh', sans-serif;
   font-stretch: 75%;
   font-weight: 400;
-  font-size: 15px;
-  line-height: 1.3;
+  font-size: 1rem;
+  line-height: 1;
   color: #444444;
-  white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.site-header__dropdown-item:hover,
-.site-header__dropdown-item--active {
-  background-color: rgba(17, 17, 17, 0.06);
+.site-header__menu-link + .site-header__menu-link {
+  border-top: 1px solid rgba(17, 17, 17, 0.1);
+  border-radius: 0;
+}
+
+.site-header__menu-link:first-child {
+  border-radius: 10px 10px 0 0;
+}
+
+.site-header__menu-link:last-child {
+  border-radius: 0 0 10px 10px;
+}
+
+.site-header__menu-link:hover,
+.site-header__menu-link--active {
+  background-color: rgba(17, 17, 17, 0.05);
   color: #111111;
 }
 
-.site-header--glass-dark .site-header__dropdown-item,
-.site-header--glass-charcoal .site-header__dropdown-item,
-.site-header--glass-graphite .site-header__dropdown-item {
-  color: rgba(248, 250, 252, 0.72);
+.site-header__link-num {
+  font-family: 'Neujoh', sans-serif;
+  font-stretch: 75%;
+  font-size: 0.72rem;
+  color: #888888;
+  transition: color 0.15s ease;
 }
 
-.site-header--glass-dark .site-header__dropdown-item:hover,
-.site-header--glass-dark .site-header__dropdown-item--active,
-.site-header--glass-charcoal .site-header__dropdown-item:hover,
-.site-header--glass-charcoal .site-header__dropdown-item--active,
-.site-header--glass-graphite .site-header__dropdown-item:hover,
-.site-header--glass-graphite .site-header__dropdown-item--active {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: #f8fafc;
+.site-header__menu-link:hover .site-header__link-num,
+.site-header__menu-link--active .site-header__link-num {
+  color: #444444;
 }
 
 .site-header__divider {
