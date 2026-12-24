@@ -807,13 +807,3 @@ body.is-work-03 .site-footer__copy {
   padding: 10px;
   margin: -10px;
 }
-
-@media (pointer: fine) {
-  html,
-  body,
-  a,
-  button,
-  [role='button'] {
-    cursor: none;
-  }
-}
