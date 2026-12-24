@@ -28,13 +28,11 @@
 .work02-hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(10, 10, 12, 0.92) 0%,
-    rgba(10, 10, 12, 0.78) 38%,
-    rgba(10, 10, 12, 0.28) 70%,
-    rgba(10, 10, 12, 0.06) 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(10, 10, 12, 0.92) 0%,
+      rgba(10, 10, 12, 0.78) 38%,
+      rgba(10, 10, 12, 0.28) 70%,
+      rgba(10, 10, 12, 0.06) 100%);
   pointer-events: none;
 }
 
@@ -123,6 +121,26 @@
 
 .work02-hero__action:hover .work02-hero__action-arrow {
   transform: rotate(-45deg);
+}
+
+.work02-hero__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.work02-hero__tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.work02-hero__tool-icon {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  user-select: none;
 }
 
 .work02-hero__bottom {
@@ -676,8 +694,26 @@
   margin: 0 auto;
   padding: 120px var(--page-gutter) 120px;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
+  gap: 72px;
+}
+
+.work02-bottom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.work02-bottom-actions .work02-hero__action {
+  border-color: rgba(17, 17, 17, 0.28);
+  color: #111111;
+}
+
+.work02-bottom-actions .work02-hero__action:not([aria-disabled='true']):hover {
+  background-color: rgba(17, 17, 17, 0.08);
 }
 
 .work02-mockup__stage {

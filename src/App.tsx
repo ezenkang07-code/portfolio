@@ -8,6 +8,7 @@ import { HERO_FOLDERS } from './data/heroFolders'
 import { scrollToTop, useSmoothScroll } from './hooks/useSmoothScroll'
 import { AboutMePage } from './pages/AboutMePage'
 import { FolderDetailPage } from './pages/FolderDetailPage'
+import { RituDetailPage } from './pages/RituDetailPage'
 import { Work01Page } from './pages/Work01Page'
 import { Work02Page } from './pages/Work02Page'
 import { Work03Page } from './pages/Work03Page'
@@ -15,10 +16,13 @@ import { Work04Page } from './pages/Work04Page'
 import { HeroSection } from './sections/HeroSection'
 import { KvEmailSection } from './sections/KvEmailSection'
 
+const RITU_DETAIL_ID = 'ritu-detail'
+
 function getFolderIdFromHash(): string | null {
   const hash = window.location.hash.replace(/^#/, '')
   if (!hash) return null
   const decoded = decodeURIComponent(hash)
+  if (decoded === RITU_DETAIL_ID) return RITU_DETAIL_ID
   const matched = HERO_FOLDERS.find(
     (item) => item.id === decoded || item.label === decoded,
   )
@@ -27,6 +31,7 @@ function getFolderIdFromHash(): string | null {
 
 function getHashForFolder(folderId: string | null): string {
   if (!folderId) return `${window.location.pathname}${window.location.search}`
+  if (folderId === RITU_DETAIL_ID) return `#${RITU_DETAIL_ID}`
   const folder = HERO_FOLDERS.find((item) => item.id === folderId)
   const slug = folder ? encodeURIComponent(folder.label) : folderId
   return `#${slug}`
@@ -63,19 +68,22 @@ function App() {
   const isWork02 = activeFolder?.id === 'folder-3'
   const isWork03 = activeFolder?.id === 'folder-4'
   const isWork04 = activeFolder?.id === 'folder-5'
+  const isRituDetail = activeFolderId === RITU_DETAIL_ID
 
   useEffect(() => {
     document.body.classList.toggle('is-work-01', isWork01)
     document.body.classList.toggle('is-work-02', isWork02)
     document.body.classList.toggle('is-work-03', isWork03)
     document.body.classList.toggle('is-work-04', isWork04)
+    document.body.classList.toggle('is-ritu-detail', isRituDetail)
     return () => {
       document.body.classList.remove('is-work-01')
       document.body.classList.remove('is-work-02')
       document.body.classList.remove('is-work-03')
       document.body.classList.remove('is-work-04')
+      document.body.classList.remove('is-ritu-detail')
     }
-  }, [isWork01, isWork02, isWork03, isWork04])
+  }, [isWork01, isWork02, isWork03, isWork04, isRituDetail])
 
   useEffect(() => {
     scrollToTop()
@@ -102,14 +110,16 @@ function App() {
 
   return (
     <div
-      className={`app-shell${isWork03 ? ' app-shell--work-03' : ''}${isWork04 ? ' app-shell--work-04' : ''}`}
+      className={`app-shell${isWork03 ? ' app-shell--work-03' : ''}${isWork04 ? ' app-shell--work-04' : ''}${isRituDetail ? ' app-shell--ritu-detail' : ''}`}
     >
-      {!activeFolder && <CursorTrail />}
+      {!activeFolder && !isRituDetail && <CursorTrail />}
       <CustomCursor />
-      <Header
-        activeFolderId={activeFolderId}
-        onSelectFolder={handleSelectFolder}
-      />
+      {!isRituDetail && (
+        <Header
+          activeFolderId={activeFolderId}
+          onSelectFolder={handleSelectFolder}
+        />
+      )}
       <main className="app-main">
         <div
           key={activeFolderId ?? 'home'}
@@ -125,7 +135,12 @@ function App() {
           ) : isWork03 ? (
             <Work03Page onBack={() => handleSelectFolder(null)} />
           ) : isWork04 ? (
-            <Work04Page onBack={() => handleSelectFolder(null)} />
+            <Work04Page
+              onBack={() => handleSelectFolder(null)}
+              onOpenPage={() => handleSelectFolder(RITU_DETAIL_ID)}
+            />
+          ) : isRituDetail ? (
+            <RituDetailPage onBack={() => handleSelectFolder('folder-5')} />
           ) : activeFolder ? (
             <FolderDetailPage
               folder={activeFolder}
@@ -139,7 +154,7 @@ function App() {
           )}
         </div>
       </main>
-      <Footer />
+      {!isRituDetail && <Footer />}
     </div>
   )
 }

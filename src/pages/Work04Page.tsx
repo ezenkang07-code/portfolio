@@ -5,9 +5,16 @@ import './Work04Page.css'
 
 interface Work04PageProps {
   onBack: () => void
+  onOpenPage?: () => void
 }
 
 const RITU_DESIGN_URL = 'https://www.figma.com/design/aq98wtc2Qh2bHdHe2lFvtl/%EC%83%81%EC%84%B8%ED%8E%98%EC%9D%B4%EC%A7%80?node-id=0-1&t=Y7lpheRyh2sUEVeo-1'
+
+const RITU_TOOLS = [
+  { src: '/icon/figma.svg', alt: 'Figma' },
+  { src: '/icon/gemini.svg', alt: 'Gemini' },
+  { src: '/icon/chat-gpt.svg', alt: 'ChatGPT' },
+]
 
 const RITU_LOGO_PATH =
   'M0 0H116.455C134.033 0 149.268 1.85547 162.158 5.56641C175.049 9.17969 185.742 14.4531 194.238 21.3867C202.734 28.3203 209.033 36.7676 213.135 46.7285C217.334 56.6895 219.434 67.9688 219.434 80.5664C219.434 89.0625 218.408 97.168 216.357 104.883C214.307 112.5 211.133 119.531 206.836 125.977C202.637 132.422 197.314 138.184 190.869 143.262C184.424 148.242 176.855 152.393 168.164 155.713L217.969 228.955H161.133L118.066 163.916H116.748L46.4355 163.77V228.955H0V0ZM117.627 123.633C126.416 123.633 134.082 122.607 140.625 120.557C147.266 118.506 152.783 115.625 157.178 111.914C161.67 108.203 164.99 103.711 167.139 98.4375C169.385 93.0664 170.508 87.1094 170.508 80.5664C170.508 67.7734 166.113 57.9102 157.324 50.9766C148.535 43.9453 135.303 40.4297 117.627 40.4297H46.4355V123.633H117.627ZM268.652 0H315.381V228.955H268.652V0ZM443.701 40.7227H359.18V0H574.658V40.7227H490.137V228.955H443.701V40.7227ZM615.674 0H662.109V126.123C662.109 136.475 663.525 145.703 666.357 153.809C669.189 161.816 673.389 168.604 678.955 174.17C684.619 179.736 691.602 183.984 699.902 186.914C708.203 189.746 717.871 191.162 728.906 191.162C739.844 191.162 749.463 189.746 757.764 186.914C766.162 183.984 773.145 179.736 778.711 174.17C784.375 168.604 788.623 161.816 791.455 153.809C794.287 145.703 795.703 136.475 795.703 126.123V0H842.139V131.689C842.139 146.729 839.6 160.4 834.521 172.705C829.443 185.01 822.07 195.557 812.402 204.346C802.734 213.135 790.869 219.922 776.807 224.707C762.842 229.492 746.875 231.885 728.906 231.885C710.938 231.885 694.922 229.492 680.859 224.707C666.895 219.922 655.078 213.135 645.41 204.346C635.742 195.557 628.369 185.01 623.291 172.705C618.213 160.4 615.674 146.729 615.674 131.689V0Z'
@@ -38,13 +45,15 @@ const PACKAGE_BUBBLES = [
   'work04-package__bubble--5',
 ]
 
-export function Work04Page({ onBack: _onBack }: Work04PageProps) {
+export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
   void _onBack
   const heroImgRef = useRef<HTMLImageElement>(null)
   const heroActionsRef = useRef<HTMLDivElement>(null)
+  const bottomActionsRef = useRef<HTMLDivElement>(null)
   const logoZoomClipId = useId()
 
   useMagneticButtons(heroActionsRef)
+  useMagneticButtons(bottomActionsRef)
   const storyRingPathId = useId()
 
   useEffect(() => {
@@ -113,27 +122,73 @@ export function Work04Page({ onBack: _onBack }: Work04PageProps) {
                     </svg>
                   </a>
                 </span>
+                <span data-magnetic-zone>
+                  <button
+                    type="button"
+                    className="work04-hero__action"
+                    onClick={onOpenPage}
+                    data-magnetic-btn
+                  >
+                    Page
+                    <svg
+                      className="work04-hero__action-arrow"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M3 8h10m0 0-4-4m4 4-4 4"
+                        stroke="currentColor"
+                        strokeWidth="1.35"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </span>
               </div>
             </div>
 
-            <div className="work04-hero__bottom">
-              <div className="work04-hero__col">
-                <h2 className="work04-hero__label">DATE</h2>
-                <p className="work04-hero__meta">2026.12</p>
+            <div className="work04-hero__footer">
+              <div className="work04-hero__tools" aria-label="사용 툴">
+                {RITU_TOOLS.map((tool) => (
+                  <img
+                    key={tool.src}
+                    src={tool.src}
+                    alt={tool.alt}
+                    className="work04-hero__tool-icon"
+                    draggable={false}
+                  />
+                ))}
               </div>
 
-              <div className="work04-hero__overview">
-                <h2 className="work04-hero__label">OVERVIEW</h2>
-                <p className="work04-hero__overview-text">
-                  리추(RITU)는 바쁜 일상 속에서도 꾸준히 이어갈 수 있는
-                  <br />
-                  건강한 아침 습관을 제안하는 데일리 헬스케어 브랜드입니다.
-                </p>
-                <p className="work04-hero__overview-text">
-                  과장된 수식어 대신 탄탄한 제조 기준과 정돈된 정보 구조를 통해,
-                  <br />
-                  소비자에게 믿고 선택할 수 있는 브랜드의 진정성과 직관적인 신뢰감이 전달되도록 구성했습니다.
-                </p>
+              <div className="work04-hero__bottom">
+                <div className="work04-hero__col work04-hero__col--date">
+                  <div className="work04-hero__date-group">
+                    <h2 className="work04-hero__label">DATE</h2>
+                    <p className="work04-hero__meta">2026.12</p>
+                  </div>
+
+                  <div className="work04-hero__date-group">
+                    <p className="work04-hero__meta">100% (Personal Project)</p>
+                  </div>
+                </div>
+
+                <div className="work04-hero__overview">
+                  <h2 className="work04-hero__label">OVERVIEW</h2>
+                  <p className="work04-hero__overview-text">
+                    리추(RITU)는 바쁜 일상 속에서도 꾸준히 이어갈 수 있는
+                    <br />
+                    건강한 아침 습관을 제안하는 데일리 헬스케어 브랜드입니다.
+                  </p>
+                  <p className="work04-hero__overview-text">
+                    과장된 수식어 대신 탄탄한 제조 기준과 정돈된 정보 구조를 통해,
+                    <br />
+                    소비자에게 믿고 선택할 수 있는 브랜드의 진정성과 직관적인 신뢰감이 전달되도록 구성했습니다.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -551,6 +606,67 @@ export function Work04Page({ onBack: _onBack }: Work04PageProps) {
                   />
                 </div>
               </div>
+            </div>
+
+            <div
+              ref={bottomActionsRef}
+              className="work04-bottom-actions"
+              aria-label="RITU links"
+            >
+              <span data-magnetic-zone>
+                <a
+                  href={RITU_DESIGN_URL || undefined}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="work04-hero__action"
+                  aria-disabled={!RITU_DESIGN_URL}
+                  data-magnetic-btn
+                >
+                  Design
+                  <svg
+                    className="work04-hero__action-arrow"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 8h10m0 0-4-4m4 4-4 4"
+                      stroke="currentColor"
+                      strokeWidth="1.35"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </a>
+              </span>
+              <span data-magnetic-zone>
+                <button
+                  type="button"
+                  className="work04-hero__action"
+                  onClick={onOpenPage}
+                  data-magnetic-btn
+                >
+                  Page
+                  <svg
+                    className="work04-hero__action-arrow"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 8h10m0 0-4-4m4 4-4 4"
+                      stroke="currentColor"
+                      strokeWidth="1.35"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+              </span>
             </div>
           </div>
         </section>

@@ -159,6 +159,10 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
                     <h2 className="work01-hero__label">DATE</h2>
                     <p className="work01-hero__meta">2026.11 - 2026.12</p>
                   </div>
+
+                  <div className="work01-hero__date-group">
+                    <p className="work01-hero__meta">Team (40%)</p>
+                  </div>
                 </div>
 
                 <div className="work01-hero__overview">

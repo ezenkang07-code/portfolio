@@ -35,6 +35,14 @@ const BRAND_VALUES = [
 
 const SPOQA_FONT_WEIGHTS = [400, 500, 600]
 
+const SIPD_TOOLS = [
+  { src: '/icon/figma.svg', alt: 'Figma' },
+  { src: '/icon/gemini.svg', alt: 'Gemini' },
+  { src: '/icon/vs-code.svg', alt: 'VS Code' },
+  { src: '/icon/chat-gpt.svg', alt: 'ChatGPT' },
+  { src: '/icon/antigravity.svg', alt: 'Antigravity' },
+]
+
 const BRAND_COLORS = [
   {
     name: 'SIPD Cream',
@@ -74,8 +82,10 @@ const BRAND_GRAPHICS = [
 export function Work03Page({ onBack: _onBack }: Work03PageProps) {
   void _onBack
   const heroActionsRef = useRef<HTMLDivElement>(null)
+  const bottomActionsRef = useRef<HTMLDivElement>(null)
 
   useMagneticButtons(heroActionsRef)
+  useMagneticButtons(bottomActionsRef)
 
   return (
     <div className="work03-page">
@@ -157,27 +167,45 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
               </div>
             </div>
 
-            <div className="work03-hero__bottom">
-              <div className="work03-hero__col work03-hero__col--date">
-                <div className="work03-hero__date-group">
-                  <h2 className="work03-hero__label">DATE</h2>
-                  <p className="work03-hero__meta">2026.09 - 2026.10</p>
-                </div>
+            <div className="work03-hero__footer">
+              <div className="work03-hero__tools" aria-label="사용 툴">
+                {SIPD_TOOLS.map((tool) => (
+                  <img
+                    key={tool.src}
+                    src={tool.src}
+                    alt={tool.alt}
+                    className="work03-hero__tool-icon"
+                    draggable={false}
+                  />
+                ))}
               </div>
 
-              <div className="work03-hero__overview">
-                <h2 className="work03-hero__label">OVERVIEW</h2>
-                <p className="work03-hero__overview-text">
-                  SIPD는 바쁜 일상 속에서도 자신만의 속도로 즐길 수 있는
-                  <br />
-                  감각적인 취향과 여유를 제안하는 크래프트 맥주 브랜드입니다.
-                </p>
-                <p className="work03-hero__overview-text">
-                  복잡한 설명 대신 정제된 비주얼과 직관적인 레이아웃을 통해,
-                  <br />
-                  브랜드가 가진 개성과 한 모금의 깊은 여운이 온전히 전달되도록
-                  구성했습니다.
-                </p>
+              <div className="work03-hero__bottom">
+                <div className="work03-hero__col work03-hero__col--date">
+                  <div className="work03-hero__date-group">
+                    <h2 className="work03-hero__label">DATE</h2>
+                    <p className="work03-hero__meta">2026.09 - 2026.10</p>
+                  </div>
+
+                  <div className="work03-hero__date-group">
+                    <p className="work03-hero__meta">100% (Personal Project)</p>
+                  </div>
+                </div>
+
+                <div className="work03-hero__overview">
+                  <h2 className="work03-hero__label">OVERVIEW</h2>
+                  <p className="work03-hero__overview-text">
+                    SIPD는 바쁜 일상 속에서도 자신만의 속도로 즐길 수 있는
+                    <br />
+                    감각적인 취향과 여유를 제안하는 크래프트 맥주 브랜드입니다.
+                  </p>
+                  <p className="work03-hero__overview-text">
+                    복잡한 설명 대신 정제된 비주얼과 직관적인 레이아웃을 통해,
+                    <br />
+                    브랜드가 가진 개성과 한 모금의 깊은 여운이 온전히 전달되도록
+                    구성했습니다.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -468,6 +496,69 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
                 ))}
               </div>
             </div>
+          </div>
+
+          <div
+            ref={bottomActionsRef}
+            className="work03-bottom-actions"
+            aria-label="SIPD links"
+          >
+            <span data-magnetic-zone>
+              <a
+                href={SIPD_SITE_URL || undefined}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="work03-hero__action"
+                aria-disabled={!SIPD_SITE_URL}
+                data-magnetic-btn
+              >
+                Web
+                <svg
+                  className="work03-hero__action-arrow"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 8h10m0 0-4-4m4 4-4 4"
+                    stroke="currentColor"
+                    strokeWidth="1.35"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </a>
+            </span>
+            <span data-magnetic-zone>
+              <a
+                href={SIPD_DESIGN_URL || undefined}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="work03-hero__action"
+                aria-disabled={!SIPD_DESIGN_URL}
+                data-magnetic-btn
+              >
+                Design
+                <svg
+                  className="work03-hero__action-arrow"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 8h10m0 0-4-4m4 4-4 4"
+                    stroke="currentColor"
+                    strokeWidth="1.35"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </a>
+            </span>
           </div>
         </section>
       </div>

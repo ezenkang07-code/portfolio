@@ -55,6 +55,7 @@
   justify-content: center;
   gap: 8px;
   padding: 8px 18px;
+  background: none;
   border: 1px solid rgba(17, 17, 17, 0.28);
   border-radius: 999px;
   color: #111111;
@@ -92,14 +93,45 @@
   color: #111111;
 }
 
+.work04-hero__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.work04-hero__tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.work04-hero__tool-icon {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  user-select: none;
+}
+
 .work04-hero__bottom {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: clamp(28px, 4vw, 64px);
-  align-items: start;
+  align-items: stretch;
 }
 
 .work04-hero__col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.work04-hero__col--date {
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.work04-hero__date-group {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -804,6 +836,14 @@
 
 .work04-detail-showcase__strip-img--trim-top {
   margin-top: -1.1%;
+}
+
+.work04-bottom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 72px;
 }
 
 @media (max-width: 1120px) {

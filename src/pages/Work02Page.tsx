@@ -46,6 +46,14 @@ const BRAND_COLORS = ['#89A164', '#6A5746', '#3A2C1F', '#20201D']
 
 const TYPO_WEIGHTS = [300, 400, 500, 600, 700]
 
+const TEMENOS_TOOLS = [
+  { src: '/icon/figma.svg', alt: 'Figma' },
+  { src: '/icon/gemini.svg', alt: 'Gemini' },
+  { src: '/icon/vs-code.svg', alt: 'VS Code' },
+  { src: '/icon/chat-gpt.svg', alt: 'ChatGPT' },
+  { src: '/icon/antigravity.svg', alt: 'Antigravity' },
+]
+
 const CELLAR_ROWS = [
   {
     id: 'main-cellar',
@@ -80,8 +88,10 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
   const topTrackRef = useRef<HTMLDivElement>(null)
   const bottomTrackRef = useRef<HTMLDivElement>(null)
   const heroActionsRef = useRef<HTMLDivElement>(null)
+  const bottomActionsRef = useRef<HTMLDivElement>(null)
 
   useMagneticButtons(heroActionsRef)
+  useMagneticButtons(bottomActionsRef)
 
   useEffect(() => {
     const setupRowMarquee = (
@@ -189,26 +199,44 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
                 </div>
               </div>
 
-              <div className="work02-hero__bottom">
-                <div className="work02-hero__col work02-hero__col--date">
-                  <div className="work02-hero__date-group">
-                    <h2 className="work02-hero__label">DATE</h2>
-                    <p className="work02-hero__meta">2026.11 - 2026.12</p>
-                  </div>
+              <div className="work02-hero__footer">
+                <div className="work02-hero__tools" aria-label="사용 툴">
+                  {TEMENOS_TOOLS.map((tool) => (
+                    <img
+                      key={tool.src}
+                      src={tool.src}
+                      alt={tool.alt}
+                      className="work02-hero__tool-icon"
+                      draggable={false}
+                    />
+                  ))}
                 </div>
 
-                <div className="work02-hero__overview">
-                  <h2 className="work02-hero__label">OVERVIEW</h2>
-                  <p className="work02-hero__overview-text">
-                    테메노스는 숲과 자연석, 은은한 빛이 어우러지는 공간 속에서
-                    <br />
-                    온전한 쉼과 감각의 회복을 제안하는 프라이빗 웰니스 부티크 리조트입니다.
-                  </p>
-                  <p className="work02-hero__overview-text">
-                    HOUSE와 SHALA, CELLAR와 객실로 이어지는 차분한 흐름 속에서
-                    <br />
-                    자연의 온기와 고요한 여백을 온전히 경험할 수 있도록 설계했습니다.
-                  </p>
+                <div className="work02-hero__bottom">
+                  <div className="work02-hero__col work02-hero__col--date">
+                    <div className="work02-hero__date-group">
+                      <h2 className="work02-hero__label">DATE</h2>
+                      <p className="work02-hero__meta">2026.11 - 2026.12</p>
+                    </div>
+
+                    <div className="work02-hero__date-group">
+                      <p className="work02-hero__meta">100% (Personal Project)</p>
+                    </div>
+                  </div>
+
+                  <div className="work02-hero__overview">
+                    <h2 className="work02-hero__label">OVERVIEW</h2>
+                    <p className="work02-hero__overview-text">
+                      테메노스는 숲과 자연석, 은은한 빛이 어우러지는 공간 속에서
+                      <br />
+                      온전한 쉼과 감각의 회복을 제안하는 프라이빗 웰니스 부티크 리조트입니다.
+                    </p>
+                    <p className="work02-hero__overview-text">
+                      HOUSE와 SHALA, CELLAR와 객실로 이어지는 차분한 흐름 속에서
+                      <br />
+                      자연의 온기와 고요한 여백을 온전히 경험할 수 있도록 설계했습니다.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -559,6 +587,47 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
               className="work02-mockup__image"
               draggable={false}
             />
+          </div>
+
+          <div
+            ref={bottomActionsRef}
+            className="work02-bottom-actions"
+            aria-label="TEMENOS links"
+          >
+            {[
+              { label: 'Web', url: TEMENOS_SITE_URL },
+              { label: 'Design', url: TEMENOS_DESIGN_URL },
+              { label: 'Proposal', url: TEMENOS_PLAN_URL },
+            ].map(({ label, url }) => (
+              <span key={label} data-magnetic-zone>
+                <a
+                  href={url || undefined}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="work02-hero__action"
+                  aria-disabled={!url}
+                  data-magnetic-btn
+                >
+                  {label}
+                  <svg
+                    className="work02-hero__action-arrow"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 8h10m0 0-4-4m4 4-4 4"
+                      stroke="currentColor"
+                      strokeWidth="1.35"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </a>
+              </span>
+            ))}
           </div>
         </div>
       </section>

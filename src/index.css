@@ -199,6 +199,11 @@ body.is-work-03,
   background-color: #070402;
 }
 
+body.is-ritu-detail,
+.app-shell--ritu-detail {
+  background-color: #7dd3fc;
+}
+
 body.is-work-03 .site-footer__copy {
   color: rgba(248, 250, 252, 0.58);
 }
