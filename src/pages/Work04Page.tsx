@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef } from 'react'
 import gsap from 'gsap'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
+import { useWorkScrollAnimations } from '../hooks/useWorkScrollAnimations'
 import './Work04Page.css'
 
 interface Work04PageProps {
@@ -47,11 +48,13 @@ const PACKAGE_BUBBLES = [
 
 export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
   void _onBack
+  const pageRef = useRef<HTMLDivElement>(null)
   const heroImgRef = useRef<HTMLImageElement>(null)
   const heroActionsRef = useRef<HTMLDivElement>(null)
   const bottomActionsRef = useRef<HTMLDivElement>(null)
   const logoZoomClipId = useId()
 
+  useWorkScrollAnimations(pageRef)
   useMagneticButtons(heroActionsRef)
   useMagneticButtons(bottomActionsRef)
   const storyRingPathId = useId()
@@ -78,7 +81,7 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
   }, [])
 
   return (
-    <div className="work04-page">
+    <div ref={pageRef} className="work04-page">
       <section className="work04-hero-section" aria-label="work 04">
         <div className="work04-page__topbar" aria-hidden="true" />
 

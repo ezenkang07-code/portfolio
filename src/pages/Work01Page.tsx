@@ -1,5 +1,6 @@
 import { useId, useRef } from 'react'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
+import { useWorkScrollAnimations } from '../hooks/useWorkScrollAnimations'
 import './Work01Page.css'
 
 interface Work01PageProps {
@@ -25,15 +26,17 @@ const MELLOWAY_FLEET = [
 
 export function Work01Page({ onBack: _onBack }: Work01PageProps) {
   void _onBack
+  const pageRef = useRef<HTMLDivElement>(null)
   const heroActionsRef = useRef<HTMLDivElement>(null)
   const bottomActionsRef = useRef<HTMLDivElement>(null)
   const storyRingPathId = useId()
 
+  useWorkScrollAnimations(pageRef)
   useMagneticButtons(heroActionsRef)
   useMagneticButtons(bottomActionsRef)
 
   return (
-    <div className="work01-page">
+    <div ref={pageRef} className="work01-page">
       <section
         className="work01-hero-section"
         aria-label="work 01"

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
+import { useWorkScrollAnimations } from '../hooks/useWorkScrollAnimations'
 import './Work02Page.css'
 
 interface Work02PageProps {
@@ -85,11 +86,13 @@ const TEMENOS_PLAN_URL = 'https://www.figma.com/design/6BRg1AAj1gm7peGDusJJYE/%E
 
 export function Work02Page({ onBack: _onBack }: Work02PageProps) {
   void _onBack
+  const pageRef = useRef<HTMLDivElement>(null)
   const topTrackRef = useRef<HTMLDivElement>(null)
   const bottomTrackRef = useRef<HTMLDivElement>(null)
   const heroActionsRef = useRef<HTMLDivElement>(null)
   const bottomActionsRef = useRef<HTMLDivElement>(null)
 
+  useWorkScrollAnimations(pageRef)
   useMagneticButtons(heroActionsRef)
   useMagneticButtons(bottomActionsRef)
 
@@ -138,7 +141,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
     }
   }, [])
   return (
-    <div className="work02-page">
+    <div ref={pageRef} className="work02-page">
       <section
         className="work02-hero-section"
         aria-label="work 02"

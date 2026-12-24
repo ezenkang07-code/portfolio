@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef } from 'react'
 import gsap from 'gsap'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
+import { useWorkScrollAnimations } from '../hooks/useWorkScrollAnimations'
 import './DewlyPage.css'
 
 interface DewlyPageProps {
@@ -38,10 +39,12 @@ const SUIT_WEIGHTS = [300, 400, 500, 600, 700, 800]
 
 export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
   void _onBack
+  const pageRef = useRef<HTMLDivElement>(null)
   const heroImgRef = useRef<HTMLImageElement>(null)
   const heroActionsRef = useRef<HTMLDivElement>(null)
   const bottomActionsRef = useRef<HTMLDivElement>(null)
 
+  useWorkScrollAnimations(pageRef)
   useMagneticButtons(heroActionsRef)
   useMagneticButtons(bottomActionsRef)
   const storyRingPathId = useId()
@@ -68,7 +71,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
   }, [])
 
   return (
-    <div className="dewly-page">
+    <div ref={pageRef} className="dewly-page">
       <section
         className="dewly-hero-section"
         aria-label="dewly"

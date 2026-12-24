@@ -6,7 +6,7 @@ import './HeroSection.css'
 
 const TITLE_LETTERS = 'Portfolio'.split('')
 const HOVER_COLORS = ['#FADC85', '#A2CEF0', '#BFEA98', '#F66692', '#CC87FF']
-const PARALLAX_DEPTHS = [18, 28, 22, 32, 20]
+const PARALLAX_DEPTHS = [18, 28, 22, 32, 20, 26, 24]
 
 interface HeroSectionProps {
   onSelectFolder: (folderId: string) => void

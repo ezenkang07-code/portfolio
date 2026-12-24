@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
+import { useWorkScrollAnimations } from '../hooks/useWorkScrollAnimations'
 import './Work03Page.css'
 
 interface Work03PageProps {
@@ -81,14 +82,16 @@ const BRAND_GRAPHICS = [
 
 export function Work03Page({ onBack: _onBack }: Work03PageProps) {
   void _onBack
+  const pageRef = useRef<HTMLDivElement>(null)
   const heroActionsRef = useRef<HTMLDivElement>(null)
   const bottomActionsRef = useRef<HTMLDivElement>(null)
 
+  useWorkScrollAnimations(pageRef)
   useMagneticButtons(heroActionsRef)
   useMagneticButtons(bottomActionsRef)
 
   return (
-    <div className="work03-page">
+    <div ref={pageRef} className="work03-page">
       <section
         className="work03-hero-section"
         aria-label="work 03"

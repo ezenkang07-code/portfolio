@@ -87,4 +87,28 @@ export const HERO_FOLDERS: HeroFolderItem[] = [
       tooltipStroke: '#813AB8',
     },
   },
+  {
+    id: 'folder-6',
+    label: 'FITCALC',
+    positionClass: 'hero-folder--6',
+    palette: {
+      filter: 'grayscale(1) brightness(0.28) contrast(1.25)',
+      cavityTop: '#141518',
+      cavityBottom: '#23252A',
+      tooltipBg: '#E6E8EC',
+      tooltipStroke: '#222428',
+    },
+  },
+  {
+    id: 'folder-7',
+    label: 'Pet Care +',
+    positionClass: 'hero-folder--7',
+    palette: {
+      filter: 'grayscale(1) brightness(0.28) contrast(1.25)',
+      cavityTop: '#141518',
+      cavityBottom: '#23252A',
+      tooltipBg: '#E6E8EC',
+      tooltipStroke: '#222428',
+    },
+  },
 ]
