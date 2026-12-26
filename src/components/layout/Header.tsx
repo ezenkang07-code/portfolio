@@ -13,6 +13,7 @@ type GlassTheme =
   | 'light'
   | 'sky'
   | 'mint'
+  | 'slate-blue'
   | 'cream'
   | 'ivory'
   | 'espresso'
@@ -243,7 +244,8 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
           activeFolderId === 'folder-2' ||
           activeFolderId === 'folder-3' ||
           activeFolderId === 'folder-4' ||
-          activeFolderId === 'folder-6'
+          activeFolderId === 'folder-6' ||
+          activeFolderId === 'folder-7'
         ? themedSection
         : 'light'
 

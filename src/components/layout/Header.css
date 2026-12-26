@@ -53,6 +53,19 @@
   background-color: rgba(17, 17, 17, 0.16);
 }
 
+.site-header--glass-slate-blue {
+  background-color: rgba(202, 213, 226, 0.56);
+}
+
+.site-header--glass-slate-blue .site-header__brand,
+.site-header--glass-slate-blue .site-header__hamburger {
+  color: #111111;
+}
+
+.site-header--glass-slate-blue .site-header__divider {
+  background-color: rgba(17, 17, 17, 0.16);
+}
+
 .site-header--glass-cream {
   background-color: rgba(253, 227, 155, 0.56);
 }

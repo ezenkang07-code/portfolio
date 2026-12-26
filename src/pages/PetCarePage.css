@@ -1,0 +1,106 @@
+.petcare-page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.petcare-hero-section {
+  width: 100%;
+  max-width: var(--page-max-width);
+  min-height: calc(100vh - 60px);
+  margin: 0 auto;
+  padding: 36px var(--page-gutter) 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.petcare-page__topbar {
+  min-height: 38px;
+}
+
+.petcare-hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(28px, 4vw, 64px);
+  align-items: stretch;
+}
+
+.petcare-hero__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 56px;
+}
+
+.petcare-hero__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.petcare-hero__title {
+  font-family: 'Pretendard', sans-serif;
+  font-size: clamp(54px, 7vw, 84px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #111111;
+}
+
+.petcare-hero__title-plus {
+  color: #155dfc;
+}
+
+.petcare-hero__visual {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.petcare-paw-trail {
+  position: relative;
+  width: clamp(260px, 34vw, 480px);
+  aspect-ratio: 1 / 1.05;
+}
+
+.petcare-paw-step {
+  position: absolute;
+  width: clamp(44px, 4.6vw, 68px);
+  opacity: 0;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.petcare-paw-step__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+@media (max-width: 820px) {
+  .petcare-hero-section {
+    padding: 24px var(--page-gutter) 60px;
+  }
+
+  .petcare-hero {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .petcare-hero__info {
+    gap: 40px;
+  }
+
+  .petcare-hero__visual {
+    justify-content: center;
+  }
+
+  .petcare-paw-trail {
+    width: min(320px, 84vw);
+  }
+}

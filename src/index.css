@@ -754,6 +754,12 @@ body.is-fitcalc::selection {
   color: #111111;
 }
 
+body.is-petcare ::selection,
+body.is-petcare::selection {
+  background-color: #193CB8;
+  color: #ffffff;
+}
+
 .app-shell {
   min-height: 100vh;
   display: flex;
@@ -780,6 +786,16 @@ body.is-fitcalc,
   background-attachment: fixed, fixed;
 }
 
+body.is-petcare,
+.app-shell--petcare {
+  background-color: #193CB8;
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px),
+    linear-gradient(180deg, #CAD5E2 0%, #193CB8 100%);
+  background-size: 20px 20px, 100% 100%;
+  background-attachment: fixed, fixed;
+}
+
 body.is-work-04,
 .app-shell--work-04 {
   background-color: #f0f9ff;
@@ -800,8 +816,9 @@ body.is-ritu-detail,
   background-color: #111010;
 }
 
-body.is-work-03 .site-footer__copy {
-  color: rgba(248, 250, 252, 0.58);
+body.is-work-03 .site-footer__copy,
+body.is-petcare .site-footer__copy {
+  color: rgba(248, 250, 252, 0.68);
 }
 
 .app-main {
