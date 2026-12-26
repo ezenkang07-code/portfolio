@@ -8,6 +8,7 @@ import { scrollToTop, useSmoothScroll } from './hooks/useSmoothScroll'
 import { AboutMePage } from './pages/AboutMePage'
 import { DewlyDetailPage } from './pages/DewlyDetailPage'
 import { DewlyPage } from './pages/DewlyPage'
+import { FitcalcPage } from './pages/FitcalcPage'
 import { FolderDetailPage } from './pages/FolderDetailPage'
 import { RituDetailPage } from './pages/RituDetailPage'
 import { Work01Page } from './pages/Work01Page'
@@ -73,6 +74,7 @@ function App() {
   const isWork02 = activeFolder?.id === 'folder-3'
   const isWork03 = activeFolder?.id === 'folder-4'
   const isWork04 = activeFolder?.id === 'folder-5'
+  const isFitcalc = activeFolder?.id === 'folder-6'
   const isRituDetail = activeFolderId === RITU_DETAIL_ID
   const isDewlyDetail = activeFolderId === DEWLY_DETAIL_ID
   const isDetailViewer = isRituDetail || isDewlyDetail
@@ -83,6 +85,7 @@ function App() {
     document.body.classList.toggle('is-work-02', isWork02)
     document.body.classList.toggle('is-work-03', isWork03)
     document.body.classList.toggle('is-work-04', isWork04)
+    document.body.classList.toggle('is-fitcalc', isFitcalc)
     document.body.classList.toggle('is-ritu-detail', isDetailViewer)
     return () => {
       document.body.classList.remove('is-dewly')
@@ -90,9 +93,10 @@ function App() {
       document.body.classList.remove('is-work-02')
       document.body.classList.remove('is-work-03')
       document.body.classList.remove('is-work-04')
+      document.body.classList.remove('is-fitcalc')
       document.body.classList.remove('is-ritu-detail')
     }
-  }, [isDewly, isWork01, isWork02, isWork03, isWork04, isDetailViewer])
+  }, [isDewly, isWork01, isWork02, isWork03, isWork04, isFitcalc, isDetailViewer])
 
   useEffect(() => {
     scrollToTop()
@@ -119,7 +123,7 @@ function App() {
 
   return (
     <div
-      className={`app-shell${isDewly ? ' app-shell--dewly' : ''}${isWork03 ? ' app-shell--work-03' : ''}${isWork04 ? ' app-shell--work-04' : ''}${isDetailViewer ? ' app-shell--ritu-detail' : ''}`}
+      className={`app-shell${isDewly ? ' app-shell--dewly' : ''}${isWork03 ? ' app-shell--work-03' : ''}${isWork04 ? ' app-shell--work-04' : ''}${isFitcalc ? ' app-shell--fitcalc' : ''}${isDetailViewer ? ' app-shell--ritu-detail' : ''}`}
     >
       {!activeFolder && !isDetailViewer && <CursorTrail />}
       {!isDetailViewer && (
@@ -150,6 +154,8 @@ function App() {
               onBack={() => handleSelectFolder(null)}
               onOpenPage={() => handleSelectFolder(RITU_DETAIL_ID)}
             />
+          ) : isFitcalc ? (
+            <FitcalcPage onBack={() => handleSelectFolder(null)} />
           ) : isRituDetail ? (
             <RituDetailPage onBack={() => handleSelectFolder('folder-5')} />
           ) : isDewlyDetail ? (

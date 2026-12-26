@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { HERO_FOLDERS } from '../../data/heroFolders'
 import { scrollToTop } from '../../hooks/useSmoothScroll'
@@ -12,6 +12,7 @@ interface HeaderProps {
 type GlassTheme =
   | 'light'
   | 'sky'
+  | 'mint'
   | 'cream'
   | 'ivory'
   | 'espresso'
@@ -156,7 +157,7 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
     }
   }, [isWorkOpen, setMenuOpenState])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     lastScrollYRef.current = window.scrollY
 
     const updateGlassContext = () => {
@@ -167,15 +168,19 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
       const themedEls =
         document.querySelectorAll<HTMLElement>('[data-header-theme]')
       if (themedEls.length > 0) {
+        let matchedTheme: GlassTheme | undefined
         for (const el of themedEls) {
           const rect = el.getBoundingClientRect()
           if (rect.top <= probeY && rect.bottom > probeY) {
-            const theme = el.dataset.headerTheme as GlassTheme | undefined
-            if (theme) {
-              setThemedSection(theme)
-              break
-            }
+            matchedTheme = el.dataset.headerTheme as GlassTheme | undefined
+            break
           }
+        }
+        const resolved =
+          matchedTheme ??
+          (themedEls[0].dataset.headerTheme as GlassTheme | undefined)
+        if (resolved) {
+          setThemedSection(resolved)
         }
       }
 
@@ -237,7 +242,8 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
       : activeFolderId === 'folder-1' ||
           activeFolderId === 'folder-2' ||
           activeFolderId === 'folder-3' ||
-          activeFolderId === 'folder-4'
+          activeFolderId === 'folder-4' ||
+          activeFolderId === 'folder-6'
         ? themedSection
         : 'light'
 

@@ -748,6 +748,12 @@ body.is-work-03::selection {
   color: #111111;
 }
 
+body.is-fitcalc ::selection,
+body.is-fitcalc::selection {
+  background-color: #15A77E;
+  color: #111111;
+}
+
 .app-shell {
   min-height: 100vh;
   display: flex;
@@ -760,6 +766,16 @@ body.is-dewly,
   background-image:
     radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px),
     linear-gradient(180deg, #FDE39B 0%, #FAF9F2 100%);
+  background-size: 20px 20px, 100% 100%;
+  background-attachment: fixed, fixed;
+}
+
+body.is-fitcalc,
+.app-shell--fitcalc {
+  background-color: #15A77E;
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px),
+    linear-gradient(180deg, #DDF5EC 0%, #15A77E 100%);
   background-size: 20px 20px, 100% 100%;
   background-attachment: fixed, fixed;
 }

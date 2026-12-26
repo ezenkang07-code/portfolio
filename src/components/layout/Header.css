@@ -40,6 +40,19 @@
   background-color: rgba(126, 211, 252, 0.45);
 }
 
+.site-header--glass-mint {
+  background-color: rgba(221, 245, 236, 0.56);
+}
+
+.site-header--glass-mint .site-header__brand,
+.site-header--glass-mint .site-header__hamburger {
+  color: #111111;
+}
+
+.site-header--glass-mint .site-header__divider {
+  background-color: rgba(17, 17, 17, 0.16);
+}
+
 .site-header--glass-cream {
   background-color: rgba(253, 227, 155, 0.56);
 }

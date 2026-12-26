@@ -115,13 +115,16 @@
   justify-content: center;
   gap: 8px;
   padding: 8px 18px;
+  background-color: transparent;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 999px;
   color: #FBF8EC;
   font-size: 14px;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   will-change: transform;
 }
 
@@ -135,8 +138,10 @@
   transform: rotate(-45deg);
 }
 
-.work03-hero__action:not([aria-disabled='true']):hover {
-  background-color: rgba(255, 255, 255, 0.14);
+.work03-hero__action:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #111111;
 }
 
 .work03-hero__action[aria-disabled='true'] {
@@ -656,12 +661,15 @@
 }
 
 .work03-bottom-actions .work03-hero__action {
+  background-color: transparent;
   border-color: rgba(26, 26, 26, 0.28);
   color: #1a1a1a;
 }
 
-.work03-bottom-actions .work03-hero__action:not([aria-disabled='true']):hover {
-  background-color: rgba(255, 255, 255, 0.14);
+.work03-bottom-actions .work03-hero__action:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #111111;
 }
 
 .work03-package__left {
