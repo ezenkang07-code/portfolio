@@ -1,11 +1,14 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { useMagneticButtons } from '../hooks/useMagneticButtons'
 import { useWorkScrollAnimations } from '../hooks/useWorkScrollAnimations'
 import './PetCarePage.css'
 
 interface PetCarePageProps {
   onBack: () => void
 }
+
+const PETCARE_SITE_URL = ''
 
 // Paths extracted from /public/icon/petcare-kv.svg
 const PAW_LEFT_PATH =
@@ -32,12 +35,49 @@ const PAW_STEPS: PawStep[] = [
   { side: 'right', left: '78%', top: '6%', rotate: 2 },
 ]
 
+function PetCareWebButton() {
+  return (
+    <span data-magnetic-zone>
+      <a
+        href={PETCARE_SITE_URL || undefined}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="petcare-hero__action"
+        aria-disabled={!PETCARE_SITE_URL}
+        data-magnetic-btn
+      >
+        Web
+        <svg
+          className="petcare-hero__action-arrow"
+          width="14"
+          height="14"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M3 8h10m0 0-4-4m4 4-4 4"
+            stroke="currentColor"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </a>
+    </span>
+  )
+}
+
 export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
   void _onBack
   const pageRef = useRef<HTMLDivElement>(null)
   const pawTrailRef = useRef<HTMLDivElement>(null)
+  const heroActionsRef = useRef<HTMLDivElement>(null)
+  const bottomActionsRef = useRef<HTMLDivElement>(null)
 
   useWorkScrollAnimations(pageRef)
+  useMagneticButtons(heroActionsRef)
+  useMagneticButtons(bottomActionsRef)
 
   useEffect(() => {
     const trailEl = pawTrailRef.current
@@ -95,6 +135,39 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
                 PetCare
                 <span className="petcare-hero__title-plus">+</span>
               </h1>
+              <p className="petcare-hero__subtitle">Lorem ipsum dolor sit amet</p>
+              <div
+                ref={heroActionsRef}
+                className="petcare-hero__actions"
+                aria-label="PetCare+ links"
+              >
+                <PetCareWebButton />
+              </div>
+            </div>
+
+            <div className="petcare-hero__footer">
+              <div className="petcare-hero__bottom">
+                <div className="petcare-hero__col petcare-hero__col--date">
+                  <div className="petcare-hero__date-group">
+                    <h2 className="petcare-hero__label">DATE</h2>
+                    <p className="petcare-hero__meta">2026.00</p>
+                  </div>
+                </div>
+
+                <div className="petcare-hero__overview">
+                  <h2 className="petcare-hero__label">OVERVIEW</h2>
+                  <p className="petcare-hero__overview-text">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                    <br />
+                    sed do eiusmod tempor incididunt ut labore et dolore.
+                  </p>
+                  <p className="petcare-hero__overview-text">
+                    Ut enim ad minim veniam, quis nostrud exercitation ullamco
+                    <br />
+                    laboris nisi ut aliquip ex ea commodo consequat.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -126,6 +199,65 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
                 )
               })}
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="petcare-story"
+        aria-label="Brand Story"
+        data-header-theme="slate-blue"
+      >
+        <div className="petcare-story__inner">
+          <div className="petcare-story__content">
+            <h2 className="petcare-story__heading">BRAND STORY</h2>
+
+            <div className="petcare-story__body">
+              <p className="petcare-story__stanza">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                <br />
+                sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+              </p>
+              <p className="petcare-story__stanza">
+                Ut enim ad minim veniam, quis nostrud exercitation ullamco
+                <br />
+                laboris nisi ut aliquip ex ea commodo consequat.
+              </p>
+              <p className="petcare-story__stanza">
+                Duis aute irure dolor in reprehenderit in voluptate velit
+                <br />
+                esse cillum dolore eu fugiat nulla pariatur.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="petcare-detail"
+        aria-label="PetCare+ prototype overview"
+        data-header-theme="slate-blue"
+      >
+        <div className="petcare-detail__inner">
+          <p className="petcare-detail__desc">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor incididunt,
+            <br />
+            ut labore et dolore magna aliqua ut enim ad minim veniam.
+          </p>
+
+          <div className="petcare-detail-mockup">
+            <div className="petcare-detail__mockup-placeholder">
+              MOCKUP IMAGE
+            </div>
+          </div>
+
+          <div
+            ref={bottomActionsRef}
+            className="petcare-bottom-actions"
+            aria-label="PetCare+ bottom links"
+          >
+            <PetCareWebButton />
           </div>
         </div>
       </section>
