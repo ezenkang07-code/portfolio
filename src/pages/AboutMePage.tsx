@@ -24,6 +24,21 @@ const EDUCATIONS = [
   { id: 'edu-2', title: '연성중학교 졸업', date: '2023.02' },
 ]
 
+const ABOUT_TOOLS = [
+  { src: '/icon/photoshop.svg', alt: 'Photoshop', scale: 1 },
+  { src: '/icon/figma.svg', alt: 'Figma', scale: 1.04 },
+  { src: '/icon/vs-code.svg', alt: 'VS Code', scale: 0.98 },
+  { src: '/icon/antigravity.svg', alt: 'Antigravity', scale: 1.12 },
+  { src: '/icon/git-hub.svg', alt: 'GitHub', scale: 1 },
+  { src: '/icon/chat-gpt.svg', alt: 'ChatGPT', scale: 1 },
+  { src: '/icon/gemini.svg', alt: 'Gemini', scale: 1 },
+  { src: '/icon/html.svg', alt: 'HTML', scale: 1.06 },
+  { src: '/icon/css.svg', alt: 'CSS', scale: 1.06 },
+  { src: '/icon/javascript.svg', alt: 'JavaScript', scale: 0.96 },
+  { src: '/icon/jquery.svg', alt: 'jQuery', scale: 1.1 },
+  { src: '/icon/notion.svg', alt: 'Notion', scale: 1 },
+]
+
 export function AboutMePage({ onBack: _onBack }: AboutMePageProps = {}) {
   void _onBack
   return (
@@ -122,9 +137,24 @@ export function AboutMePage({ onBack: _onBack }: AboutMePageProps = {}) {
         {/* Bottom Row Col 2: Tools */}
         <div className="about-cell about-cell--tools about-line-right">
           <h2 className="about-section-heading">Tools</h2>
-          <p className="about-body-copy">
-            Photoshop, Figma, Visual Studio Code, Antigravity
-          </p>
+          <ul className="about-tools-grid" aria-label="사용 툴">
+            {ABOUT_TOOLS.map((tool) => (
+              <li key={tool.src} className="about-tools-grid__item">
+                <img
+                  src={tool.src}
+                  alt={tool.alt}
+                  title={tool.alt}
+                  className="about-tools-grid__icon"
+                  style={
+                    tool.scale !== 1
+                      ? { transform: `scale(${tool.scale})` }
+                      : undefined
+                  }
+                  draggable={false}
+                />
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Bottom Row Col 3: Education */}
