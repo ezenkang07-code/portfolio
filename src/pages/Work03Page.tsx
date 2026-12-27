@@ -42,6 +42,7 @@ const SIPD_TOOLS = [
   { src: '/icon/vs-code.svg', alt: 'VS Code' },
   { src: '/icon/chat-gpt.svg', alt: 'ChatGPT' },
   { src: '/icon/antigravity.svg', alt: 'Antigravity' },
+  { src: '/icon/git-hub.svg', alt: 'GitHub' },
 ]
 
 const BRAND_COLORS = [

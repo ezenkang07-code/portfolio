@@ -112,6 +112,21 @@
   gap: 28px;
 }
 
+.fitcalc-hero__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.fitcalc-hero__tool-icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  user-select: none;
+}
+
 .fitcalc-hero__bottom {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);

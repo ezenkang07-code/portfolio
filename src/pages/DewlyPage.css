@@ -106,14 +106,15 @@
 
 .dewly-hero__tools {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .dewly-hero__tool-icon {
   display: block;
-  width: 40px;
-  height: 40px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
   user-select: none;
 }

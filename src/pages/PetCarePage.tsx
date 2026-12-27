@@ -8,7 +8,12 @@ interface PetCarePageProps {
   onBack: () => void
 }
 
-const PETCARE_SITE_URL = ''
+const PETCARE_SITE_URL = 'https://vibe-web-front-gamma.vercel.app/'
+
+const PETCARE_TOOLS = [
+  { src: '/icon/antigravity.svg', alt: 'Antigravity' },
+  { src: '/icon/vs-code.svg', alt: 'VS Code' },
+]
 
 // Paths extracted from /public/icon/petcare-kv.svg
 const PAW_LEFT_PATH =
@@ -146,25 +151,37 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
             </div>
 
             <div className="petcare-hero__footer">
+              <div className="petcare-hero__tools" aria-label="사용 툴">
+                {PETCARE_TOOLS.map((tool) => (
+                  <img
+                    key={tool.src}
+                    src={tool.src}
+                    alt={tool.alt}
+                    className="petcare-hero__tool-icon"
+                    draggable={false}
+                  />
+                ))}
+              </div>
+
               <div className="petcare-hero__bottom">
                 <div className="petcare-hero__col petcare-hero__col--date">
                   <div className="petcare-hero__date-group">
                     <h2 className="petcare-hero__label">DATE</h2>
-                    <p className="petcare-hero__meta">2026.00</p>
+                    <p className="petcare-hero__meta">2026.11</p>
                   </div>
                 </div>
 
                 <div className="petcare-hero__overview">
                   <h2 className="petcare-hero__label">OVERVIEW</h2>
                   <p className="petcare-hero__overview-text">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                    번거로운 최저가 검색과 여행지 탐색을 간편하게 해결해 주는
                     <br />
-                    sed do eiusmod tempor incididunt ut labore et dolore.
+                    반려동물 맞춤형 통합 큐레이션 웹서비스입니다.
                   </p>
                   <p className="petcare-hero__overview-text">
-                    Ut enim ad minim veniam, quis nostrud exercitation ullamco
+                    실시간 가격 비교와 엄선된 동반 여행지 탭을 통해
                     <br />
-                    laboris nisi ut aliquip ex ea commodo consequat.
+                    누구나 편리하게 반려동물과의 일상을 계획할 수 있도록 설계했습니다.
                   </p>
                 </div>
               </div>
@@ -214,19 +231,19 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
 
             <div className="petcare-story__body">
               <p className="petcare-story__stanza">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                반려동물을 위한 가장 좋은 선택과 즐거운 추억을
                 <br />
-                sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                고민하는 보호자의 마음에서 출발했습니다.
               </p>
               <p className="petcare-story__stanza">
-                Ut enim ad minim veniam, quis nostrud exercitation ullamco
+                여기저기 흩어진 최저가 정보와 동반 여행지 코스를 깔끔하게 정리해,
                 <br />
-                laboris nisi ut aliquip ex ea commodo consequat.
+                번거로운 검색 대신 온전한 교감에 집중할 수 있게 합니다.
               </p>
               <p className="petcare-story__stanza">
-                Duis aute irure dolor in reprehenderit in voluptate velit
+                일상의 알뜰한 케어부터 주말의 특별한 나들이까지,
                 <br />
-                esse cillum dolore eu fugiat nulla pariatur.
+                반려동물과의 모든 순간이 편안하도록 돕습니다.
               </p>
             </div>
           </div>
@@ -240,16 +257,19 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
       >
         <div className="petcare-detail__inner">
           <p className="petcare-detail__desc">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt,
+            주제 선정과 서비스 방향성 기획을 바탕으로, AI 도구를 활용해 UI
+            디자인 및 프론트엔드 코드를 생성하고,
             <br />
-            ut labore et dolore magna aliqua ut enim ad minim veniam.
+            직접 검수·수정 및 배포까지 완료한 프로토타입 프로젝트입니다.
           </p>
 
           <div className="petcare-detail-mockup">
-            <div className="petcare-detail__mockup-placeholder">
-              MOCKUP IMAGE
-            </div>
+            <img
+              src="/images/petcare-ios.png"
+              alt="PetCare+ 웹 및 모바일 반응형 목업"
+              className="petcare-detail__mockup-img"
+              draggable={false}
+            />
           </div>
 
           <div

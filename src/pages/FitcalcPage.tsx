@@ -10,6 +10,11 @@ interface FitcalcPageProps {
 
 const FITCALC_SITE_URL = 'https://ad-site-nu.vercel.app/index.html'
 
+const FITCALC_TOOLS = [
+  { src: '/icon/antigravity.svg', alt: 'Antigravity' },
+  { src: '/icon/vs-code.svg', alt: 'VS Code' },
+]
+
 const FITCALC_SERVICE_CARDS = [
   {
     src: '/images/fitcalc-service01.png',
@@ -156,6 +161,18 @@ export function FitcalcPage({ onBack: _onBack }: FitcalcPageProps) {
             </div>
 
             <div className="fitcalc-hero__footer">
+              <div className="fitcalc-hero__tools" aria-label="사용 툴">
+                {FITCALC_TOOLS.map((tool) => (
+                  <img
+                    key={tool.src}
+                    src={tool.src}
+                    alt={tool.alt}
+                    className="fitcalc-hero__tool-icon"
+                    draggable={false}
+                  />
+                ))}
+              </div>
+
               <div className="fitcalc-hero__bottom">
                 <div className="fitcalc-hero__col fitcalc-hero__col--date">
                   <div className="fitcalc-hero__date-group">

@@ -135,16 +135,21 @@
 
 .work02-hero__tools {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .work02-hero__tool-icon {
   display: block;
-  width: 40px;
-  height: 40px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
   user-select: none;
+}
+
+.work02-hero__tool-icon[src='/icon/git-hub.svg'] {
+  filter: brightness(0) invert(1);
 }
 
 .work02-hero__bottom {

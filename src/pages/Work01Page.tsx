@@ -11,6 +11,15 @@ const MELLOWAY_SITE_URL = ''
 const MELLOWAY_DESIGN_URL = ''
 const MELLOWAY_PLAN_URL = ''
 
+const MELLOWAY_TOOLS = [
+  { src: '/icon/figma.svg', alt: 'Figma' },
+  { src: '/icon/chat-gpt.svg', alt: 'ChatGPT' },
+  { src: '/icon/gemini.svg', alt: 'Gemini' },
+  { src: '/icon/vs-code.svg', alt: 'VS Code' },
+  { src: '/icon/antigravity.svg', alt: 'Antigravity' },
+  { src: '/icon/git-hub.svg', alt: 'GitHub' },
+]
+
 const BRAND_VALUES = ['Freedom', 'Together', 'Possibility']
 
 const BRAND_COLORS = ['#F7F8FC', '#C2E4FC', '#85C9F9', '#2B8CE6']
@@ -96,30 +105,44 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
                 </div>
               </div>
 
-              <div className="work01-hero__bottom">
-                <div className="work01-hero__col work01-hero__col--date">
-                  <div className="work01-hero__date-group">
-                    <h2 className="work01-hero__label">DATE</h2>
-                    <p className="work01-hero__meta">2026.11 - 2026.12</p>
-                  </div>
-
-                  <div className="work01-hero__date-group">
-                    <p className="work01-hero__meta">Team (40%)</p>
-                  </div>
+              <div className="work01-hero__footer">
+                <div className="work01-hero__tools" aria-label="사용 툴">
+                  {MELLOWAY_TOOLS.map((tool) => (
+                    <img
+                      key={tool.src}
+                      src={tool.src}
+                      alt={tool.alt}
+                      className="work01-hero__tool-icon"
+                      draggable={false}
+                    />
+                  ))}
                 </div>
 
-                <div className="work01-hero__overview">
-                  <h2 className="work01-hero__label">OVERVIEW</h2>
-                  <p className="work01-hero__overview-text">
-                    멜로웨이는 길 위의 자유와 포근한 휴식이 자연스럽게 이어지도록
-                    <br />
-                    복잡한 준비 과정은 덜어낸 캠핑카·장비 렌탈 프랜차이즈입니다.
-                  </p>
-                  <p className="work01-hero__overview-text">
-                    전국 11개 지점에서 출발해 차량과 장비, 나만의 속도로 흐르는 여정 속에서
-                    <br />
-                    머무는 곳마다 아늑한 쉼표가 되는 경험을 온전히 담았습니다.
-                  </p>
+                <div className="work01-hero__bottom">
+                  <div className="work01-hero__col work01-hero__col--date">
+                    <div className="work01-hero__date-group">
+                      <h2 className="work01-hero__label">DATE</h2>
+                      <p className="work01-hero__meta">2026.11 - 2026.12</p>
+                    </div>
+
+                    <div className="work01-hero__date-group">
+                      <p className="work01-hero__meta">Team (40%)</p>
+                    </div>
+                  </div>
+
+                  <div className="work01-hero__overview">
+                    <h2 className="work01-hero__label">OVERVIEW</h2>
+                    <p className="work01-hero__overview-text">
+                      멜로웨이는 길 위의 자유와 포근한 휴식이 자연스럽게 이어지도록
+                      <br />
+                      복잡한 준비 과정은 덜어낸 캠핑카·장비 렌탈 프랜차이즈입니다.
+                    </p>
+                    <p className="work01-hero__overview-text">
+                      전국 11개 지점에서 출발해 차량과 장비, 나만의 속도로 흐르는 여정 속에서
+                      <br />
+                      머무는 곳마다 아늑한 쉼표가 되는 경험을 온전히 담았습니다.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
