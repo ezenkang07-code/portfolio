@@ -15,6 +15,7 @@ import { Work01Page } from './pages/Work01Page'
 import { Work02Page } from './pages/Work02Page'
 import { Work03Page } from './pages/Work03Page'
 import { Work04Page } from './pages/Work04Page'
+import { BlogPerformanceSection } from './sections/BlogPerformanceSection'
 import { HeroSection } from './sections/HeroSection'
 import { KvEmailSection } from './sections/KvEmailSection'
 
@@ -173,6 +174,7 @@ function App() {
             <>
               <HeroSection onSelectFolder={handleSelectFolder} />
               <AboutMePage />
+              <BlogPerformanceSection />
               <KvEmailSection />
             </>
           )}
