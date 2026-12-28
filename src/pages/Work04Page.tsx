@@ -842,8 +842,11 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
                 <div className="work04-brand-block">
                   <h3 className="work04-brand-block__label">Naming</h3>
                   <p className="work04-naming__text">
-                    RITU(리추)는 매일의 습관을 뜻하는 ‘Ritual(리추얼)’에서
-                    탄생한 이름입니다.
+                    RITU(리추)는{' '}
+                    <strong>
+                      매일의 습관을 뜻하는 ‘Ritual(리추얼)’에서 탄생한 이름
+                    </strong>
+                    입니다.
                     <br />
                     매일 아침 마주하는 시간을 건강한 루틴으로 채워,
                     <br />
@@ -1001,7 +1004,7 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
                   <br />
                   은은하게 이어지는 색감과 정돈된 그래픽 모티프로
                   <br />
-                  리추만의 신뢰감과 감각적인 무드를 담았습니다.
+                  <strong>리추만의 신뢰감과 감각적인 무드</strong>를 담았습니다.
                 </p>
               </div>
 
@@ -1081,9 +1084,12 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
                     매일 입에 넣고 마주하는 것들의 기준을 쉽게 넘기고 있을지 모릅니다.
                   </p>
                   <p className="work04-story__stanza">
-                    리추는 기획부터 국내 자체 제작까지 직접 챙기며
-                    <br />
-                    눈앞의 화려함보다 본질과 완성도에 집중해
+                    <strong>
+                      리추는 기획부터 국내 자체 제작까지 직접 챙기며
+                      <br />
+                      눈앞의 화려함보다 본질과 완성도에 집중
+                    </strong>
+                    해
                     <br />
                     믿고 이어갈 수 있는 아침 습관을 만드는 브랜드입니다.
                   </p>

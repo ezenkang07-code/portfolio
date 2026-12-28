@@ -1,12 +1,23 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type MouseEvent } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import './KvEmailSection.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const CONTACT_EMAIL = 'kangjy0320@naver.com'
+
 export function KvEmailSection() {
   const sectionRef = useRef<HTMLElement>(null)
+
+  const handleCopyEmail = (event: MouseEvent<HTMLButtonElement>) => {
+    navigator.clipboard?.writeText(CONTACT_EMAIL).catch(() => {})
+    window.dispatchEvent(
+      new CustomEvent('portfolio-email-copied', {
+        detail: { x: event.clientX, y: event.clientY },
+      }),
+    )
+  }
 
   useEffect(() => {
     const sectionEl = sectionRef.current
@@ -49,9 +60,14 @@ export function KvEmailSection() {
 
   return (
     <section ref={sectionRef} className="kv-email" aria-label="Contact Email">
-      <a href="mailto:kangjy0320@naver.com" className="kv-email__link">
-        kangjy0320@naver.com
-      </a>
+      <button
+        type="button"
+        className="kv-email__link"
+        onClick={handleCopyEmail}
+        aria-label={`Copy email address ${CONTACT_EMAIL}`}
+      >
+        {CONTACT_EMAIL}
+      </button>
     </section>
   )
 }

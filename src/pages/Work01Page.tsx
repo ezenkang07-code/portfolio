@@ -801,8 +801,12 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
                 <div className="work01-brand-block">
                   <h3 className="work01-brand-block__label">Naming</h3>
                   <p className="work01-naming__text">
-                    MELLOWAY는 부드럽고 편안함을 뜻하는 &lsquo;Mellow&rsquo;와
-                    길·여정을 의미하는 &lsquo;Way&rsquo;의 합성어입니다.
+                    MELLOWAY는{' '}
+                    <strong>
+                      부드럽고 편안함을 뜻하는 &lsquo;Mellow&rsquo;와 길·여정을
+                      의미하는 &lsquo;Way&rsquo;의 합성어
+                    </strong>
+                    입니다.
                     <br />
                     복잡한 준비 없이 누구나 가볍고 여유롭게 떠나는 캠핑카 여행의
                     본질을 담았습니다.
@@ -878,10 +882,13 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
                     일상과 자연의 경계를 잇는 맑고 차분한 쿨 톤 컬러 팔레트를
                     적용했습니다.
                     <br />
-                    시각적 부담을 덜어낸 깨끗하고 선명한 색감의 조화로,
-                    멜로웨이가 지향하는
-                    <br />
-                    누구나 부담 없이 떠나는 여유로운 흐름을 표현했습니다.
+                    시각적 부담을 덜어낸 깨끗하고 선명한 색감의 조화로,{' '}
+                    <strong>
+                      멜로웨이가 지향하는
+                      <br />
+                      누구나 부담 없이 떠나는 여유로운 흐름을 표현
+                    </strong>
+                    했습니다.
                   </p>
                 </div>
               </div>
@@ -971,7 +978,8 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
                   <p className="work01-story__stanza">
                     멜로웨이는 기획부터 국내 자체 제작까지 꼼꼼하게 챙기며
                     <br />
-                    자극적인 화려함 대신 본질과 편안함에 집중합니다.
+                    <strong>자극적인 화려함 대신 본질과 편안함에 집중</strong>
+                    합니다.
                     <br />
                     당신의 일상이 조금 더 부드럽고 단단하게 흐르도록 돕는
                     브랜드입니다.

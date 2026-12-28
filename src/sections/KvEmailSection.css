@@ -3,6 +3,9 @@
   z-index: 1;
   width: 100%;
   padding: 140px 24px 110px;
+  border-top-left-radius: clamp(40px, 6vw, 84px);
+  border-top-right-radius: clamp(40px, 6vw, 84px);
+  overflow: hidden;
   background-color: #111111;
   background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 20px 20px;
@@ -13,6 +16,7 @@
 
 .kv-email__link {
   padding: 0 16px;
+  border: none;
   background-color: #111111;
   background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 20px 20px;
@@ -26,4 +30,5 @@
   text-align: center;
   text-decoration: none;
   word-break: break-all;
+  cursor: pointer;
 }

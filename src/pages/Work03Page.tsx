@@ -791,7 +791,7 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
                 <div className="work03-brand-block">
                   <h3 className="work03-brand-block__label">Naming</h3>
                   <p className="work03-naming__text">
-                    SIPD는 Sip + Desire에서 시작된 이름입니다.
+                    SIPD는 <strong>Sip + Desire에서 시작된 이름</strong>입니다.
                     <br />
                     한 모금의 SIP, 그리고 지금 이 순간 내가 원하는 기분과 감각,
                     DESIRE.
@@ -897,7 +897,8 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
                   <br />
                   입체적으로 이어지는 색감과 감각적인 보틀 그래픽으로
                   <br />
-                  SIPD만의 경쾌한 에너지와 풍미를 시각적으로 담아냈습니다.
+                  <strong>SIPD만의 경쾌한 에너지와 풍미</strong>를 시각적으로
+                  담아냈습니다.
                 </p>
               </div>
 

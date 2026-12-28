@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
+import { CustomCursor } from './components/common/CustomCursor'
 import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
 import { HERO_FOLDERS } from './data/heroFolders'
@@ -129,6 +130,7 @@ function App() {
     <div
       className={`app-shell${isDewly ? ' app-shell--dewly' : ''}${isWork03 ? ' app-shell--work-03' : ''}${isWork04 ? ' app-shell--work-04' : ''}${isFitcalc ? ' app-shell--fitcalc' : ''}${isPetCare ? ' app-shell--petcare' : ''}${isDetailViewer ? ' app-shell--ritu-detail' : ''}`}
     >
+      <CustomCursor />
       {!isDetailViewer && (
         <Header
           activeFolderId={activeFolderId}

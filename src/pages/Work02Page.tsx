@@ -911,8 +911,10 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
                 <div className="work02-brand-block">
                   <h3 className="work02-brand-block__label">Naming</h3>
                   <p className="work02-naming__text">
-                    TEMENOS(테메노스)는 고대 그리스어 ‘성역’에서 비롯된
-                    이름으로,
+                    <strong>
+                      TEMENOS(테메노스)는 고대 그리스어 ‘성역’에서 비롯된 이름
+                    </strong>
+                    으로,
                     <br />
                     자연의 리듬과 고요한 여백이 머무는 특별한 웰니스 공간을
                     뜻합니다.
@@ -1014,7 +1016,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
                     <br />
                     자극을 덜어낸 은은하고 깊은 색감의 조화로, 테메노스가 지향하는
                     <br />
-                    고요한 여운과 온전한 휴식을 표현했습니다.
+                    <strong>고요한 여운과 온전한 휴식을 표현</strong>했습니다.
                   </p>
                 </div>
               </div>
@@ -1076,9 +1078,13 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
           <h2 className="work02-house__heading">THE HOUSE</h2>
           <div className="work02-house__desc">
             <p>
-              TEMENOS는 단순한 숙박 공간이 아니라, 일상의 소음에서 벗어나 온전한 쉼과
-              <br />
-              감각의 회복을 마주하는 프라이빗 웰니스 성소입니다.
+              TEMENOS는 단순한 숙박 공간이 아니라, 일상의 소음에서 벗어나{' '}
+              <strong>
+                온전한 쉼과
+                <br />
+                감각의 회복을 마주하는 프라이빗 웰니스 성소
+              </strong>
+              입니다.
             </p>
             <p>
               숲과 자연석, 은은한 빛이 어우러지는 정제된 여백 속에서 머무는 모든 순간이

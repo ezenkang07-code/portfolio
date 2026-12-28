@@ -319,13 +319,15 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
                   once: true,
                 },
                 onComplete: () => {
-                  gsap.to(media, {
-                    y: -9,
-                    duration: isReverse ? 3.3 : 2.9,
-                    repeat: -1,
-                    yoyo: true,
-                    ease: 'sine.inOut',
-                  })
+                  if (window.innerWidth > 820) {
+                    gsap.to(media, {
+                      y: -9,
+                      duration: isReverse ? 3.3 : 2.9,
+                      repeat: -1,
+                      yoyo: true,
+                      ease: 'sine.inOut',
+                    })
+                  }
                 },
               },
             )
@@ -614,19 +616,65 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
 
           <div className="petcare-filter__rows">
             <div className="petcare-filter__grid">
-              <div className="petcare-filter__media">
-                <img
-                  src="/images/petcare-img01.jpg"
-                  alt="PetCare+ 품종 및 연령 상세 조건 필터 검색 화면"
-                  className="petcare-filter__img"
-                  draggable={false}
-                />
+              <div className="petcare-filter__media petcare-filter__media--zoom">
+                <div className="petcare-filter__zoom-wrap">
+                  <img
+                    src="/images/petcare-img01.jpg"
+                    alt="PetCare+ 품종 및 연령 상세 조건 필터 검색 화면"
+                    className="petcare-filter__img"
+                    draggable={false}
+                  />
+                  <svg
+                    className="petcare-filter__zoom-svg"
+                    viewBox="0 0 600 340"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <clipPath id="petcare-filter-zoom-clip">
+                        <circle cx="340" cy="218" r="118" />
+                      </clipPath>
+                    </defs>
+
+                    <circle
+                      cx="108"
+                      cy="134"
+                      r="46"
+                      className="petcare-filter__zoom-dashed"
+                    />
+                    <line
+                      x1="146"
+                      y1="154"
+                      x2="226"
+                      y2="184"
+                      className="petcare-filter__zoom-dashed"
+                    />
+
+                    <circle cx="340" cy="218" r="118" fill="#ffffff" />
+                    <g clipPath="url(#petcare-filter-zoom-clip)">
+                      <image
+                        href="/images/petcare-img01.jpg"
+                        x="150"
+                        y="-88"
+                        width="1440"
+                        height="422"
+                        preserveAspectRatio="xMidYMid slice"
+                      />
+                    </g>
+                    <circle
+                      cx="340"
+                      cy="218"
+                      r="118"
+                      className="petcare-filter__zoom-dashed"
+                    />
+                  </svg>
+                </div>
               </div>
 
               <div className="petcare-filter__copy">
                 <p>
-                  반려동물의 품종과 연령, 크기 등 상세 조건을 직관적인 필터로
-                  세분화하여
+                  반려동물의 품종과 연령, 크기 등{' '}
+                  <strong>상세 조건을 직관적인 필터로 세분화</strong>하여
                   <br />
                   원하는 상품과 정보를 빠르고 정확하게 검색할 수 있도록
                   설계했습니다.
@@ -635,7 +683,8 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
                   복잡한 목록을 일일이 탐색하지 않아도, 우리 아이의 특성에 꼭
                   맞는
                   <br />
-                  맞춤형 큐레이션 결과를 한눈에 확인할 수 있습니다.
+                  <strong>맞춤형 큐레이션 결과를 한눈에 확인</strong>할 수
+                  있습니다.
                 </p>
               </div>
             </div>
@@ -643,8 +692,11 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
             <div className="petcare-filter__grid petcare-filter__grid--reverse">
               <div className="petcare-filter__copy">
                 <p>
-                  최근 2주간의 최저가 가격 변동 추이를 직관적인 그래프로
-                  시각화하여
+                  최근 2주간의{' '}
+                  <strong>
+                    최저가 가격 변동 추이를 직관적인 그래프로 시각화
+                  </strong>
+                  하여
                   <br />
                   번거로운 비교 없이 한눈에 가격 흐름을 파악할 수 있도록
                   구성했습니다.

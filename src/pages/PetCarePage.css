@@ -276,27 +276,53 @@
 }
 
 .petcare-filter__rows {
+  width: 100%;
+  padding-inline: clamp(0px, 4vw, 64px);
   display: flex;
   flex-direction: column;
-  gap: clamp(48px, 6vw, 84px);
+  gap: 0;
 }
 
 .petcare-filter__grid {
   display: grid;
   grid-template-columns: minmax(0, clamp(280px, 44vw, 600px)) minmax(0, 1fr);
-  align-items: center;
+  align-items: start;
   gap: clamp(40px, 5.5vw, 112px);
 }
 
 .petcare-filter__grid--reverse {
   grid-template-columns: minmax(0, 1fr) minmax(0, clamp(280px, 44vw, 600px));
+  align-items: center;
+  margin-top: clamp(-56px, -4vw, -32px);
 }
 
 .petcare-filter__media {
   width: 100%;
   display: flex;
   justify-content: flex-start;
-  perspective: 900px;
+}
+
+.petcare-filter__zoom-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  padding-bottom: 27.5%;
+}
+
+.petcare-filter__zoom-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.42));
+}
+
+.petcare-filter__zoom-dashed {
+  stroke: #93c5fd;
+  stroke-width: 2.6;
+  stroke-dasharray: 8 7;
+  stroke-linecap: round;
 }
 
 .petcare-filter__grid--reverse .petcare-filter__media {
@@ -313,7 +339,9 @@
   max-width: 600px;
   height: auto;
   border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+  image-rendering: -webkit-optimize-contrast;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.35s ease;
   user-select: none;
@@ -449,10 +477,19 @@
     gap: 24px;
   }
 
+  .petcare-filter__rows {
+    padding-inline: 0;
+  }
+
   .petcare-filter__grid,
   .petcare-filter__grid--reverse {
     grid-template-columns: 1fr;
     gap: 24px;
+    margin-top: 0;
+  }
+
+  .petcare-filter__grid--reverse {
+    margin-top: 24px;
   }
 
   .petcare-filter__grid--reverse .petcare-filter__media {

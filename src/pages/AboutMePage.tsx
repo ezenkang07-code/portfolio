@@ -325,10 +325,10 @@ export function AboutMePage({ onBack: _onBack }: AboutMePageProps = {}) {
               <dt className="about-contact__label">Email.</dt>
               <dd className="about-contact__value">
                 <a
-                  href="mailto:ezenkang07@gmail.com"
+                  href="mailto:kangjy0320@naver.com"
                   className="about-contact__link"
                 >
-                  ezenkang07@gmail.com
+                  kangjy0320@naver.com
                 </a>
               </dd>
             </div>

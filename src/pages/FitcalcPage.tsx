@@ -554,9 +554,13 @@ export function FitcalcPage({ onBack: _onBack }: FitcalcPageProps) {
 
             <div className="fitcalc-story__body">
               <p className="fitcalc-story__stanza">
-                FITCALC는 복잡한 건강·영양 계산을
-                <br />
-                누구나 쉽게 확인하는 웹 서비스입니다.
+                FITCALC는{' '}
+                <strong>
+                  복잡한 건강·영양 계산을
+                  <br />
+                  누구나 쉽게 확인하는 웹 서비스
+                </strong>
+                입니다.
               </p>
               <p className="fitcalc-story__stanza">
                 BMI, 기초대사량(BMR), 하루 권장 칼로리(TDEE)를
@@ -586,7 +590,7 @@ export function FitcalcPage({ onBack: _onBack }: FitcalcPageProps) {
               <br />
               필요한 건강 수치를 빠르게 확인할 수 있으며,
               <br />
-              계산 결과를 숫자와 그래프로 직관적으로 제공해
+              <strong>계산 결과를 숫자와 그래프로 직관적으로 제공</strong>해
               <br />
               누구나 쉽게 이해하고 건강한 생활 습관을 계획하는 데 참고할 수 있습니다.
             </p>

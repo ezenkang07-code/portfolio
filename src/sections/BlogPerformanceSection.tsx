@@ -407,12 +407,15 @@ export function BlogPerformanceSection() {
             <div className="blog-performance__summary">
               <p>
                 배경화면 소개 콘텐츠 외에도{' '}
-                <strong>맛집 솔직 리뷰글, 정보성 글 등 다채로운 주제</strong>를
-                꾸준히 다루며,
+                <strong>맛집 솔직 리뷰글, 정보성 글 등</strong>
+                <br />
+                <strong>다채로운 주제</strong>를 꾸준히 다루며,
               </p>
               <p>
                 방문자의 관심과 공감을 기반으로{' '}
-                <strong>안정적인 유입과 조회수</strong>를 이어가고 있습니다.
+                <strong>안정적인 유입과 조회수</strong>를
+                <br />
+                이어가고 있습니다.
               </p>
             </div>
 

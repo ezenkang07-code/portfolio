@@ -805,8 +805,12 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
                 <div className="dewly-brand-block">
                   <h3 className="dewly-brand-block__label">Naming</h3>
                   <p className="dewly-naming__text">
-                    dewly(듀리)는 이슬을 뜻하는 &lsquo;Dew&rsquo;와 자연스러운
-                    상태를 담은 &lsquo;-ly&rsquo;가 결합된 이름입니다.
+                    dewly(듀리)는{' '}
+                    <strong>
+                      이슬을 뜻하는 &lsquo;Dew&rsquo;와 자연스러운 상태를 담은
+                      &lsquo;-ly&rsquo;가 결합된 이름
+                    </strong>
+                    입니다.
                     <br />
                     매일의 피부에 맑은 이슬 같은 수분감을 더해,
                     <br />
@@ -901,7 +905,8 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
                   <br />
                   피부에 부드럽게 스며드는 촉촉한 색감과 정돈된 시각적 균형으로
                   <br />
-                  듀리만의 편안한 신뢰감과 건강한 광채의 무드를 담아냈습니다.
+                  <strong>듀리만의 편안한 신뢰감과 건강한 광채의 무드</strong>
+                  를 담아냈습니다.
                 </p>
               </div>
 
