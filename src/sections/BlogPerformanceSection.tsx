@@ -1,15 +1,275 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
 import './BlogPerformanceSection.css'
+
+gsap.registerPlugin(ScrollTrigger)
 
 // 네이버 블로그 바로가기 링크를 아래에 입력해 주세요.
 const BLOG_URL = 'https://blog.naver.com/eomandahn77'
 
 export function BlogPerformanceSection() {
+  const sectionRef = useRef<HTMLElement>(null)
   const actionsRef = useRef<HTMLDivElement>(null)
   useMagneticButtons(actionsRef)
+
+  useEffect(() => {
+    const sectionEl = sectionRef.current
+    if (!sectionEl) return
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    if (prefersReducedMotion) return
+
+    const ctx = gsap.context(() => {
+      const showcase = sectionEl.querySelector<HTMLElement>(
+        '.blog-section__showcase',
+      )
+      if (showcase) {
+        const copyItems = showcase.querySelectorAll<HTMLElement>(
+          '.blog-section__title, .blog-section__subtitle, .blog-section__intro p',
+        )
+        gsap.fromTo(
+          copyItems,
+          { y: 34, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.78,
+            stagger: 0.12,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: showcase,
+              start: 'top 82%',
+              once: true,
+            },
+          },
+        )
+
+        const glowEl = showcase.querySelector<HTMLElement>('.blog-section__glow')
+        if (glowEl) {
+          gsap.fromTo(
+            glowEl,
+            { xPercent: -50, yPercent: -50, scale: 0.65, opacity: 0 },
+            {
+              xPercent: -50,
+              yPercent: -50,
+              scale: 1,
+              opacity: 1,
+              duration: 1.05,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: showcase,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        const iosImg = showcase.querySelector<HTMLElement>(
+          '.blog-section__ios-img',
+        )
+        if (iosImg) {
+          gsap.fromTo(
+            iosImg,
+            { y: 44, scale: 0.94, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.9,
+              delay: 0.12,
+              ease: 'power3.out',
+              clearProps: 'opacity,scale',
+              scrollTrigger: {
+                trigger: showcase,
+                start: 'top 82%',
+                once: true,
+              },
+              onComplete: () => {
+                gsap.to(iosImg, {
+                  y: -10,
+                  duration: 2.8,
+                  repeat: -1,
+                  yoyo: true,
+                  ease: 'sine.inOut',
+                })
+              },
+            },
+          )
+        }
+      }
+
+      const performance = sectionEl.querySelector<HTMLElement>(
+        '.blog-performance',
+      )
+      if (performance) {
+        const leftCol = performance.querySelector<HTMLElement>(
+          '.blog-performance__col--left',
+        )
+        const arrowEl = performance.querySelector<HTMLElement>(
+          '.blog-performance__arrow',
+        )
+        const blocks = performance.querySelectorAll<HTMLElement>(
+          '.blog-performance__block',
+        )
+        const insightCol = performance.querySelector<HTMLElement>(
+          '.blog-performance__col--insight',
+        )
+
+        if (leftCol) {
+          gsap.fromTo(
+            leftCol,
+            { x: -32, y: 24, opacity: 0 },
+            {
+              x: 0,
+              y: 0,
+              opacity: 1,
+              duration: 0.8,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: performance,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (arrowEl) {
+          gsap.fromTo(
+            arrowEl,
+            { x: -16, scale: 0.7, opacity: 0 },
+            {
+              x: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.6,
+              delay: 0.18,
+              ease: 'back.out(1.8)',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: performance,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (blocks.length > 0) {
+          gsap.fromTo(
+            blocks,
+            { y: 32, scale: 0.95, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.15,
+              delay: 0.14,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: performance,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (insightCol) {
+          gsap.fromTo(
+            insightCol,
+            { x: 28, y: 20, opacity: 0 },
+            {
+              x: 0,
+              y: 0,
+              opacity: 1,
+              duration: 0.82,
+              delay: 0.24,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: performance,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
+      const engagement = sectionEl.querySelector<HTMLElement>(
+        '.blog-engagement',
+      )
+      if (engagement) {
+        const galleryImgs = engagement.querySelectorAll<HTMLElement>(
+          '.blog-engagement__img',
+        )
+        if (galleryImgs.length > 0) {
+          gsap.fromTo(
+            galleryImgs,
+            { y: 38, scale: 0.95, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.82,
+              stagger: 0.16,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: engagement,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        const insightEls = engagement.querySelectorAll<HTMLElement>(
+          '.blog-engagement__insight .blog-performance__summary p, .blog-engagement__actions',
+        )
+        if (insightEls.length > 0) {
+          gsap.fromTo(
+            insightEls,
+            { y: 26, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              stagger: 0.12,
+              delay: 0.15,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: engagement,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+    }, sectionEl)
+
+    ScrollTrigger.refresh()
+
+    return () => {
+      ctx.revert()
+    }
+  }, [])
+
   return (
     <section
+      ref={sectionRef}
       className="blog-section"
       aria-label="SNS Content Marketing Performance"
     >
