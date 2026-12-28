@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
-import { useWorkScrollAnimations } from '../hooks/useWorkScrollAnimations'
 import './PetCarePage.css'
+
+gsap.registerPlugin(ScrollTrigger)
 
 interface PetCarePageProps {
   onBack: () => void
@@ -80,9 +82,361 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
   const heroActionsRef = useRef<HTMLDivElement>(null)
   const bottomActionsRef = useRef<HTMLDivElement>(null)
 
-  useWorkScrollAnimations(pageRef)
   useMagneticButtons(heroActionsRef)
   useMagneticButtons(bottomActionsRef)
+
+  useEffect(() => {
+    const pageEl = pageRef.current
+    if (!pageEl) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const restorers: Array<() => void> = []
+
+    const splitTextIntoChars = (el: Element): HTMLSpanElement[] => {
+      const originalHtml = el.innerHTML
+      const originalAriaLabel = el.getAttribute('aria-label')
+      el.setAttribute(
+        'aria-label',
+        (el.textContent ?? '').replace(/\s+/g, ' ').trim(),
+      )
+      restorers.push(() => {
+        el.innerHTML = originalHtml
+        if (originalAriaLabel === null) {
+          el.removeAttribute('aria-label')
+        } else {
+          el.setAttribute('aria-label', originalAriaLabel)
+        }
+      })
+
+      const chars: HTMLSpanElement[] = []
+      const fragment = document.createDocumentFragment()
+
+      el.childNodes.forEach((node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const text = (node.textContent ?? '').replace(/\s+/g, ' ')
+          for (const ch of text) {
+            const span = document.createElement('span')
+            span.textContent = ch === ' ' ? '\u00A0' : ch
+            span.setAttribute('aria-hidden', 'true')
+            span.style.display = 'inline-block'
+            span.style.opacity = '0'
+            fragment.appendChild(span)
+            chars.push(span)
+          }
+        } else {
+          fragment.appendChild(node.cloneNode(true))
+        }
+      })
+
+      el.replaceChildren(fragment)
+      return chars
+    }
+
+    const ctx = gsap.context(() => {
+      // 0. KV Hero Entrance (keep pawTrailRef step animation untouched)
+      const heroSection = pageEl.querySelector<HTMLElement>(
+        '.petcare-hero-section',
+      )
+      if (heroSection) {
+        const heroTitle = heroSection.querySelector('.petcare-hero__title')
+        const heroSubtitle = heroSection.querySelector('.petcare-hero__subtitle')
+        const heroActions = heroSection.querySelector('.petcare-hero__actions')
+        const toolIcons = heroSection.querySelectorAll(
+          '.petcare-hero__tool-icon',
+        )
+        const heroCols = heroSection.querySelectorAll(
+          '.petcare-hero__col, .petcare-hero__overview',
+        )
+
+        const heroTl = gsap.timeline({ delay: 0.08 })
+
+        const titleEls = [heroTitle, heroSubtitle].filter(Boolean)
+        if (titleEls.length > 0) {
+          heroTl.fromTo(
+            titleEls,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.08,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0,
+          )
+        }
+
+        if (heroActions) {
+          heroTl.fromTo(
+            heroActions,
+            { y: 26, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0.14,
+          )
+        }
+
+        if (toolIcons.length > 0) {
+          heroTl.fromTo(
+            toolIcons,
+            { y: 20, scale: 0.65, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.55,
+              stagger: 0.06,
+              ease: 'back.out(1.7)',
+              clearProps: 'transform,opacity',
+            },
+            0.22,
+          )
+        }
+
+        if (heroCols.length > 0) {
+          heroTl.fromTo(
+            heroCols,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.72,
+              stagger: 0.12,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0.3,
+          )
+        }
+      }
+
+      // 1. Brand Story
+      const storySection = pageEl.querySelector<HTMLElement>('.petcare-story')
+      if (storySection) {
+        const heading = storySection.querySelector('.petcare-story__heading')
+        const stanzas = storySection.querySelectorAll('.petcare-story__stanza')
+
+        if (heading) {
+          gsap.fromTo(
+            heading,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: storySection,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (stanzas.length > 0) {
+          gsap.fromTo(
+            stanzas,
+            { y: 30, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.13,
+              delay: 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.petcare-story__body',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
+      // 2. Filter & Price Graph Service Section
+      const filterSection = pageEl.querySelector<HTMLElement>(
+        '.petcare-filter',
+      )
+      if (filterSection) {
+        const heading = filterSection.querySelector('.petcare-filter__heading')
+        const rows = filterSection.querySelectorAll('.petcare-filter__grid')
+
+        if (heading) {
+          gsap.fromTo(
+            heading,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: filterSection,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        rows.forEach((row) => {
+          const isReverse = row.classList.contains(
+            'petcare-filter__grid--reverse',
+          )
+          const media = row.querySelector('.petcare-filter__media')
+          const copyParas = row.querySelectorAll('.petcare-filter__copy p')
+
+          if (media) {
+            gsap.fromTo(
+              media,
+              {
+                x: isReverse ? 36 : -36,
+                scale: 0.94,
+                opacity: 0,
+              },
+              {
+                x: 0,
+                scale: 1,
+                opacity: 1,
+                duration: 0.88,
+                delay: 0.1,
+                ease: 'power3.out',
+                clearProps: 'opacity,scale',
+                scrollTrigger: {
+                  trigger: row,
+                  start: 'top 84%',
+                  once: true,
+                },
+                onComplete: () => {
+                  gsap.to(media, {
+                    y: -9,
+                    duration: isReverse ? 3.3 : 2.9,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: 'sine.inOut',
+                  })
+                },
+              },
+            )
+          }
+
+          if (copyParas.length > 0) {
+            gsap.fromTo(
+              copyParas,
+              { y: 28, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.78,
+                stagger: 0.12,
+                delay: 0.16,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+                scrollTrigger: {
+                  trigger: row,
+                  start: 'top 84%',
+                  once: true,
+                },
+              },
+            )
+          }
+        })
+      }
+
+      // 3. Detail Mockup & Bottom Actions
+      const detailSection = pageEl.querySelector<HTMLElement>('.petcare-detail')
+      if (detailSection) {
+        const desc = detailSection.querySelector('.petcare-detail__desc')
+        const mockupImg = detailSection.querySelector(
+          '.petcare-detail__mockup-img',
+        )
+        const bottomActions = detailSection.querySelector(
+          '.petcare-bottom-actions',
+        )
+
+        if (desc) {
+          const chars = splitTextIntoChars(desc)
+          if (chars.length > 0) {
+            gsap.fromTo(
+              chars,
+              { opacity: 0, y: '1.5rem', force3D: true },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.4,
+                stagger: 0.02,
+                ease: 'power2.out',
+                force3D: true,
+                scrollTrigger: {
+                  trigger: detailSection,
+                  start: 'top 84%',
+                  once: true,
+                },
+              },
+            )
+          }
+        }
+
+        if (mockupImg) {
+          gsap.fromTo(
+            mockupImg,
+            { y: 52, scale: 0.93, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.92,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.petcare-detail-mockup',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (bottomActions) {
+          gsap.fromTo(
+            bottomActions,
+            { y: 30, scale: 0.94, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.75,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: bottomActions,
+                start: 'top 90%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+    }, pageEl)
+
+    ScrollTrigger.refresh()
+
+    return () => {
+      ctx.revert()
+      restorers.forEach((restore) => restore())
+    }
+  }, [])
 
   useEffect(() => {
     const trailEl = pawTrailRef.current
@@ -140,7 +494,7 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
                 PetCare
                 <span className="petcare-hero__title-plus">+</span>
               </h1>
-              <p className="petcare-hero__subtitle">Lorem ipsum dolor sit amet</p>
+              <p className="petcare-hero__subtitle">반려동물 맞춤형 통합 큐레이션</p>
               <div
                 ref={heroActionsRef}
                 className="petcare-hero__actions"
@@ -209,7 +563,7 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
                     >
                       <path
                         d={isLeft ? PAW_LEFT_PATH : PAW_RIGHT_PATH}
-                        fill="#111111"
+                        fill="#f8fafc"
                       />
                     </svg>
                   </div>
@@ -251,9 +605,74 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
       </section>
 
       <section
+        className="petcare-filter"
+        aria-label="PetCare+ Filter Search"
+        data-header-theme="charcoal"
+      >
+        <div className="petcare-filter__inner">
+          <h2 className="petcare-filter__heading">SERVICE</h2>
+
+          <div className="petcare-filter__rows">
+            <div className="petcare-filter__grid">
+              <div className="petcare-filter__media">
+                <img
+                  src="/images/petcare-img01.jpg"
+                  alt="PetCare+ 품종 및 연령 상세 조건 필터 검색 화면"
+                  className="petcare-filter__img"
+                  draggable={false}
+                />
+              </div>
+
+              <div className="petcare-filter__copy">
+                <p>
+                  반려동물의 품종과 연령, 크기 등 상세 조건을 직관적인 필터로
+                  세분화하여
+                  <br />
+                  원하는 상품과 정보를 빠르고 정확하게 검색할 수 있도록
+                  설계했습니다.
+                </p>
+                <p>
+                  복잡한 목록을 일일이 탐색하지 않아도, 우리 아이의 특성에 꼭
+                  맞는
+                  <br />
+                  맞춤형 큐레이션 결과를 한눈에 확인할 수 있습니다.
+                </p>
+              </div>
+            </div>
+
+            <div className="petcare-filter__grid petcare-filter__grid--reverse">
+              <div className="petcare-filter__copy">
+                <p>
+                  최근 2주간의 최저가 가격 변동 추이를 직관적인 그래프로
+                  시각화하여
+                  <br />
+                  번거로운 비교 없이 한눈에 가격 흐름을 파악할 수 있도록
+                  구성했습니다.
+                </p>
+                <p>
+                  일자별 최저가 변화를 손쉽게 확인하고, 가장 합리적인 시점에
+                  <br />
+                  반려동물 용품을 스마트하게 구매할 수 있습니다.
+                </p>
+              </div>
+
+              <div className="petcare-filter__media">
+                <img
+                  src="/images/petcare-img02.jpg"
+                  alt="PetCare+ 최근 2주간 최저가 가격 비교 그래프 화면"
+                  className="petcare-filter__img"
+                  draggable={false}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
         className="petcare-detail"
         aria-label="PetCare+ prototype overview"
-        data-header-theme="slate-blue"
+        data-header-theme="charcoal"
       >
         <div className="petcare-detail__inner">
           <p className="petcare-detail__desc">

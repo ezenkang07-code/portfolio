@@ -837,7 +837,14 @@
   }
 }
 
-@media (max-width: 1040px) {
+@media (max-width: 1240px) {
+  .work01-hero__bottom {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 1120px) {
   .work01-hero {
     grid-template-columns: 1fr;
     gap: 36px;
@@ -897,6 +904,15 @@
 .work01-hero__bottom {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+
+  .work01-hero__overview-text {
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+  }
+
+  .work01-hero__overview-text br {
+    display: none;
   }
 
   .work01-detail__inner {

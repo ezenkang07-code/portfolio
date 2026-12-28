@@ -54,7 +54,7 @@
 .fitcalc-hero__subtitle {
   margin-top: 16px;
   font-size: 18px;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.5;
   color: #111111;
   word-break: keep-all;
@@ -358,7 +358,14 @@
   align-items: center;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1240px) {
+  .fitcalc-hero__bottom {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 1120px) {
   .fitcalc-hero {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -381,6 +388,15 @@
 
   .fitcalc-hero__info {
     gap: 40px;
+  }
+
+  .fitcalc-hero__overview-text {
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+  }
+
+  .fitcalc-hero__overview-text br {
+    display: none;
   }
 
   .fitcalc-story__inner {

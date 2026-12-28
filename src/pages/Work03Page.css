@@ -188,7 +188,7 @@
   font-size: 14px;
   font-weight: 300;
   line-height: 1.7;
-  color: rgba(251, 248, 236, 0.78);
+  color: #f8fafc;
   word-break: keep-all;
 }
 
@@ -228,7 +228,14 @@
   user-select: none;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1240px) {
+  .work03-hero__bottom {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 1120px) {
   .work03-hero {
     grid-template-columns: 1fr;
     gap: 36px;
@@ -274,6 +281,15 @@
   .work03-hero__bottom {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+
+  .work03-hero__overview-text {
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+  }
+
+  .work03-hero__overview-text br {
+    display: none;
   }
 
   .work03-hero__visual {

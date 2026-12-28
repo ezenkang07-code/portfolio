@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
-import { useWorkScrollAnimations } from '../hooks/useWorkScrollAnimations'
 import './FitcalcPage.css'
+
+gsap.registerPlugin(ScrollTrigger)
 
 interface FitcalcPageProps {
   onBack: () => void
@@ -80,9 +82,340 @@ export function FitcalcPage({ onBack: _onBack }: FitcalcPageProps) {
   const serviceStackRef = useRef<HTMLDivElement>(null)
   const bottomActionsRef = useRef<HTMLDivElement>(null)
 
-  useWorkScrollAnimations(pageRef)
   useMagneticButtons(heroActionsRef)
   useMagneticButtons(bottomActionsRef)
+
+  useEffect(() => {
+    const pageEl = pageRef.current
+    if (!pageEl) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const restorers: Array<() => void> = []
+
+    const splitTextIntoChars = (el: Element): HTMLSpanElement[] => {
+      const originalHtml = el.innerHTML
+      const originalAriaLabel = el.getAttribute('aria-label')
+      el.setAttribute(
+        'aria-label',
+        (el.textContent ?? '').replace(/\s+/g, ' ').trim(),
+      )
+      restorers.push(() => {
+        el.innerHTML = originalHtml
+        if (originalAriaLabel === null) {
+          el.removeAttribute('aria-label')
+        } else {
+          el.setAttribute('aria-label', originalAriaLabel)
+        }
+      })
+
+      const chars: HTMLSpanElement[] = []
+      const fragment = document.createDocumentFragment()
+
+      el.childNodes.forEach((node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const text = (node.textContent ?? '').replace(/\s+/g, ' ')
+          for (const ch of text) {
+            const span = document.createElement('span')
+            span.textContent = ch === ' ' ? '\u00A0' : ch
+            span.setAttribute('aria-hidden', 'true')
+            span.style.display = 'inline-block'
+            span.style.opacity = '0'
+            fragment.appendChild(span)
+            chars.push(span)
+          }
+        } else {
+          fragment.appendChild(node.cloneNode(true))
+        }
+      })
+
+      el.replaceChildren(fragment)
+      return chars
+    }
+
+    const ctx = gsap.context(() => {
+      // 0. KV Hero Entrance (keep heroImgRef floating animation untouched)
+      const heroSection = pageEl.querySelector<HTMLElement>(
+        '.fitcalc-hero-section',
+      )
+      if (heroSection) {
+        const heroTitle = heroSection.querySelector('.fitcalc-hero__title')
+        const heroSubtitle = heroSection.querySelector('.fitcalc-hero__subtitle')
+        const heroActions = heroSection.querySelector('.fitcalc-hero__actions')
+        const toolIcons = heroSection.querySelectorAll(
+          '.fitcalc-hero__tool-icon',
+        )
+        const heroCols = heroSection.querySelectorAll(
+          '.fitcalc-hero__col, .fitcalc-hero__overview',
+        )
+        const heroVisual = heroSection.querySelector('.fitcalc-hero__visual')
+
+        const heroTl = gsap.timeline({ delay: 0.08 })
+
+        const titleEls = [heroTitle, heroSubtitle].filter(Boolean)
+        if (titleEls.length > 0) {
+          heroTl.fromTo(
+            titleEls,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.08,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0,
+          )
+        }
+
+        if (heroActions) {
+          heroTl.fromTo(
+            heroActions,
+            { y: 26, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0.14,
+          )
+        }
+
+        if (toolIcons.length > 0) {
+          heroTl.fromTo(
+            toolIcons,
+            { y: 20, scale: 0.65, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.55,
+              stagger: 0.06,
+              ease: 'back.out(1.7)',
+              clearProps: 'transform,opacity',
+            },
+            0.22,
+          )
+        }
+
+        if (heroCols.length > 0) {
+          heroTl.fromTo(
+            heroCols,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.72,
+              stagger: 0.12,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0.3,
+          )
+        }
+
+        if (heroVisual) {
+          heroTl.fromTo(
+            heroVisual,
+            { y: 40, scale: 0.88, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.95,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0.1,
+          )
+        }
+      }
+
+      // 1. Brand Story
+      const storySection = pageEl.querySelector<HTMLElement>('.fitcalc-story')
+      if (storySection) {
+        const heading = storySection.querySelector('.fitcalc-story__heading')
+        const stanzas = storySection.querySelectorAll('.fitcalc-story__stanza')
+
+        if (heading) {
+          gsap.fromTo(
+            heading,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: storySection,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (stanzas.length > 0) {
+          gsap.fromTo(
+            stanzas,
+            { y: 30, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.13,
+              delay: 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.fitcalc-story__body',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
+      // 2. Service (keep .fitcalc-service__img floating animation untouched)
+      const serviceSection = pageEl.querySelector<HTMLElement>(
+        '.fitcalc-service',
+      )
+      if (serviceSection) {
+        const headerEls = serviceSection.querySelectorAll(
+          '.fitcalc-service__heading, .fitcalc-service__desc',
+        )
+        const cards = serviceSection.querySelectorAll('.fitcalc-service__card')
+
+        if (headerEls.length > 0) {
+          gsap.fromTo(
+            headerEls,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.12,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: serviceSection,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (cards.length > 0) {
+          gsap.fromTo(
+            cards,
+            { y: 44, scale: 0.92, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.85,
+              stagger: 0.14,
+              delay: 0.1,
+              ease: 'back.out(1.3)',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.fitcalc-service__stack',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
+      // 3. Detail Mockup & Bottom Actions
+      const detailSection = pageEl.querySelector<HTMLElement>('.fitcalc-detail')
+      if (detailSection) {
+        const desc = detailSection.querySelector('.fitcalc-detail__desc')
+        const mockupImg = detailSection.querySelector(
+          '.fitcalc-detail__mockup-img',
+        )
+        const bottomActions = detailSection.querySelector(
+          '.fitcalc-bottom-actions',
+        )
+
+        if (desc) {
+          const chars = splitTextIntoChars(desc)
+          if (chars.length > 0) {
+            gsap.fromTo(
+              chars,
+              { opacity: 0, y: '1.5rem', force3D: true },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.4,
+                stagger: 0.02,
+                ease: 'power2.out',
+                force3D: true,
+                scrollTrigger: {
+                  trigger: detailSection,
+                  start: 'top 84%',
+                  once: true,
+                },
+              },
+            )
+          }
+        }
+
+        if (mockupImg) {
+          gsap.fromTo(
+            mockupImg,
+            { y: 52, scale: 0.93, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.92,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.fitcalc-detail-mockup',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (bottomActions) {
+          gsap.fromTo(
+            bottomActions,
+            { y: 30, scale: 0.94, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.75,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: bottomActions,
+                start: 'top 90%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+    }, pageEl)
+
+    ScrollTrigger.refresh()
+
+    return () => {
+      ctx.revert()
+      restorers.forEach((restore) => restore())
+    }
+  }, [])
 
   useEffect(() => {
     const imgEl = heroImgRef.current

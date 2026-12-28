@@ -897,8 +897,16 @@
   }
 
   .dewly-detail-showcase__strips {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    display: block;
+    column-count: 2;
+    column-gap: 16px;
+  }
+
+  .dewly-detail-showcase__strip {
+    display: inline-block;
+    width: 100%;
+    break-inside: avoid;
+    margin-bottom: 16px;
   }
 
   .dewly-package__inner {
@@ -991,5 +999,40 @@
     height: auto;
     max-height: 58vh;
     width: min(360px, 82vw);
+  }
+}
+
+@media (max-width: 1240px) {
+  .dewly-hero__bottom {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 1120px) {
+  .dewly-hero {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .dewly-hero__visual {
+    justify-content: center;
+  }
+
+  .dewly-hero__img {
+    height: auto;
+    max-height: 58vh;
+    width: min(400px, 82vw);
+  }
+}
+
+@media (max-width: 820px) {
+  .dewly-hero__overview-text {
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+  }
+
+  .dewly-hero__overview-text br {
+    display: none;
   }
 }

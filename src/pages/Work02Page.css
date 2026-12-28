@@ -540,6 +540,7 @@
 .work02-marquee__row {
   width: 100%;
   overflow: hidden;
+  touch-action: pan-y;
 }
 
 .work02-marquee__track {
@@ -790,17 +791,31 @@
     gap: 8px;
   }
 
+  .work02-hero-section {
+    min-height: auto;
+  }
+
   .work02-hero-inner {
     padding: 24px var(--page-gutter) 60px;
   }
 
   .work02-hero__info {
+    justify-content: flex-start;
     gap: 40px;
   }
 
   .work02-hero__bottom {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+
+  .work02-hero__overview-text {
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+  }
+
+  .work02-hero__overview-text br {
+    display: none;
   }
 
   .work02-detail__inner {

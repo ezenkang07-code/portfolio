@@ -1,8 +1,10 @@
 import { useEffect, useId, useRef } from 'react'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
-import { useWorkScrollAnimations } from '../hooks/useWorkScrollAnimations'
 import './DewlyPage.css'
+
+gsap.registerPlugin(ScrollTrigger)
 
 interface DewlyPageProps {
   onBack: () => void
@@ -44,10 +46,597 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
   const heroActionsRef = useRef<HTMLDivElement>(null)
   const bottomActionsRef = useRef<HTMLDivElement>(null)
 
-  useWorkScrollAnimations(pageRef)
   useMagneticButtons(heroActionsRef)
   useMagneticButtons(bottomActionsRef)
   const storyRingPathId = useId()
+
+  useEffect(() => {
+    const pageEl = pageRef.current
+    if (!pageEl) return
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    if (prefersReducedMotion) return
+
+    const ctx = gsap.context(() => {
+      // 0. KV Hero Entrance (keep heroImgRef floating animation untouched)
+      const heroSection = pageEl.querySelector<HTMLElement>(
+        '.dewly-hero-section',
+      )
+      if (heroSection) {
+        const heroTitle = heroSection.querySelector('.dewly-hero__title')
+        const heroActions = heroSection.querySelector('.dewly-hero__actions')
+        const toolIcons = heroSection.querySelectorAll('.dewly-hero__tool-icon')
+        const heroCols = heroSection.querySelectorAll(
+          '.dewly-hero__col, .dewly-hero__overview',
+        )
+        const heroVisual = heroSection.querySelector('.dewly-hero__visual')
+
+        const heroTl = gsap.timeline({ delay: 0.08 })
+
+        if (heroTitle) {
+          heroTl.fromTo(
+            heroTitle,
+            { y: 36, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0,
+          )
+        }
+
+        if (heroActions) {
+          heroTl.fromTo(
+            heroActions,
+            { y: 26, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0.12,
+          )
+        }
+
+        if (toolIcons.length > 0) {
+          heroTl.fromTo(
+            toolIcons,
+            { y: 20, scale: 0.65, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.55,
+              stagger: 0.06,
+              ease: 'back.out(1.7)',
+              clearProps: 'transform,opacity',
+            },
+            0.22,
+          )
+        }
+
+        if (heroCols.length > 0) {
+          heroTl.fromTo(
+            heroCols,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.72,
+              stagger: 0.12,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0.3,
+          )
+        }
+
+        if (heroVisual) {
+          heroTl.fromTo(
+            heroVisual,
+            { y: 40, scale: 0.88, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.95,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0.1,
+          )
+        }
+      }
+
+      // 1. Brand Guide: Naming, Value, Logo
+      const brandGuide = pageEl.querySelector<HTMLElement>('.dewly-brand-guide')
+      if (brandGuide) {
+        const heading = brandGuide.querySelector('.dewly-brand-guide__heading')
+        const labels = brandGuide.querySelectorAll('.dewly-brand-block__label')
+        const namingText = brandGuide.querySelector('.dewly-naming__text')
+        const valueCircles = brandGuide.querySelectorAll('.dewly-values__circle')
+        const valueCaption = brandGuide.querySelector('.dewly-values__caption')
+        const logoImg = brandGuide.querySelector('.dewly-logo-showcase__img')
+        const logoCaption = brandGuide.querySelector(
+          '.dewly-logo-showcase__caption',
+        )
+
+        const guideTextTargets = [heading, ...Array.from(labels), namingText].filter(
+          Boolean,
+        )
+        if (guideTextTargets.length > 0) {
+          gsap.fromTo(
+            guideTextTargets,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: brandGuide,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (valueCircles.length > 0) {
+          gsap.fromTo(
+            valueCircles,
+            { y: 32, scale: 0.55, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.75,
+              stagger: 0.12,
+              delay: 0.15,
+              ease: 'back.out(1.8)',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.dewly-values',
+                start: 'top 85%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (valueCaption) {
+          gsap.fromTo(
+            valueCaption,
+            { y: 24, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              delay: 0.25,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.dewly-values',
+                start: 'top 85%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (logoImg) {
+          gsap.fromTo(
+            logoImg,
+            { y: 28, scale: 0.82, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.85,
+              delay: 0.12,
+              ease: 'back.out(1.4)',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.dewly-logo-showcase',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (logoCaption) {
+          gsap.fromTo(
+            logoCaption,
+            { y: 24, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.72,
+              delay: 0.24,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.dewly-logo-showcase',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
+      // 2. Brand Color & Graphic + Typography
+      const colorGraphic = pageEl.querySelector<HTMLElement>(
+        '.dewly-color-graphic',
+      )
+      if (colorGraphic) {
+        const heading = colorGraphic.querySelector('.dewly-brand-guide__heading')
+        const labels = colorGraphic.querySelectorAll('.dewly-brand-block__label')
+        const swatches = colorGraphic.querySelectorAll('.dewly-color-swatch')
+        const graphics = colorGraphic.querySelectorAll('.dewly-graphic-box')
+        const caption = colorGraphic.querySelector(
+          '.dewly-color-graphic__caption',
+        )
+        const typoGroups = colorGraphic.querySelectorAll('.dewly-typo-group')
+        const suitWeights = colorGraphic.querySelectorAll(
+          '.dewly-typo-weights li',
+        )
+
+        const headerEls = [heading, ...Array.from(labels)].filter(Boolean)
+        if (headerEls.length > 0) {
+          gsap.fromTo(
+            headerEls,
+            { y: 32, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              stagger: 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: colorGraphic,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (swatches.length > 0) {
+          gsap.fromTo(
+            swatches,
+            {
+              y: 28,
+              scaleY: 0.35,
+              opacity: 0,
+              transformOrigin: 'bottom center',
+            },
+            {
+              y: 0,
+              scaleY: 1,
+              opacity: 1,
+              duration: 0.8,
+              stagger: 0.11,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.dewly-color-layout',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (graphics.length > 0) {
+          gsap.fromTo(
+            graphics,
+            { x: 36, scale: 0.88, opacity: 0 },
+            {
+              x: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.82,
+              stagger: 0.14,
+              delay: 0.15,
+              ease: 'back.out(1.4)',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.dewly-color-layout',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (caption) {
+          gsap.fromTo(
+            caption,
+            { y: 26, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              delay: 0.2,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: caption,
+                start: 'top 88%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (typoGroups.length > 0) {
+          gsap.fromTo(
+            typoGroups,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              stagger: 0.14,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.dewly-typo-list',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (suitWeights.length > 0) {
+          gsap.fromTo(
+            suitWeights,
+            { x: -18, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              duration: 0.6,
+              stagger: 0.06,
+              delay: 0.2,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.dewly-typo-weights',
+                start: 'top 86%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
+      // 3. Brand Story (keep .dewly-story__ring-svg rotation untouched)
+      const storySection = pageEl.querySelector<HTMLElement>('.dewly-story')
+      if (storySection) {
+        const heading = storySection.querySelector('.dewly-story__heading')
+        const stanzas = storySection.querySelectorAll('.dewly-story__stanza')
+        const ringWrap = storySection.querySelector('.dewly-story__right')
+
+        if (heading) {
+          gsap.fromTo(
+            heading,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: storySection,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (stanzas.length > 0) {
+          gsap.fromTo(
+            stanzas,
+            { y: 30, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.13,
+              delay: 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.dewly-story__body',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (ringWrap) {
+          gsap.fromTo(
+            ringWrap,
+            { scale: 0.82, opacity: 0 },
+            {
+              scale: 1,
+              opacity: 1,
+              duration: 0.95,
+              delay: 0.15,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: storySection,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
+      // 4. Package Design
+      const packageSection = pageEl.querySelector<HTMLElement>('.dewly-package')
+      if (packageSection) {
+        const textEls = packageSection.querySelectorAll(
+          '.dewly-package__heading, .dewly-package__desc',
+        )
+        const featureImg = packageSection.querySelector(
+          '.dewly-package__feature-img',
+        )
+
+        if (textEls.length > 0) {
+          gsap.fromTo(
+            textEls,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.8,
+              stagger: 0.14,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: packageSection,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (featureImg) {
+          gsap.fromTo(
+            featureImg,
+            { y: 52, scale: 0.9, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.95,
+              delay: 0.14,
+              ease: 'power3.out',
+              clearProps: 'opacity,scale',
+              scrollTrigger: {
+                trigger: packageSection,
+                start: 'top 82%',
+                once: true,
+              },
+              onComplete: () => {
+                gsap.to(featureImg, {
+                  y: -10,
+                  duration: 2.8,
+                  repeat: -1,
+                  yoyo: true,
+                  ease: 'sine.inOut',
+                })
+              },
+            },
+          )
+        }
+      }
+
+      // 5. Detail Page Showcase & Bottom Actions
+      const showcaseSection = pageEl.querySelector<HTMLElement>(
+        '.dewly-detail-showcase',
+      )
+      if (showcaseSection) {
+        const headerEls = showcaseSection.querySelectorAll(
+          '.dewly-detail-showcase__heading, .dewly-detail-showcase__desc',
+        )
+        const strips = showcaseSection.querySelectorAll(
+          '.dewly-detail-showcase__strip',
+        )
+        const bottomActions = showcaseSection.querySelector(
+          '.dewly-bottom-actions',
+        )
+
+        if (headerEls.length > 0) {
+          gsap.fromTo(
+            headerEls,
+            { y: 32, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.12,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: showcaseSection,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (strips.length > 0) {
+          gsap.fromTo(
+            strips,
+            { y: 60, scale: 0.93, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.85,
+              stagger: 0.12,
+              delay: 0.12,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.dewly-detail-showcase__strips',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (bottomActions) {
+          gsap.fromTo(
+            bottomActions,
+            { y: 32, scale: 0.94, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.75,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: bottomActions,
+                start: 'top 90%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+    }, pageEl)
+
+    ScrollTrigger.refresh()
+
+    return () => {
+      ctx.revert()
+    }
+  }, [])
 
   useEffect(() => {
     const imgEl = heroImgRef.current

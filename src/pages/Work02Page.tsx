@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
-import { useWorkScrollAnimations } from '../hooks/useWorkScrollAnimations'
 import './Work02Page.css'
+
+gsap.registerPlugin(ScrollTrigger)
 
 interface Work02PageProps {
   onBack: () => void
@@ -93,9 +95,607 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
   const heroActionsRef = useRef<HTMLDivElement>(null)
   const bottomActionsRef = useRef<HTMLDivElement>(null)
 
-  useWorkScrollAnimations(pageRef)
   useMagneticButtons(heroActionsRef)
   useMagneticButtons(bottomActionsRef)
+
+  useEffect(() => {
+    const pageEl = pageRef.current
+    if (!pageEl) return
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    if (prefersReducedMotion) return
+
+    const ctx = gsap.context(() => {
+      // 0. KV Hero Entrance
+      const heroSection = pageEl.querySelector<HTMLElement>(
+        '.work02-hero-section',
+      )
+      if (heroSection) {
+        const heroTitle = heroSection.querySelector('.work02-hero__title')
+        const heroSubtitle = heroSection.querySelector('.work02-hero__subtitle')
+        const heroActions = heroSection.querySelector('.work02-hero__actions')
+        const toolIcons = heroSection.querySelectorAll('.work02-hero__tool-icon')
+        const heroCols = heroSection.querySelectorAll(
+          '.work02-hero__col, .work02-hero__overview',
+        )
+
+        const heroTl = gsap.timeline({ delay: 0.08 })
+
+        const titleEls = [heroTitle, heroSubtitle].filter(Boolean)
+        if (titleEls.length > 0) {
+          heroTl.fromTo(
+            titleEls,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.08,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0,
+          )
+        }
+
+        if (heroActions) {
+          heroTl.fromTo(
+            heroActions,
+            { y: 26, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0.14,
+          )
+        }
+
+        if (toolIcons.length > 0) {
+          heroTl.fromTo(
+            toolIcons,
+            { y: 20, scale: 0.65, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.55,
+              stagger: 0.06,
+              ease: 'back.out(1.7)',
+              clearProps: 'transform,opacity',
+            },
+            0.22,
+          )
+        }
+
+        if (heroCols.length > 0) {
+          heroTl.fromTo(
+            heroCols,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.72,
+              stagger: 0.12,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0.3,
+          )
+        }
+      }
+
+      // 1. Brand Guide: Naming, Value, Logo
+      const brandGuide = pageEl.querySelector<HTMLElement>(
+        '.work02-brand-guide',
+      )
+      if (brandGuide) {
+        const heading = brandGuide.querySelector('.work02-brand-guide__heading')
+        const labels = brandGuide.querySelectorAll('.work02-brand-block__label')
+        const namingText = brandGuide.querySelector('.work02-naming__text')
+        const valueCircles = brandGuide.querySelectorAll(
+          '.work02-values__circle',
+        )
+        const valueCaption = brandGuide.querySelector('.work02-values__caption')
+        const logoSvg = brandGuide.querySelector('.work02-logo-grid-svg')
+        const logoCaption = brandGuide.querySelector(
+          '.work02-logo-showcase__caption',
+        )
+
+        const guideTextTargets = [
+          heading,
+          ...Array.from(labels),
+          namingText,
+        ].filter(Boolean)
+        if (guideTextTargets.length > 0) {
+          gsap.fromTo(
+            guideTextTargets,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: brandGuide,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (valueCircles.length > 0) {
+          gsap.fromTo(
+            valueCircles,
+            { y: 32, scale: 0.55, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.75,
+              stagger: 0.11,
+              delay: 0.15,
+              ease: 'back.out(1.8)',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work02-values',
+                start: 'top 85%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (valueCaption) {
+          gsap.fromTo(
+            valueCaption,
+            { y: 24, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              delay: 0.25,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work02-values',
+                start: 'top 85%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (logoSvg) {
+          gsap.fromTo(
+            logoSvg,
+            { y: 24, scale: 0.88, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.85,
+              delay: 0.12,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work02-logo-showcase',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (logoCaption) {
+          gsap.fromTo(
+            logoCaption,
+            { y: 24, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.72,
+              delay: 0.24,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work02-logo-showcase',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
+      // 2. Brand Color & Typography
+      const colorGraphic = pageEl.querySelector<HTMLElement>(
+        '.work02-color-graphic',
+      )
+      if (colorGraphic) {
+        const heading = colorGraphic.querySelector('.work02-brand-guide__heading')
+        const labels = colorGraphic.querySelectorAll('.work02-brand-block__label')
+        const swatches = colorGraphic.querySelectorAll('.work02-color-swatch')
+        const caption = colorGraphic.querySelector(
+          '.work02-color-graphic__caption',
+        )
+        const typoGroups = colorGraphic.querySelectorAll('.work02-typo-group')
+        const typoWeights = colorGraphic.querySelectorAll(
+          '.work02-typo-weights li',
+        )
+
+        const headerEls = [heading, ...Array.from(labels)].filter(Boolean)
+        if (headerEls.length > 0) {
+          gsap.fromTo(
+            headerEls,
+            { y: 32, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              stagger: 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: colorGraphic,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (swatches.length > 0) {
+          gsap.fromTo(
+            swatches,
+            {
+              y: 28,
+              scaleY: 0.35,
+              opacity: 0,
+              transformOrigin: 'bottom center',
+            },
+            {
+              y: 0,
+              scaleY: 1,
+              opacity: 1,
+              duration: 0.8,
+              stagger: 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work02-color-layout',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (caption) {
+          gsap.fromTo(
+            caption,
+            { y: 26, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              delay: 0.2,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: caption,
+                start: 'top 88%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (typoGroups.length > 0) {
+          gsap.fromTo(
+            typoGroups,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              stagger: 0.14,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work02-typo-list',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (typoWeights.length > 0) {
+          gsap.fromTo(
+            typoWeights,
+            { x: -18, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              duration: 0.6,
+              stagger: 0.06,
+              delay: 0.2,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work02-typo-weights',
+                start: 'top 86%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
+      // 3. THE HOUSE (keep .work02-marquee__track marquee untouched)
+      const houseSection = pageEl.querySelector<HTMLElement>('.work02-house')
+      if (houseSection) {
+        const heading = houseSection.querySelector('.work02-house__heading')
+        const descParas = houseSection.querySelectorAll('.work02-house__desc p')
+        const marquee = houseSection.querySelector('.work02-marquee')
+
+        const textTargets = [heading, ...Array.from(descParas)].filter(Boolean)
+        if (textTargets.length > 0) {
+          gsap.fromTo(
+            textTargets,
+            { y: 32, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.12,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: houseSection,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (marquee) {
+          gsap.fromTo(
+            marquee,
+            { y: 30, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.85,
+              delay: 0.15,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: marquee,
+                start: 'top 88%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
+      // 4. SERVICE: Shala & Cellar
+      const serviceSection = pageEl.querySelector<HTMLElement>(
+        '.work02-service',
+      )
+      if (serviceSection) {
+        const shalaCell = serviceSection.querySelector(
+          '.work02-service__cell--shala',
+        )
+        if (shalaCell) {
+          const header = shalaCell.querySelector('.work02-service__cell-header')
+          const frames = shalaCell.querySelectorAll('.work02-shala__frame')
+          const descParas = shalaCell.querySelectorAll('.work02-shala__desc p')
+
+          if (header) {
+            gsap.fromTo(
+              header,
+              { y: 30, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.75,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+                scrollTrigger: {
+                  trigger: shalaCell,
+                  start: 'top 82%',
+                  once: true,
+                },
+              },
+            )
+          }
+
+          if (frames.length > 0) {
+            gsap.fromTo(
+              frames,
+              { y: 36, scale: 0.94, opacity: 0 },
+              {
+                y: 0,
+                scale: 1,
+                opacity: 1,
+                duration: 0.82,
+                stagger: 0.14,
+                delay: 0.1,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+                scrollTrigger: {
+                  trigger: shalaCell,
+                  start: 'top 82%',
+                  once: true,
+                },
+              },
+            )
+          }
+
+          if (descParas.length > 0) {
+            gsap.fromTo(
+              descParas,
+              { y: 24, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.72,
+                stagger: 0.11,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+                scrollTrigger: {
+                  trigger: '.work02-shala__desc',
+                  start: 'top 86%',
+                  once: true,
+                },
+              },
+            )
+          }
+        }
+
+        const cellarCell = serviceSection.querySelector(
+          '.work02-service__cell--cellar',
+        )
+        if (cellarCell) {
+          const header = cellarCell.querySelector(
+            '.work02-service__cell-header',
+          )
+          const cards = cellarCell.querySelectorAll('.work02-cellar__card')
+          const descParas = cellarCell.querySelectorAll(
+            '.work02-cellar__desc p',
+          )
+
+          if (header) {
+            gsap.fromTo(
+              header,
+              { y: 30, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.75,
+                delay: 0.08,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+                scrollTrigger: {
+                  trigger: cellarCell,
+                  start: 'top 82%',
+                  once: true,
+                },
+              },
+            )
+          }
+
+          if (cards.length > 0) {
+            gsap.fromTo(
+              cards,
+              { y: 36, scale: 0.94, opacity: 0 },
+              {
+                y: 0,
+                scale: 1,
+                opacity: 1,
+                duration: 0.82,
+                stagger: 0.12,
+                delay: 0.14,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+                scrollTrigger: {
+                  trigger: '.work02-cellar__cards',
+                  start: 'top 84%',
+                  once: true,
+                },
+              },
+            )
+          }
+
+          if (descParas.length > 0) {
+            gsap.fromTo(
+              descParas,
+              { y: 24, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.72,
+                stagger: 0.11,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+                scrollTrigger: {
+                  trigger: '.work02-cellar__desc',
+                  start: 'top 86%',
+                  once: true,
+                },
+              },
+            )
+          }
+        }
+      }
+
+      // 5. Mockup & Bottom Actions
+      const mockupSection = pageEl.querySelector<HTMLElement>('.work02-mockup')
+      if (mockupSection) {
+        const mockupImg = mockupSection.querySelector('.work02-mockup__image')
+        const bottomActions = mockupSection.querySelector(
+          '.work02-bottom-actions',
+        )
+
+        if (mockupImg) {
+          gsap.fromTo(
+            mockupImg,
+            { y: 52, scale: 0.93, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.92,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: mockupSection,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (bottomActions) {
+          gsap.fromTo(
+            bottomActions,
+            { y: 30, scale: 0.94, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.75,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: bottomActions,
+                start: 'top 90%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+    }, pageEl)
+
+    ScrollTrigger.refresh()
+
+    return () => {
+      ctx.revert()
+    }
+  }, [])
 
   useEffect(() => {
     const setupRowMarquee = (
@@ -104,10 +704,12 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
     ) => {
       if (!trackEl) return () => { }
 
-      const marqueeSpeed = 42
       const getDuration = () => {
+        const isMobile = window.innerWidth <= 820
+        const marqueeSpeed = isMobile ? 78 : 42
+        const minDuration = isMobile ? 10 : 20
         const loopDistance = trackEl.scrollWidth / 2
-        return Math.max(loopDistance / marqueeSpeed, 20)
+        return Math.max(loopDistance / marqueeSpeed, minDuration)
       }
 
       const tween = gsap.fromTo(
@@ -126,7 +728,54 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
       })
       resizeObserver.observe(trackEl)
 
+      const rowEl = trackEl.parentElement
+      let startX = 0
+      let startY = 0
+      let startProgress = 0
+      let isHorizontalDrag: boolean | null = null
+
+      const handleTouchStart = (event: TouchEvent) => {
+        if (event.touches.length !== 1) return
+        startX = event.touches[0].clientX
+        startY = event.touches[0].clientY
+        startProgress = tween.progress()
+        isHorizontalDrag = null
+        tween.pause()
+      }
+
+      const handleTouchMove = (event: TouchEvent) => {
+        if (event.touches.length !== 1) return
+        const dx = event.touches[0].clientX - startX
+        const dy = event.touches[0].clientY - startY
+
+        if (isHorizontalDrag === null && (Math.abs(dx) > 4 || Math.abs(dy) > 4)) {
+          isHorizontalDrag = Math.abs(dx) >= Math.abs(dy)
+        }
+
+        if (!isHorizontalDrag) return
+
+        event.preventDefault()
+        const loopDistance = trackEl.scrollWidth / 2 || 1
+        const deltaProgress = (direction === 'right' ? dx : -dx) / loopDistance
+        const nextProgress = (((startProgress + deltaProgress) % 1) + 1) % 1
+        tween.progress(nextProgress)
+      }
+
+      const handleTouchEnd = () => {
+        isHorizontalDrag = null
+        tween.play()
+      }
+
+      rowEl?.addEventListener('touchstart', handleTouchStart, { passive: true })
+      rowEl?.addEventListener('touchmove', handleTouchMove, { passive: false })
+      rowEl?.addEventListener('touchend', handleTouchEnd, { passive: true })
+      rowEl?.addEventListener('touchcancel', handleTouchEnd, { passive: true })
+
       return () => {
+        rowEl?.removeEventListener('touchstart', handleTouchStart)
+        rowEl?.removeEventListener('touchmove', handleTouchMove)
+        rowEl?.removeEventListener('touchend', handleTouchEnd)
+        rowEl?.removeEventListener('touchcancel', handleTouchEnd)
         resizeObserver.disconnect()
         gsap.killTweensOf(tween)
         tween.kill()

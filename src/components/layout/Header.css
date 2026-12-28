@@ -54,16 +54,15 @@
 }
 
 .site-header--glass-slate-blue {
-  background-color: rgba(202, 213, 226, 0.56);
+  background-color: rgba(25, 60, 184, 0.72);
 }
 
-.site-header--glass-slate-blue .site-header__brand,
-.site-header--glass-slate-blue .site-header__hamburger {
-  color: #111111;
+.site-header--glass-slate-blue .site-header__brand {
+  color: #f8fafc;
 }
 
 .site-header--glass-slate-blue .site-header__divider {
-  background-color: rgba(17, 17, 17, 0.16);
+  background-color: rgba(248, 250, 252, 0.16);
 }
 
 .site-header--glass-cream {
@@ -246,7 +245,8 @@
 .site-header--glass-charcoal .site-header__hamburger,
 .site-header--glass-graphite .site-header__hamburger,
 .site-header--glass-espresso .site-header__hamburger,
-.site-header--glass-melloway-dark .site-header__hamburger {
+.site-header--glass-melloway-dark .site-header__hamburger,
+.site-header--glass-slate-blue .site-header__hamburger {
   color: rgba(248, 250, 252, 0.72);
 }
 
@@ -264,7 +264,10 @@
 .site-header--glass-espresso .site-header__hamburger--open,
 .site-header--glass-melloway-dark .site-header__hamburger:hover,
 .site-header--glass-melloway-dark .site-header__hamburger--active,
-.site-header--glass-melloway-dark .site-header__hamburger--open {
+.site-header--glass-melloway-dark .site-header__hamburger--open,
+.site-header--glass-slate-blue .site-header__hamburger:hover,
+.site-header--glass-slate-blue .site-header__hamburger--active,
+.site-header--glass-slate-blue .site-header__hamburger--open {
   color: #f8fafc;
 }
 

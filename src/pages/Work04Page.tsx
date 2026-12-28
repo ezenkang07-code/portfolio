@@ -1,8 +1,10 @@
 import { useEffect, useId, useRef } from 'react'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
-import { useWorkScrollAnimations } from '../hooks/useWorkScrollAnimations'
 import './Work04Page.css'
+
+gsap.registerPlugin(ScrollTrigger)
 
 interface Work04PageProps {
   onBack: () => void
@@ -54,10 +56,632 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
   const bottomActionsRef = useRef<HTMLDivElement>(null)
   const logoZoomClipId = useId()
 
-  useWorkScrollAnimations(pageRef)
   useMagneticButtons(heroActionsRef)
   useMagneticButtons(bottomActionsRef)
   const storyRingPathId = useId()
+
+  useEffect(() => {
+    const pageEl = pageRef.current
+    if (!pageEl) return
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    if (prefersReducedMotion) return
+
+    const ctx = gsap.context(() => {
+      // 0. KV Hero Entrance (keep heroImgRef floating animation untouched)
+      const heroSection = pageEl.querySelector<HTMLElement>(
+        '.work04-hero-section',
+      )
+      if (heroSection) {
+        const heroTitle = heroSection.querySelector('.work04-hero__title')
+        const heroSubtitle = heroSection.querySelector('.work04-hero__subtitle')
+        const heroActions = heroSection.querySelector('.work04-hero__actions')
+        const toolIcons = heroSection.querySelectorAll('.work04-hero__tool-icon')
+        const heroCols = heroSection.querySelectorAll(
+          '.work04-hero__col, .work04-hero__overview',
+        )
+        const heroVisual = heroSection.querySelector('.work04-hero__visual')
+
+        const heroTl = gsap.timeline({ delay: 0.08 })
+
+        const titleEls = [heroTitle, heroSubtitle].filter(Boolean)
+        if (titleEls.length > 0) {
+          heroTl.fromTo(
+            titleEls,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.08,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0,
+          )
+        }
+
+        if (heroActions) {
+          heroTl.fromTo(
+            heroActions,
+            { y: 26, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0.14,
+          )
+        }
+
+        if (toolIcons.length > 0) {
+          heroTl.fromTo(
+            toolIcons,
+            { y: 20, scale: 0.65, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.55,
+              stagger: 0.06,
+              ease: 'back.out(1.7)',
+              clearProps: 'transform,opacity',
+            },
+            0.22,
+          )
+        }
+
+        if (heroCols.length > 0) {
+          heroTl.fromTo(
+            heroCols,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.72,
+              stagger: 0.12,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0.3,
+          )
+        }
+
+        if (heroVisual) {
+          heroTl.fromTo(
+            heroVisual,
+            { y: 40, scale: 0.88, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.95,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0.1,
+          )
+        }
+      }
+
+      // 1. Brand Guide: Naming, Value, Logo
+      const brandGuide = pageEl.querySelector<HTMLElement>(
+        '.work04-brand-guide',
+      )
+      if (brandGuide) {
+        const heading = brandGuide.querySelector('.work04-brand-guide__heading')
+        const labels = brandGuide.querySelectorAll('.work04-brand-block__label')
+        const namingText = brandGuide.querySelector('.work04-naming__text')
+        const valueCircles = brandGuide.querySelectorAll(
+          '.work04-values__circle',
+        )
+        const valueCaption = brandGuide.querySelector('.work04-values__caption')
+        const logoSvg = brandGuide.querySelector('.work04-logo-showcase__svg')
+        const logoCaption = brandGuide.querySelector(
+          '.work04-logo-showcase__caption',
+        )
+
+        const guideTextTargets = [
+          heading,
+          ...Array.from(labels),
+          namingText,
+        ].filter(Boolean)
+        if (guideTextTargets.length > 0) {
+          gsap.fromTo(
+            guideTextTargets,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: brandGuide,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (valueCircles.length > 0) {
+          gsap.fromTo(
+            valueCircles,
+            { y: 32, scale: 0.55, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.75,
+              stagger: 0.12,
+              delay: 0.15,
+              ease: 'back.out(1.8)',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work04-values',
+                start: 'top 85%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (valueCaption) {
+          gsap.fromTo(
+            valueCaption,
+            { y: 24, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              delay: 0.25,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work04-values',
+                start: 'top 85%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (logoSvg) {
+          gsap.fromTo(
+            logoSvg,
+            { y: 28, scale: 0.86, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.85,
+              delay: 0.12,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work04-logo-showcase',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (logoCaption) {
+          gsap.fromTo(
+            logoCaption,
+            { y: 24, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.72,
+              delay: 0.24,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work04-logo-showcase',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
+      // 2. Brand Color & Graphic + Typography
+      const colorGraphic = pageEl.querySelector<HTMLElement>(
+        '.work04-color-graphic',
+      )
+      if (colorGraphic) {
+        const heading = colorGraphic.querySelector('.work04-brand-guide__heading')
+        const labels = colorGraphic.querySelectorAll('.work04-brand-block__label')
+        const swatches = colorGraphic.querySelectorAll('.work04-color-swatch')
+        const graphics = colorGraphic.querySelectorAll('.work04-graphic-box')
+        const caption = colorGraphic.querySelector(
+          '.work04-color-graphic__caption',
+        )
+        const typoGroups = colorGraphic.querySelectorAll('.work04-typo-group')
+        const typoWeights = colorGraphic.querySelectorAll(
+          '.work04-typo-weights li',
+        )
+
+        const headerEls = [heading, ...Array.from(labels)].filter(Boolean)
+        if (headerEls.length > 0) {
+          gsap.fromTo(
+            headerEls,
+            { y: 32, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              stagger: 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: colorGraphic,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (swatches.length > 0) {
+          gsap.fromTo(
+            swatches,
+            {
+              y: 28,
+              scaleY: 0.35,
+              opacity: 0,
+              transformOrigin: 'bottom center',
+            },
+            {
+              y: 0,
+              scaleY: 1,
+              opacity: 1,
+              duration: 0.8,
+              stagger: 0.11,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work04-color-layout',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (graphics.length > 0) {
+          gsap.fromTo(
+            graphics,
+            { x: 36, scale: 0.88, opacity: 0 },
+            {
+              x: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.82,
+              stagger: 0.14,
+              delay: 0.15,
+              ease: 'back.out(1.4)',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work04-color-layout',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (caption) {
+          gsap.fromTo(
+            caption,
+            { y: 26, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              delay: 0.2,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: caption,
+                start: 'top 88%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (typoGroups.length > 0) {
+          gsap.fromTo(
+            typoGroups,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              stagger: 0.14,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work04-typo-list',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (typoWeights.length > 0) {
+          gsap.fromTo(
+            typoWeights,
+            { x: -18, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              duration: 0.6,
+              stagger: 0.06,
+              delay: 0.2,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work04-typo-weights',
+                start: 'top 86%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
+      // 3. Brand Story (keep .work04-story__ring-svg rotation untouched)
+      const storySection = pageEl.querySelector<HTMLElement>('.work04-story')
+      if (storySection) {
+        const heading = storySection.querySelector('.work04-story__heading')
+        const stanzas = storySection.querySelectorAll('.work04-story__stanza')
+        const ringWrap = storySection.querySelector('.work04-story__right')
+
+        if (heading) {
+          gsap.fromTo(
+            heading,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: storySection,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (stanzas.length > 0) {
+          gsap.fromTo(
+            stanzas,
+            { y: 30, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.13,
+              delay: 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work04-story__body',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (ringWrap) {
+          gsap.fromTo(
+            ringWrap,
+            { scale: 0.82, opacity: 0 },
+            {
+              scale: 1,
+              opacity: 1,
+              duration: 0.95,
+              delay: 0.15,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: storySection,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
+      // 4. Package Design
+      const packageSection = pageEl.querySelector<HTMLElement>(
+        '.work04-package',
+      )
+      if (packageSection) {
+        const textEls = packageSection.querySelectorAll(
+          '.work04-package__heading, .work04-package__desc',
+        )
+        const featureImg = packageSection.querySelector(
+          '.work04-package__feature-img',
+        )
+        const bubbles = packageSection.querySelectorAll(
+          '.work04-package__bubble',
+        )
+
+        if (textEls.length > 0) {
+          gsap.fromTo(
+            textEls,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.8,
+              stagger: 0.14,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: packageSection,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (featureImg) {
+          gsap.fromTo(
+            featureImg,
+            { y: 52, scale: 0.9, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.95,
+              delay: 0.14,
+              ease: 'power3.out',
+              clearProps: 'opacity,scale',
+              scrollTrigger: {
+                trigger: packageSection,
+                start: 'top 82%',
+                once: true,
+              },
+              onComplete: () => {
+                gsap.to(featureImg, {
+                  y: -10,
+                  duration: 2.8,
+                  repeat: -1,
+                  yoyo: true,
+                  ease: 'sine.inOut',
+                })
+              },
+            },
+          )
+        }
+
+        if (bubbles.length > 0) {
+          gsap.fromTo(
+            bubbles,
+            { scale: 0.4, opacity: 0 },
+            {
+              scale: 1,
+              opacity: 1,
+              duration: 0.65,
+              stagger: 0.09,
+              delay: 0.25,
+              ease: 'back.out(1.8)',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: packageSection,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
+      // 5. Detail Page Showcase & Bottom Actions
+      const showcaseSection = pageEl.querySelector<HTMLElement>(
+        '.work04-detail-showcase',
+      )
+      if (showcaseSection) {
+        const headerEls = showcaseSection.querySelectorAll(
+          '.work04-detail-showcase__heading, .work04-detail-showcase__desc',
+        )
+        const strips = showcaseSection.querySelectorAll(
+          '.work04-detail-showcase__strip',
+        )
+        const bottomActions = showcaseSection.querySelector(
+          '.work04-bottom-actions',
+        )
+
+        if (headerEls.length > 0) {
+          gsap.fromTo(
+            headerEls,
+            { y: 32, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.12,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: showcaseSection,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (strips.length > 0) {
+          gsap.fromTo(
+            strips,
+            { y: 60, scale: 0.93, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.85,
+              stagger: 0.12,
+              delay: 0.12,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work04-detail-showcase__strips',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (bottomActions) {
+          gsap.fromTo(
+            bottomActions,
+            { y: 32, scale: 0.94, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.75,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: bottomActions,
+                start: 'top 90%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+    }, pageEl)
+
+    ScrollTrigger.refresh()
+
+    return () => {
+      ctx.revert()
+    }
+  }, [])
 
   useEffect(() => {
     const imgEl = heroImgRef.current

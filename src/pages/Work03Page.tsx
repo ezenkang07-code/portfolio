@@ -1,7 +1,10 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
-import { useWorkScrollAnimations } from '../hooks/useWorkScrollAnimations'
 import './Work03Page.css'
+
+gsap.registerPlugin(ScrollTrigger)
 
 interface Work03PageProps {
   onBack: () => void
@@ -87,9 +90,545 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
   const heroActionsRef = useRef<HTMLDivElement>(null)
   const bottomActionsRef = useRef<HTMLDivElement>(null)
 
-  useWorkScrollAnimations(pageRef)
   useMagneticButtons(heroActionsRef)
   useMagneticButtons(bottomActionsRef)
+
+  useEffect(() => {
+    const pageEl = pageRef.current
+    if (!pageEl) return
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    if (prefersReducedMotion) return
+
+    const ctx = gsap.context(() => {
+      // 0. KV Hero Entrance
+      const heroSection = pageEl.querySelector<HTMLElement>(
+        '.work03-hero-section',
+      )
+      if (heroSection) {
+        const heroTitle = heroSection.querySelector('.work03-hero__title')
+        const heroSubtitle = heroSection.querySelector('.work03-hero__subtitle')
+        const heroActions = heroSection.querySelector('.work03-hero__actions')
+        const toolIcons = heroSection.querySelectorAll('.work03-hero__tool-icon')
+        const heroCols = heroSection.querySelectorAll(
+          '.work03-hero__col, .work03-hero__overview',
+        )
+        const bottles = heroSection.querySelectorAll('.work03-bottle-row__item')
+
+        const heroTl = gsap.timeline({ delay: 0.08 })
+
+        const titleEls = [heroTitle, heroSubtitle].filter(Boolean)
+        if (titleEls.length > 0) {
+          heroTl.fromTo(
+            titleEls,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.08,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0,
+          )
+        }
+
+        if (heroActions) {
+          heroTl.fromTo(
+            heroActions,
+            { y: 26, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0.14,
+          )
+        }
+
+        if (toolIcons.length > 0) {
+          heroTl.fromTo(
+            toolIcons,
+            { y: 20, scale: 0.65, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.55,
+              stagger: 0.06,
+              ease: 'back.out(1.7)',
+              clearProps: 'transform,opacity',
+            },
+            0.22,
+          )
+        }
+
+        if (heroCols.length > 0) {
+          heroTl.fromTo(
+            heroCols,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.72,
+              stagger: 0.12,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0.3,
+          )
+        }
+
+        if (bottles.length > 0) {
+          heroTl.fromTo(
+            bottles,
+            { y: 56, scale: 0.9, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.85,
+              stagger: 0.12,
+              ease: 'back.out(1.3)',
+              clearProps: 'transform,opacity',
+            },
+            0.14,
+          )
+        }
+      }
+
+      // 1. Brand Guide: Naming, Value, Logo
+      const brandGuide = pageEl.querySelector<HTMLElement>(
+        '.work03-brand-guide',
+      )
+      if (brandGuide) {
+        const heading = brandGuide.querySelector('.work03-brand-guide__heading')
+        const labels = brandGuide.querySelectorAll('.work03-brand-block__label')
+        const namingText = brandGuide.querySelector('.work03-naming__text')
+        const valueCircles = brandGuide.querySelectorAll(
+          '.work03-values__circle',
+        )
+        const valueCaption = brandGuide.querySelector('.work03-values__caption')
+        const logoImg = brandGuide.querySelector('.work03-logo__image')
+        const logoCaption = brandGuide.querySelector('.work03-logo__caption')
+
+        const guideTextTargets = [
+          heading,
+          ...Array.from(labels),
+          namingText,
+        ].filter(Boolean)
+        if (guideTextTargets.length > 0) {
+          gsap.fromTo(
+            guideTextTargets,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: brandGuide,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (valueCircles.length > 0) {
+          gsap.fromTo(
+            valueCircles,
+            { y: 32, scale: 0.55, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.75,
+              stagger: 0.12,
+              delay: 0.15,
+              ease: 'back.out(1.8)',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work03-values',
+                start: 'top 85%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (valueCaption) {
+          gsap.fromTo(
+            valueCaption,
+            { y: 24, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              delay: 0.25,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work03-values',
+                start: 'top 85%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (logoImg) {
+          gsap.fromTo(
+            logoImg,
+            { y: 28, scale: 0.84, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.85,
+              delay: 0.12,
+              ease: 'back.out(1.4)',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work03-brand-block--logo',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (logoCaption) {
+          gsap.fromTo(
+            logoCaption,
+            { y: 24, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.72,
+              delay: 0.24,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work03-brand-block--logo',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
+      // 2. Brand Color & Graphic + Typography
+      const colorGraphic = pageEl.querySelector<HTMLElement>(
+        '.work03-color-graphic',
+      )
+      if (colorGraphic) {
+        const heading = colorGraphic.querySelector('.work03-brand-guide__heading')
+        const labels = colorGraphic.querySelectorAll('.work03-brand-block__label')
+        const swatches = colorGraphic.querySelectorAll('.work03-color-swatch')
+        const graphics = colorGraphic.querySelectorAll('.work03-graphic-box')
+        const caption = colorGraphic.querySelector(
+          '.work03-color-graphic__caption',
+        )
+        const typoGroups = colorGraphic.querySelectorAll(
+          '.work03-typography__group',
+        )
+        const typoWeights = colorGraphic.querySelectorAll(
+          '.work03-typography__weights li',
+        )
+
+        const headerEls = [heading, ...Array.from(labels)].filter(Boolean)
+        if (headerEls.length > 0) {
+          gsap.fromTo(
+            headerEls,
+            { y: 32, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              stagger: 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: colorGraphic,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (swatches.length > 0) {
+          gsap.fromTo(
+            swatches,
+            {
+              y: 28,
+              scaleY: 0.35,
+              opacity: 0,
+              transformOrigin: 'bottom center',
+            },
+            {
+              y: 0,
+              scaleY: 1,
+              opacity: 1,
+              duration: 0.8,
+              stagger: 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work03-color-layout',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (graphics.length > 0) {
+          gsap.fromTo(
+            graphics,
+            { x: 36, scale: 0.88, opacity: 0 },
+            {
+              x: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.8,
+              stagger: 0.1,
+              delay: 0.14,
+              ease: 'back.out(1.4)',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work03-color-layout',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (caption) {
+          gsap.fromTo(
+            caption,
+            { y: 26, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              delay: 0.2,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: caption,
+                start: 'top 88%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (typoGroups.length > 0) {
+          gsap.fromTo(
+            typoGroups,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              stagger: 0.14,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work03-typography',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (typoWeights.length > 0) {
+          gsap.fromTo(
+            typoWeights,
+            { x: -18, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              duration: 0.6,
+              stagger: 0.06,
+              delay: 0.2,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work03-typography__weights',
+                start: 'top 86%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
+      // 3. Brand Story
+      const storySection = pageEl.querySelector<HTMLElement>('.work03-story')
+      if (storySection) {
+        const heading = storySection.querySelector('.work03-story__heading')
+        const stanzas = storySection.querySelectorAll('.work03-story__stanza')
+
+        if (heading) {
+          gsap.fromTo(
+            heading,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: storySection,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (stanzas.length > 0) {
+          gsap.fromTo(
+            stanzas,
+            { y: 30, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.13,
+              delay: 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work03-story__body',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
+      // 4. Package Design, Mockup & Bottom Actions
+      const packageSection = pageEl.querySelector<HTMLElement>(
+        '.work03-package',
+      )
+      if (packageSection) {
+        const textEls = packageSection.querySelectorAll(
+          '.work03-package__heading, .work03-package__desc',
+        )
+        const packageBottles = packageSection.querySelectorAll(
+          '.work03-package__bottle',
+        )
+        const mockupImg = packageSection.querySelector('.work03-mockup__image')
+        const bottomActions = packageSection.querySelector(
+          '.work03-bottom-actions',
+        )
+
+        if (textEls.length > 0) {
+          gsap.fromTo(
+            textEls,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.8,
+              stagger: 0.14,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: packageSection,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (packageBottles.length > 0) {
+          gsap.fromTo(
+            packageBottles,
+            { y: 56, scale: 0.9, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.85,
+              stagger: 0.12,
+              delay: 0.12,
+              ease: 'back.out(1.35)',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work03-package__visual',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (mockupImg) {
+          gsap.fromTo(
+            mockupImg,
+            { y: 52, scale: 0.93, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.92,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.work03-mockup__stage',
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (bottomActions) {
+          gsap.fromTo(
+            bottomActions,
+            { y: 30, scale: 0.94, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.75,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: bottomActions,
+                start: 'top 90%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+    }, pageEl)
+
+    ScrollTrigger.refresh()
+
+    return () => {
+      ctx.revert()
+    }
+  }, [])
 
   return (
     <div ref={pageRef} className="work03-page">
