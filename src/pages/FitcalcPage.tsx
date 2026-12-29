@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+﻿import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
@@ -251,7 +251,7 @@ export function FitcalcPage({ onBack: _onBack }: FitcalcPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: storySection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -272,7 +272,7 @@ export function FitcalcPage({ onBack: _onBack }: FitcalcPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.fitcalc-story__body',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -303,7 +303,7 @@ export function FitcalcPage({ onBack: _onBack }: FitcalcPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: serviceSection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -325,7 +325,7 @@ export function FitcalcPage({ onBack: _onBack }: FitcalcPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.fitcalc-service__stack',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -359,7 +359,7 @@ export function FitcalcPage({ onBack: _onBack }: FitcalcPageProps) {
                 force3D: true,
                 scrollTrigger: {
                   trigger: detailSection,
-                  start: 'top 84%',
+                  start: 'top 60%',
                   once: true,
                 },
               },
@@ -380,7 +380,7 @@ export function FitcalcPage({ onBack: _onBack }: FitcalcPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.fitcalc-detail-mockup',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },

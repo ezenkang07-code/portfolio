@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+﻿import { useEffect, useId, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
@@ -184,7 +184,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: brandGuide,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -206,7 +206,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.dewly-values',
-                start: 'top 85%',
+                start: 'top 61%',
                 once: true,
               },
             },
@@ -226,7 +226,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.dewly-values',
-                start: 'top 85%',
+                start: 'top 61%',
                 once: true,
               },
             },
@@ -247,7 +247,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.dewly-logo-showcase',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -267,7 +267,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.dewly-logo-showcase',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -306,7 +306,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: colorGraphic,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -332,7 +332,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.dewly-color-layout',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -354,7 +354,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.dewly-color-layout',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -374,7 +374,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: caption,
-                start: 'top 88%',
+                start: 'top 64%',
                 once: true,
               },
             },
@@ -394,7 +394,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.dewly-typo-list',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -415,7 +415,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.dewly-typo-weights',
-                start: 'top 86%',
+                start: 'top 62%',
                 once: true,
               },
             },
@@ -442,7 +442,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: storySection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -463,7 +463,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.dewly-story__body',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -483,7 +483,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: storySection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -514,7 +514,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: packageSection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -535,7 +535,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
               clearProps: 'opacity,scale',
               scrollTrigger: {
                 trigger: packageSection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
               onComplete: () => {
@@ -580,7 +580,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: showcaseSection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -602,7 +602,7 @@ export function DewlyPage({ onBack: _onBack, onOpenPage }: DewlyPageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.dewly-detail-showcase__strips',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },

@@ -374,22 +374,422 @@
   filter: brightness(1.03);
 }
 
-.hero-folder--6 .interactive-folder__back,
-.hero-folder--7 .interactive-folder__back {
-  opacity: 0.72;
+.hero-folder--8 .interactive-folder__paper--preview {
+  width: auto;
+  height: 82%;
+  left: 50%;
+  right: auto;
+  top: -6%;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
+  transform: translate(-50%, 0) rotate(4deg) scale(1);
 }
 
-.hero-folder--6 .interactive-folder__front,
-.hero-folder--7 .interactive-folder__front {
-  opacity: 0.78;
-  backdrop-filter: blur(3px);
+.hero-folder--8 .interactive-folder__preview {
+  width: auto;
+  height: 100%;
+  border-radius: 0;
 }
 
-.hero-folder--6:hover .interactive-folder__cavity,
-.hero-folder--6:focus-visible .interactive-folder__cavity,
-.hero-folder--7:hover .interactive-folder__cavity,
-.hero-folder--7:focus-visible .interactive-folder__cavity {
-  opacity: 0.65;
+.hero-folder--8:hover .interactive-folder__paper--single,
+.hero-folder--8:focus-visible .interactive-folder__paper--single {
+  z-index: 6;
+  transform: translate(-50%, -124px) rotate(8deg) scale(1.85);
+  box-shadow: none;
+}
+
+.interactive-folder__paper--about {
+  top: -4%;
+  bottom: 16%;
+  padding: 5px;
+  overflow: hidden;
+  background-color: #fbfbfa;
+  opacity: 1;
+  transform: translateY(2px) rotate(-2deg) scale(0.96);
+  transition:
+    transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease;
+}
+
+.hero-folder--6:hover .interactive-folder__paper--fitcalc,
+.hero-folder--6:focus-visible .interactive-folder__paper--fitcalc,
+.hero-folder--7:hover .interactive-folder__paper--petcare,
+.hero-folder--7:focus-visible .interactive-folder__paper--petcare,
+.hero-folder--9:hover .interactive-folder__paper--about,
+.hero-folder--9:focus-visible .interactive-folder__paper--about {
+  transform: translateY(-34px) rotate(-3deg) scale(1.18);
+}
+
+.kv-paper-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.kv-paper-mini--fitcalc {
+  background-color: #eefaf4;
+  color: #111111;
+}
+
+.kv-paper-mini--petcare {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.kv-paper-mini__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1px 2px 2px;
+  border-bottom: 0.5px solid rgba(17, 17, 17, 0.08);
+}
+
+.kv-paper-mini__nav--petcare {
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+.kv-paper-mini__brand {
+  font-size: 4px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.kv-paper-mini__brand--fitcalc {
+  color: #109e75;
+}
+
+.kv-paper-mini__brand--petcare {
+  color: #0f172a;
+}
+
+.kv-paper-mini__plus {
+  color: #2563eb;
+}
+
+.kv-paper-mini__nav-dots {
+  display: flex;
+  gap: 2px;
+}
+
+.kv-paper-mini__nav-dots span {
+  width: 6px;
+  height: 1.5px;
+  border-radius: 1px;
+  background-color: rgba(17, 17, 17, 0.2);
+}
+
+.kv-paper-mini__fitcalc-body {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-height: 0;
+}
+
+.kv-paper-mini__left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.kv-paper-mini__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 2.6px;
+  font-weight: 700;
+  color: #0f8e68;
+}
+
+.kv-paper-mini__eyebrow-dot {
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 50%;
+  background-color: #15a77e;
+}
+
+.kv-paper-mini__title {
+  font-size: 4.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.kv-paper-mini__title--light {
+  color: #ffffff;
+}
+
+.kv-paper-mini__sub {
+  font-size: 2.8px;
+  line-height: 1.2;
+  opacity: 0.75;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.kv-paper-mini__sub--light {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.kv-paper-mini__btn {
+  margin-top: 1px;
+  padding: 1.5px 4px;
+  border-radius: 999px;
+  font-size: 2.6px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.kv-paper-mini__btn--mint {
+  background-color: #15a77e;
+  color: #ffffff;
+}
+
+.kv-paper-mini__btn--white {
+  background-color: #ffffff;
+  color: #1e3a8a;
+}
+
+.kv-paper-mini__snapshot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 3px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 5px rgba(17, 17, 17, 0.08);
+  height: 100%;
+  justify-content: space-between;
+}
+
+.kv-paper-mini__snap-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 2.4px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.kv-paper-mini__snap-tag {
+  padding: 0.5px 2px;
+  border-radius: 2px;
+  background-color: #ddf5ec;
+  color: #0f8e68;
+}
+
+.kv-paper-mini__snap-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.kv-paper-mini__stat {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5px 2px;
+  border-radius: 2px;
+  background-color: #f8fafc;
+}
+
+.kv-paper-mini__stat small {
+  font-size: 2px;
+  color: #64748b;
+}
+
+.kv-paper-mini__stat b {
+  font-size: 3.6px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.kv-paper-mini__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 14px;
+  padding-top: 2px;
+}
+
+.kv-paper-mini__bars span {
+  flex: 1;
+  border-radius: 1px 1px 0 0;
+  background: linear-gradient(180deg, #15a77e 0%, #6ee7b7 100%);
+}
+
+.kv-paper-mini__petcare-banner {
+  position: relative;
+  flex: 1;
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 55%, #0f172a 100%);
+}
+
+.kv-paper-mini__banner-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.48;
+}
+
+.kv-paper-mini__banner-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(29, 78, 216, 0.92) 0%,
+    rgba(67, 56, 202, 0.72) 55%,
+    rgba(15, 23, 42, 0.35) 100%
+  );
+}
+
+.kv-paper-mini__banner-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  max-width: 72%;
+}
+
+.kv-paper-mini__badge {
+  padding: 1px 3px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 2.4px;
+  font-weight: 700;
+}
+
+.about-paper-mini {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  gap: 3px;
+  color: #111111;
+}
+
+.about-paper-mini__top-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-bottom: 0.5px solid rgba(17, 17, 17, 0.22);
+}
+
+.about-paper-mini__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr 1.15fr;
+  grid-template-rows: auto auto auto;
+  gap: 3px;
+  flex: 1;
+}
+
+.about-paper-mini__photo-wrap {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  overflow: hidden;
+  border-radius: 2px;
+  border-right: 0.5px solid rgba(17, 17, 17, 0.16);
+  padding-right: 2px;
+}
+
+.about-paper-mini__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.about-paper-mini__profile {
+  grid-column: 2 / 4;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-bottom: 0.5px solid rgba(17, 17, 17, 0.18);
+  padding-bottom: 2px;
+}
+
+.about-paper-mini__h1 {
+  font-size: 5px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.about-paper-mini__h2 {
+  font-size: 3.5px;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(17, 17, 17, 0.72);
+}
+
+.about-paper-mini__name {
+  font-size: 4px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.about-paper-mini__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+  padding: 1px;
+  border-bottom: 0.5px solid rgba(17, 17, 17, 0.14);
+}
+
+.about-paper-mini__cell--identity {
+  border-bottom: none;
+}
+
+.about-paper-mini__line {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 1px;
+  background-color: rgba(17, 17, 17, 0.25);
+}
+
+.about-paper-mini__line--bold {
+  background-color: rgba(17, 17, 17, 0.55);
+}
+
+.about-paper-mini__line--short {
+  width: 68%;
+}
+
+.about-paper-mini__dots {
+  display: flex;
+  gap: 1.5px;
+  margin-top: 1px;
+}
+
+.about-paper-mini__dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 1px;
+  background-color: rgba(17, 17, 17, 0.4);
 }
 
 @media (max-width: 768px) {

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+﻿import { useEffect, useId, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
@@ -10,9 +10,8 @@ interface Work01PageProps {
   onBack: () => void
 }
 
-const MELLOWAY_SITE_URL = ''
-const MELLOWAY_DESIGN_URL = ''
-const MELLOWAY_PLAN_URL = ''
+const MELLOWAY_SITE_URL = 'https://melloway-theta.vercel.app/'
+const MELLOWAY_DESIGN_URL = 'https://www.figma.com/design/MAQ4cYpZQtQ876EFAKcqhe/Melloway?node-id=1379-3781&t=FSZq2gHpIixqbkFY-1'
 
 const MELLOWAY_TOOLS = [
   { src: '/icon/figma.svg', alt: 'Figma' },
@@ -189,7 +188,7 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: brandGuide,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -211,7 +210,7 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work01-values',
-                start: 'top 85%',
+                start: 'top 61%',
                 once: true,
               },
             },
@@ -231,7 +230,7 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work01-values',
-                start: 'top 85%',
+                start: 'top 61%',
                 once: true,
               },
             },
@@ -252,7 +251,7 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work01-logo-showcase',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -272,7 +271,7 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work01-logo-showcase',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -310,7 +309,7 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: colorGraphic,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -336,7 +335,7 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work01-color-layout',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -356,7 +355,7 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: caption,
-                start: 'top 88%',
+                start: 'top 64%',
                 once: true,
               },
             },
@@ -376,7 +375,7 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work01-typo-list',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -397,7 +396,7 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work01-typo-weights',
-                start: 'top 86%',
+                start: 'top 62%',
                 once: true,
               },
             },
@@ -422,7 +421,7 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
             clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: '.work01-fleet',
-              start: 'top 84%',
+              start: 'top 60%',
               once: true,
             },
           },
@@ -448,7 +447,7 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: storySection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -469,7 +468,7 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work01-story__body',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -489,7 +488,7 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: storySection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -515,7 +514,7 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: serviceSection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -541,7 +540,7 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
                 clearProps: 'transform,opacity',
                 scrollTrigger: {
                   trigger: packageRow,
-                  start: 'top 82%',
+                  start: 'top 58%',
                   once: true,
                 },
               },
@@ -560,7 +559,7 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
                 clearProps: 'transform,opacity',
                 scrollTrigger: {
                   trigger: packageRow,
-                  start: 'top 82%',
+                  start: 'top 58%',
                   once: true,
                 },
               },
@@ -586,7 +585,7 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
                 clearProps: 'transform,opacity',
                 scrollTrigger: {
                   trigger: eventRow,
-                  start: 'top 82%',
+                  start: 'top 58%',
                   once: true,
                 },
               },
@@ -606,7 +605,7 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
                 clearProps: 'transform,opacity',
                 scrollTrigger: {
                   trigger: eventRow,
-                  start: 'top 82%',
+                  start: 'top 58%',
                   once: true,
                 },
               },
@@ -636,7 +635,7 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: mockupSection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -699,7 +698,6 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
                   {[
                     { label: 'Web', url: MELLOWAY_SITE_URL },
                     { label: 'Figma', url: MELLOWAY_DESIGN_URL },
-                    { label: 'Proposal', url: MELLOWAY_PLAN_URL },
                   ].map(({ label, url }) => (
                     <span key={label} data-magnetic-zone>
                       <a
@@ -1141,7 +1139,6 @@ export function Work01Page({ onBack: _onBack }: Work01PageProps) {
               {[
                 { label: 'Web', url: MELLOWAY_SITE_URL },
                 { label: 'Figma', url: MELLOWAY_DESIGN_URL },
-                { label: 'Proposal', url: MELLOWAY_PLAN_URL },
               ].map(({ label, url }) => (
                 <span key={label} data-magnetic-zone>
                   <a

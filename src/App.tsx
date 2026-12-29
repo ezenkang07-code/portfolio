@@ -78,6 +78,8 @@ function App() {
   const isWork04 = activeFolder?.id === 'folder-5'
   const isFitcalc = activeFolder?.id === 'folder-6'
   const isPetCare = activeFolder?.id === 'folder-7'
+  const isNaverBlog = activeFolder?.id === 'folder-8'
+  const isAboutMe = activeFolder?.id === 'folder-9'
   const isRituDetail = activeFolderId === RITU_DETAIL_ID
   const isDewlyDetail = activeFolderId === DEWLY_DETAIL_ID
   const isDetailViewer = isRituDetail || isDewlyDetail
@@ -90,6 +92,7 @@ function App() {
     document.body.classList.toggle('is-work-04', isWork04)
     document.body.classList.toggle('is-fitcalc', isFitcalc)
     document.body.classList.toggle('is-petcare', isPetCare)
+    document.body.classList.toggle('is-about-me', isAboutMe)
     document.body.classList.toggle('is-ritu-detail', isDetailViewer)
     return () => {
       document.body.classList.remove('is-dewly')
@@ -99,9 +102,10 @@ function App() {
       document.body.classList.remove('is-work-04')
       document.body.classList.remove('is-fitcalc')
       document.body.classList.remove('is-petcare')
+      document.body.classList.remove('is-about-me')
       document.body.classList.remove('is-ritu-detail')
     }
-  }, [isDewly, isWork01, isWork02, isWork03, isWork04, isFitcalc, isPetCare, isDetailViewer])
+  }, [isDewly, isWork01, isWork02, isWork03, isWork04, isFitcalc, isPetCare, isAboutMe, isDetailViewer])
 
   useEffect(() => {
     scrollToTop()
@@ -163,6 +167,10 @@ function App() {
             <FitcalcPage onBack={() => handleSelectFolder(null)} />
           ) : isPetCare ? (
             <PetCarePage onBack={() => handleSelectFolder(null)} />
+          ) : isNaverBlog ? (
+            <BlogPerformanceSection />
+          ) : isAboutMe ? (
+            <AboutMePage onBack={() => handleSelectFolder(null)} />
           ) : isRituDetail ? (
             <RituDetailPage onBack={() => handleSelectFolder('folder-5')} />
           ) : isDewlyDetail ? (
@@ -175,8 +183,6 @@ function App() {
           ) : (
             <>
               <HeroSection onSelectFolder={handleSelectFolder} />
-              <AboutMePage />
-              <BlogPerformanceSection />
               <KvEmailSection />
             </>
           )}

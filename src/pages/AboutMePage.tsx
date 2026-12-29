@@ -38,6 +38,7 @@ const ABOUT_TOOLS = [
   { src: '/icon/chat-gpt.svg', alt: 'ChatGPT', scale: 1 },
   { src: '/icon/gemini.svg', alt: 'Gemini', scale: 1 },
   { src: '/icon/notion.svg', alt: 'Notion', scale: 1 },
+  { src: '/icon/blog.svg', alt: 'Naver Blog', scale: 1 },
 ]
 
 export function AboutMePage({ onBack: _onBack }: AboutMePageProps = {}) {
@@ -243,6 +244,7 @@ export function AboutMePage({ onBack: _onBack }: AboutMePageProps = {}) {
       id="about-me"
       className="about-page"
       aria-label="About Me"
+      data-header-theme="light"
     >
       <div className="about-page__topbar" aria-hidden="true" />
 

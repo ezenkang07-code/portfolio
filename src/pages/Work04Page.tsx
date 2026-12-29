@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+﻿import { useEffect, useId, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
@@ -203,7 +203,7 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: brandGuide,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -225,7 +225,7 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work04-values',
-                start: 'top 85%',
+                start: 'top 61%',
                 once: true,
               },
             },
@@ -245,7 +245,7 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work04-values',
-                start: 'top 85%',
+                start: 'top 61%',
                 once: true,
               },
             },
@@ -266,7 +266,7 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work04-logo-showcase',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -286,7 +286,7 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work04-logo-showcase',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -325,7 +325,7 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: colorGraphic,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -351,7 +351,7 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work04-color-layout',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -373,7 +373,7 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work04-color-layout',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -393,7 +393,7 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: caption,
-                start: 'top 88%',
+                start: 'top 64%',
                 once: true,
               },
             },
@@ -413,7 +413,7 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work04-typo-list',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -434,7 +434,7 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work04-typo-weights',
-                start: 'top 86%',
+                start: 'top 62%',
                 once: true,
               },
             },
@@ -461,7 +461,7 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: storySection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -482,7 +482,7 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work04-story__body',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -502,7 +502,7 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: storySection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -538,7 +538,7 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: packageSection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -559,7 +559,7 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
               clearProps: 'opacity,scale',
               scrollTrigger: {
                 trigger: packageSection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
               onComplete: () => {
@@ -589,7 +589,7 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: packageSection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -625,7 +625,7 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: showcaseSection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -647,7 +647,7 @@ export function Work04Page({ onBack: _onBack, onOpenPage }: Work04PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work04-detail-showcase__strips',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },

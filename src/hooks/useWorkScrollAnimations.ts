@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from 'react'
+﻿import { useEffect, type RefObject } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -153,7 +153,7 @@ export function useWorkScrollAnimations(rootRef: RefObject<HTMLElement | null>) 
                 clearProps: 'transform,opacity',
                 scrollTrigger: {
                   trigger: parent,
-                  start: 'top 86%',
+                  start: 'top 62%',
                   once: true,
                 },
               },
@@ -178,7 +178,7 @@ export function useWorkScrollAnimations(rootRef: RefObject<HTMLElement | null>) 
             clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: el,
-              start: 'top 88%',
+              start: 'top 64%',
               once: true,
             },
           },

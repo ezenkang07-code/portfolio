@@ -348,7 +348,7 @@
 }
 
 .petcare-filter__img:hover {
-  transform: translateY(-6px) scale(1.025);
+  transform: translateY(-6px);
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.58);
 }
 
@@ -364,6 +364,75 @@
   word-break: keep-all;
   overflow-wrap: break-word;
   text-wrap: pretty;
+}
+
+.petcare-coupang {
+  width: 100%;
+}
+
+.petcare-coupang__inner {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 56px var(--page-gutter) 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 32px;
+}
+
+.petcare-coupang__media {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.petcare-coupang__img {
+  max-width: clamp(320px, 68vw, 920px);
+}
+
+.petcare-coupang__copy {
+  font-family: 'Pretendard', sans-serif;
+  font-size: clamp(14.5px, 1.15vw, 16px);
+  font-weight: 400;
+  line-height: 1.8;
+  color: #f8fafc;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.petcare-tour {
+  width: 100%;
+}
+
+.petcare-tour__inner {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 56px var(--page-gutter) 40px;
+}
+
+.petcare-tour__inner .petcare-filter__grid {
+  padding-inline: clamp(0px, 4vw, 64px);
+  align-items: center;
+}
+
+.petcare-tour__right {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.petcare-tour__openapi {
+  align-self: flex-start;
+  width: 100%;
+  max-width: clamp(220px, 24vw, 340px);
+}
+
+.petcare-tour__openapi-img {
+  border-radius: 12px;
 }
 
 .petcare-detail {
@@ -427,6 +496,7 @@
   .petcare-hero__overview-text br,
   .petcare-story__stanza br,
   .petcare-filter__copy br,
+  .petcare-coupang__copy br,
   .petcare-detail__desc br {
     display: none;
   }
@@ -477,8 +547,23 @@
     gap: 24px;
   }
 
-  .petcare-filter__rows {
+  .petcare-filter__rows,
+  .petcare-tour__inner .petcare-filter__grid {
     padding-inline: 0;
+  }
+
+  .petcare-coupang__inner {
+    padding: 40px var(--page-gutter) 32px;
+    gap: 24px;
+  }
+
+  .petcare-tour__inner {
+    padding: 40px var(--page-gutter) 28px;
+  }
+
+  .petcare-tour__openapi {
+    align-self: flex-start;
+    max-width: min(320px, 100%);
   }
 
   .petcare-filter__grid,

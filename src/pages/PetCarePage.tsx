@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+﻿import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
@@ -234,7 +234,7 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: storySection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -255,7 +255,7 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.petcare-story__body',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -283,7 +283,7 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: filterSection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -315,7 +315,7 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
                 clearProps: 'opacity,scale',
                 scrollTrigger: {
                   trigger: row,
-                  start: 'top 84%',
+                  start: 'top 60%',
                   once: true,
                 },
                 onComplete: () => {
@@ -347,7 +347,7 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
                 clearProps: 'transform,opacity',
                 scrollTrigger: {
                   trigger: row,
-                  start: 'top 84%',
+                  start: 'top 60%',
                   once: true,
                 },
               },
@@ -356,7 +356,158 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
         })
       }
 
-      // 3. Detail Mockup & Bottom Actions
+      // 3. Coupang Partners & Pet Tour Sections
+      const coupangSection = pageEl.querySelector<HTMLElement>(
+        '.petcare-coupang',
+      )
+      if (coupangSection) {
+        const media = coupangSection.querySelector('.petcare-coupang__media')
+        const copyParas = coupangSection.querySelectorAll(
+          '.petcare-coupang__copy p',
+        )
+
+        if (media) {
+          gsap.fromTo(
+            media,
+            { y: 36, scale: 0.94, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.88,
+              ease: 'power3.out',
+              clearProps: 'opacity,scale',
+              scrollTrigger: {
+                trigger: coupangSection,
+                start: 'top 60%',
+                once: true,
+              },
+              onComplete: () => {
+                gsap.to(media, {
+                  y: -9,
+                  duration: 3.2,
+                  repeat: -1,
+                  yoyo: true,
+                  ease: 'sine.inOut',
+                })
+              },
+            },
+          )
+        }
+
+        if (copyParas.length > 0) {
+          gsap.fromTo(
+            copyParas,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.12,
+              delay: 0.14,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: coupangSection,
+                start: 'top 60%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
+      const tourSection = pageEl.querySelector<HTMLElement>('.petcare-tour')
+      if (tourSection) {
+        const media = tourSection.querySelector('.petcare-filter__media')
+        const copyParas = tourSection.querySelectorAll(
+          '.petcare-filter__copy p',
+        )
+
+        if (media) {
+          gsap.fromTo(
+            media,
+            { x: -36, scale: 0.94, opacity: 0 },
+            {
+              x: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.88,
+              delay: 0.1,
+              ease: 'power3.out',
+              clearProps: 'opacity,scale',
+              scrollTrigger: {
+                trigger: tourSection,
+                start: 'top 60%',
+                once: true,
+              },
+              onComplete: () => {
+                gsap.to(media, {
+                  y: -9,
+                  duration: 3.1,
+                  repeat: -1,
+                  yoyo: true,
+                  ease: 'sine.inOut',
+                })
+              },
+            },
+          )
+        }
+
+        if (copyParas.length > 0) {
+          gsap.fromTo(
+            copyParas,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.12,
+              delay: 0.16,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: tourSection,
+                start: 'top 60%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        const openapiWrap = tourSection.querySelector('.petcare-tour__openapi')
+        if (openapiWrap) {
+          gsap.fromTo(
+            openapiWrap,
+            { y: 28, scale: 0.94, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.85,
+              delay: 0.24,
+              ease: 'power3.out',
+              clearProps: 'opacity,scale',
+              scrollTrigger: {
+                trigger: tourSection,
+                start: 'top 60%',
+                once: true,
+              },
+              onComplete: () => {
+                gsap.to(openapiWrap, {
+                  y: -7,
+                  duration: 3.3,
+                  repeat: -1,
+                  yoyo: true,
+                  ease: 'sine.inOut',
+                })
+              },
+            },
+          )
+        }
+      }
+
+      // 4. Detail Mockup & Bottom Actions
       const detailSection = pageEl.querySelector<HTMLElement>('.petcare-detail')
       if (detailSection) {
         const desc = detailSection.querySelector('.petcare-detail__desc')
@@ -382,7 +533,7 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
                 force3D: true,
                 scrollTrigger: {
                   trigger: detailSection,
-                  start: 'top 84%',
+                  start: 'top 60%',
                   once: true,
                 },
               },
@@ -403,7 +554,7 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.petcare-detail-mockup',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -713,6 +864,79 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
                   src="/images/petcare-img02.jpg"
                   alt="PetCare+ 최근 2주간 최저가 가격 비교 그래프 화면"
                   className="petcare-filter__img"
+                  draggable={false}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="petcare-coupang"
+        aria-label="PetCare+ Coupang Partners API"
+        data-header-theme="charcoal"
+      >
+        <div className="petcare-coupang__inner">
+          <div className="petcare-coupang__media">
+            <img
+              src="/images/petcare-coupang.jpg"
+              alt="PetCare+ 쿠팡 파트너스 API 연동 상품 화면"
+              className="petcare-filter__img petcare-coupang__img"
+              draggable={false}
+            />
+          </div>
+
+          <div className="petcare-coupang__copy">
+            <p>
+              <strong>쿠팡 파트너스 API를 생성·연동</strong>하여 추천 상품
+              정보를 실시간으로 불러오고,
+              <br />
+              연동된 쿠팡 상품을 구매하면{' '}
+              <strong>일정 비율의 리워드를 적립받는 수익 구조</strong>를
+              구축했습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="petcare-tour"
+        aria-label="PetCare+ Pet-Friendly Travel"
+        data-header-theme="charcoal"
+      >
+        <div className="petcare-tour__inner">
+          <div className="petcare-filter__grid">
+            <div className="petcare-filter__media">
+              <img
+                src="/images/petcare-tour.jpg"
+                alt="PetCare+ 한국관광공사 데이터 기반 반려동물 동반여행지 탭 화면"
+                className="petcare-filter__img"
+                draggable={false}
+              />
+            </div>
+
+            <div className="petcare-tour__right">
+              <div className="petcare-filter__copy">
+                <p>
+                  <strong>한국관광콘텐츠랩의 오픈 API를 활용</strong>하여 전국
+                  각지의 반려동물 동반 가능 시설과
+                  <br />
+                  상세한 이용 정보를 담은 <strong>동반여행지 탭을 구성</strong>
+                  했습니다.
+                </p>
+                <p>
+                  사계절 내내 반려동물과 함께 방문할 수 있는 숙소·카페·명소를
+                  <br />
+                  쉽고 빠르게 탐색하며 편리하게 여행을 계획할 수 있습니다.
+                </p>
+              </div>
+
+              <div className="petcare-tour__openapi">
+                <img
+                  src="/images/petcare-openapi.jpg"
+                  alt="PetCare+ 한국관광콘텐츠랩 오픈 API 연동 화면"
+                  className="petcare-filter__img petcare-tour__openapi-img"
                   draggable={false}
                 />
               </div>

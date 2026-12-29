@@ -6,7 +6,7 @@ import './HeroSection.css'
 
 const TITLE_LETTERS = 'Portfolio'.split('')
 const HOVER_COLORS = ['#FADC85', '#A2CEF0', '#BFEA98', '#F66692', '#CC87FF']
-const PARALLAX_DEPTHS = [18, 28, 22, 32, 20, 26, 24]
+const PARALLAX_DEPTHS = [18, 28, 22, 32, 20, 26, 24, 30, 22]
 
 interface HeroSectionProps {
   onSelectFolder: (folderId: string) => void
@@ -63,11 +63,11 @@ export function HeroSection({ onSelectFolder }: HeroSectionProps) {
 
       floats.forEach((floatEl, idx) => {
         gsap.to(floatEl, {
-          y: idx % 2 === 0 ? -14 : -18,
-          x: idx % 2 === 0 ? 7 : -7,
+          y: idx % 2 === 0 ? -15 : -19,
+          x: idx % 2 === 0 ? 8 : -8,
           rotation: idx % 2 === 0 ? 3.5 : -3.5,
-          duration: 2.2 + idx * 0.25,
-          delay: idx * 0.25,
+          duration: 2.2 + (idx % 4) * 0.25,
+          delay: 0.15 + (idx % 4) * 0.2,
           repeat: -1,
           yoyo: true,
           ease: 'sine.inOut',
@@ -170,6 +170,15 @@ export function HeroSection({ onSelectFolder }: HeroSectionProps) {
               <InteractiveFolder
                 palette={folder.palette}
                 previewImages={folder.previewImages}
+                paperVariant={
+                  folder.id === 'folder-9'
+                    ? 'about'
+                    : folder.id === 'folder-6'
+                      ? 'fitcalc'
+                      : folder.id === 'folder-7'
+                        ? 'petcare'
+                        : undefined
+                }
               />
               <span className="hero-folder__label">{folder.label}</span>
             </span>

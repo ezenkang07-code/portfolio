@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+﻿import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
@@ -235,7 +235,7 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: brandGuide,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -257,7 +257,7 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work03-values',
-                start: 'top 85%',
+                start: 'top 61%',
                 once: true,
               },
             },
@@ -277,7 +277,7 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work03-values',
-                start: 'top 85%',
+                start: 'top 61%',
                 once: true,
               },
             },
@@ -298,7 +298,7 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work03-brand-block--logo',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -318,7 +318,7 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work03-brand-block--logo',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -359,7 +359,7 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: colorGraphic,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -385,7 +385,7 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work03-color-layout',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -407,7 +407,7 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work03-color-layout',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -427,7 +427,7 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: caption,
-                start: 'top 88%',
+                start: 'top 64%',
                 once: true,
               },
             },
@@ -447,7 +447,7 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work03-typography',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -468,7 +468,7 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work03-typography__weights',
-                start: 'top 86%',
+                start: 'top 62%',
                 once: true,
               },
             },
@@ -494,7 +494,7 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: storySection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -515,7 +515,7 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work03-story__body',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -552,7 +552,7 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: packageSection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -574,7 +574,7 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work03-package__visual',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -594,7 +594,7 @@ export function Work03Page({ onBack: _onBack }: Work03PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work03-mockup__stage',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },

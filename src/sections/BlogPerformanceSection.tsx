@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+﻿import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
@@ -43,7 +43,7 @@ export function BlogPerformanceSection() {
             clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: showcase,
-              start: 'top 82%',
+              start: 'top 58%',
               once: true,
             },
           },
@@ -63,7 +63,7 @@ export function BlogPerformanceSection() {
               ease: 'power2.out',
               scrollTrigger: {
                 trigger: showcase,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -87,7 +87,7 @@ export function BlogPerformanceSection() {
               clearProps: 'opacity,scale',
               scrollTrigger: {
                 trigger: showcase,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
               onComplete: () => {
@@ -134,7 +134,7 @@ export function BlogPerformanceSection() {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: performance,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -155,7 +155,7 @@ export function BlogPerformanceSection() {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: performance,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -177,7 +177,7 @@ export function BlogPerformanceSection() {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: performance,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -198,7 +198,7 @@ export function BlogPerformanceSection() {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: performance,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -227,7 +227,7 @@ export function BlogPerformanceSection() {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: engagement,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -251,7 +251,7 @@ export function BlogPerformanceSection() {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: engagement,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -272,6 +272,7 @@ export function BlogPerformanceSection() {
       ref={sectionRef}
       className="blog-section"
       aria-label="SNS Content Marketing Performance"
+      data-header-theme="light"
     >
       <div className="blog-section__inner">
         <div className="blog-section__showcase">

@@ -24,7 +24,22 @@ type GlassTheme =
   | 'graphite'
   | 'olive'
 
-const WORK_FOLDERS = HERO_FOLDERS
+const ABOUT_FOLDER_ID = 'folder-9'
+const WORK_MENU_ORDER = [
+  'folder-1', // dewly
+  'folder-5', // RITU
+  'folder-4', // SIPD
+  'folder-3', // TEMENOS
+  'folder-2', // MELLOWAY
+  'folder-6', // FITCALC
+  'folder-7', // Pet Care +
+  'folder-8', // Naver blog
+]
+const WORK_FOLDERS = HERO_FOLDERS.filter(
+  (item) => item.id !== ABOUT_FOLDER_ID,
+).sort(
+  (a, b) => WORK_MENU_ORDER.indexOf(a.id) - WORK_MENU_ORDER.indexOf(b.id),
+)
 
 export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
   const [isHidden, setIsHidden] = useState(false)
@@ -245,7 +260,9 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
           activeFolderId === 'folder-3' ||
           activeFolderId === 'folder-4' ||
           activeFolderId === 'folder-6' ||
-          activeFolderId === 'folder-7'
+          activeFolderId === 'folder-7' ||
+          activeFolderId === 'folder-8' ||
+          activeFolderId === 'folder-9'
         ? themedSection
         : 'light'
 
@@ -274,6 +291,21 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
         </button>
 
         <nav className="site-header__nav" aria-label="Portfolio Navigation">
+          <button
+            type="button"
+            className={`site-header__link${
+              activeFolderId === ABOUT_FOLDER_ID
+                ? ' site-header__link--active'
+                : ''
+            }`}
+            onClick={() => {
+              if (isOpenRef.current) setMenuOpenState(false)
+              onSelectFolder(ABOUT_FOLDER_ID)
+            }}
+          >
+            About me
+          </button>
+
           <div ref={menuWrapRef} className="site-header__menu-wrap">
             <button
               ref={menuBtnRef}
@@ -290,8 +322,8 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
               onClick={() => setMenuOpenState(!isOpenRef.current)}
             >
               <svg
-                width="16"
-                height="16"
+                width="24"
+                height="24"
                 viewBox="0 0 16 16"
                 fill="none"
                 aria-hidden="true"

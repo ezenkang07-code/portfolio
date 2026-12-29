@@ -74,49 +74,62 @@
 
 .hero-folder:hover,
 .hero-folder:focus-visible {
+  z-index: 15;
   transform: rotate(0deg) scale(1.04) translateY(-2px);
   outline: none;
 }
 
 .hero-folder--1 {
-  top: 24%;
-  left: 15%;
+  top: 20%;
+  left: 13%;
   --folder-rotate: -10deg;
 }
 
 .hero-folder--2 {
-  top: 19%;
-  left: 55%;
+  top: 16%;
+  left: 56%;
   --folder-rotate: 6deg;
 }
 
 .hero-folder--3 {
-  top: 20%;
-  right: 16%;
+  top: 21%;
+  right: 13%;
   --folder-rotate: -7deg;
 }
 
 .hero-folder--4 {
-  bottom: 18%;
-  left: 19%;
+  bottom: 16%;
+  left: 16%;
   --folder-rotate: 8deg;
 }
 
 .hero-folder--5 {
-  bottom: 17%;
-  right: 20%;
+  bottom: 19%;
+  right: 14%;
   --folder-rotate: -9deg;
 }
 
 .hero-folder--6 {
-  bottom: 13%;
-  left: 56%;
+  bottom: 12%;
+  left: 59%;
   --folder-rotate: 7deg;
 }
 
 .hero-folder--7 {
-  top: 12%;
-  left: 34%;
+  top: 47%;
+  left: 8%;
+  --folder-rotate: -6deg;
+}
+
+.hero-folder--8 {
+  bottom: 11%;
+  left: 38%;
+  --folder-rotate: -6deg;
+}
+
+.hero-folder--9 {
+  top: 13%;
+  left: 33%;
   --folder-rotate: 5deg;
 }
 

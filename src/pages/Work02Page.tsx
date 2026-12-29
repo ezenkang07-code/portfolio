@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+﻿import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
@@ -85,7 +85,6 @@ const CELLAR_ROWS = [
 
 const TEMENOS_SITE_URL = 'https://temenos-house.vercel.app/'
 const TEMENOS_DESIGN_URL = 'https://www.figma.com/design/6BRg1AAj1gm7peGDusJJYE/%EA%B0%9C%EC%9D%B8%EC%82%AC%EC%9D%B4%ED%8A%B8?node-id=84-1878&t=tkgDptDCxM9CyWpj-1'
-const TEMENOS_PLAN_URL = 'https://www.figma.com/design/6BRg1AAj1gm7peGDusJJYE/%EA%B0%9C%EC%9D%B8%EC%82%AC%EC%9D%B4%ED%8A%B8?node-id=0-1&t=tkgDptDCxM9CyWpj-1'
 
 export function Work02Page({ onBack: _onBack }: Work02PageProps) {
   void _onBack
@@ -224,7 +223,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: brandGuide,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -246,7 +245,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work02-values',
-                start: 'top 85%',
+                start: 'top 61%',
                 once: true,
               },
             },
@@ -266,7 +265,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work02-values',
-                start: 'top 85%',
+                start: 'top 61%',
                 once: true,
               },
             },
@@ -287,7 +286,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work02-logo-showcase',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -307,7 +306,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work02-logo-showcase',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -345,7 +344,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: colorGraphic,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -371,7 +370,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work02-color-layout',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -391,7 +390,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: caption,
-                start: 'top 88%',
+                start: 'top 64%',
                 once: true,
               },
             },
@@ -411,7 +410,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work02-typo-list',
-                start: 'top 84%',
+                start: 'top 60%',
                 once: true,
               },
             },
@@ -432,7 +431,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.work02-typo-weights',
-                start: 'top 86%',
+                start: 'top 62%',
                 once: true,
               },
             },
@@ -461,7 +460,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: houseSection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -481,7 +480,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: marquee,
-                start: 'top 88%',
+                start: 'top 64%',
                 once: true,
               },
             },
@@ -514,7 +513,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
                 clearProps: 'transform,opacity',
                 scrollTrigger: {
                   trigger: shalaCell,
-                  start: 'top 82%',
+                  start: 'top 58%',
                   once: true,
                 },
               },
@@ -536,7 +535,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
                 clearProps: 'transform,opacity',
                 scrollTrigger: {
                   trigger: shalaCell,
-                  start: 'top 82%',
+                  start: 'top 58%',
                   once: true,
                 },
               },
@@ -556,7 +555,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
                 clearProps: 'transform,opacity',
                 scrollTrigger: {
                   trigger: '.work02-shala__desc',
-                  start: 'top 86%',
+                  start: 'top 62%',
                   once: true,
                 },
               },
@@ -589,7 +588,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
                 clearProps: 'transform,opacity',
                 scrollTrigger: {
                   trigger: cellarCell,
-                  start: 'top 82%',
+                  start: 'top 58%',
                   once: true,
                 },
               },
@@ -611,7 +610,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
                 clearProps: 'transform,opacity',
                 scrollTrigger: {
                   trigger: '.work02-cellar__cards',
-                  start: 'top 84%',
+                  start: 'top 60%',
                   once: true,
                 },
               },
@@ -631,7 +630,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
                 clearProps: 'transform,opacity',
                 scrollTrigger: {
                   trigger: '.work02-cellar__desc',
-                  start: 'top 86%',
+                  start: 'top 62%',
                   once: true,
                 },
               },
@@ -661,7 +660,7 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: mockupSection,
-                start: 'top 82%',
+                start: 'top 58%',
                 once: true,
               },
             },
@@ -818,7 +817,6 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
                   {[
                     { label: 'Web', url: TEMENOS_SITE_URL },
                     { label: 'Figma', url: TEMENOS_DESIGN_URL },
-                    { label: 'Proposal', url: TEMENOS_PLAN_URL },
                   ].map(({ label, url }) => (
                     <span key={label} data-magnetic-zone>
                       <a
@@ -1256,7 +1254,6 @@ export function Work02Page({ onBack: _onBack }: Work02PageProps) {
             {[
               { label: 'Web', url: TEMENOS_SITE_URL },
               { label: 'Figma', url: TEMENOS_DESIGN_URL },
-              { label: 'Proposal', url: TEMENOS_PLAN_URL },
             ].map(({ label, url }) => (
               <span key={label} data-magnetic-zone>
                 <a
