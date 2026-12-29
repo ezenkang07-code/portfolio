@@ -9,24 +9,48 @@ interface AboutMePageProps {
   onBack?: () => void
 }
 
-const EXPERIENCES = [
+const EDUCATIONS = [
   {
-    id: 'exp-1',
+    id: 'edu-0',
     date: '2026.08 - 2027.01',
     title: (
       <>
-        이젠아카데미컴퓨터학원 인천직영캠퍼스
+        [기업실무프로젝트] SEO 최적화 디지털 브랜딩
         <br />
-        &lsquo;SEO 최적화 디지털 브랜딩 UI/UX 웹서비스 구현&rsquo; 과정
+        UI/UX 웹서비스 구현 수료
       </>
     ),
   },
-  { id: 'exp-2', title: 'KFC 아르바이트', date: '2025.12 - 2026.01' },
-]
-
-const EDUCATIONS = [
   { id: 'edu-1', title: '연수여자고등학교 졸업', date: '2026.02' },
   { id: 'edu-2', title: '연성중학교 졸업', date: '2023.02' },
+]
+
+const LICENSES = [
+  { id: 'lic-1', date: '2026.10', title: 'GTQ 1급' },
+  { id: 'lic-2', date: '2026.10', title: '웹디자인기능사' },
+]
+
+const CORE_SKILLS = [
+  {
+    id: 'skill-1',
+    label: 'UI/UX Design',
+    desc: '반응형 웹·모바일 화면 설계',
+  },
+  {
+    id: 'skill-2',
+    label: 'Digital Branding',
+    desc: '브랜드 비주얼·컬러·타이포 설계',
+  },
+  {
+    id: 'skill-3',
+    label: 'Web Publishing',
+    desc: '반응형 퍼블리싱 및 서비스 배포',
+  },
+  {
+    id: 'skill-4',
+    label: 'SEO & Content',
+    desc: '검색 최적화 및 콘텐츠 기획',
+  },
 ]
 
 const ABOUT_TOOLS = [
@@ -112,38 +136,14 @@ export function AboutMePage({ onBack: _onBack }: AboutMePageProps = {}) {
         )
       }
 
-      const characterCell = sectionEl.querySelector<HTMLElement>(
-        '.about-cell--character',
-      )
-      if (characterCell) {
-        const els = characterCell.querySelectorAll<HTMLElement>(
-          '.about-section-heading, .about-body-copy',
-        )
-        gsap.fromTo(
-          els,
-          { y: 28, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.72,
-            stagger: 0.12,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: characterCell,
-              start: 'top 86%',
-              once: true,
-            },
-          },
-        )
-      }
-
       const timelineCells = sectionEl.querySelectorAll<HTMLElement>(
-        '.about-cell--experience, .about-cell--education',
+        '.about-cell--character, .about-cell--experience, .about-cell--education',
       )
       timelineCells.forEach((cell) => {
         const heading = cell.querySelector('.about-section-heading')
-        const items = cell.querySelectorAll('.about-timeline-item')
+        const items = cell.querySelectorAll(
+          '.about-timeline-item, .about-core-skills-item',
+        )
         const targets = [heading, ...Array.from(items)].filter(Boolean)
         gsap.fromTo(
           targets,
@@ -259,17 +259,17 @@ export function AboutMePage({ onBack: _onBack }: AboutMePageProps = {}) {
       <div className="about-bento">
         {/* Row 1: Editorial Top Strip */}
         <div
-          className="about-cell about-cell--top-left about-line-bottom about-line-right"
+          className="about-cell about-cell--top-left about-line-right"
           aria-hidden="true"
         />
 
         <div
-          className="about-cell about-cell--top-mid about-line-bottom about-line-right"
+          className="about-cell about-cell--top-mid about-line-right"
           aria-hidden="true"
         />
 
         <div
-          className="about-cell about-cell--top-right about-line-bottom"
+          className="about-cell about-cell--top-right"
           aria-hidden="true"
         />
 
@@ -285,28 +285,44 @@ export function AboutMePage({ onBack: _onBack }: AboutMePageProps = {}) {
 
         {/* Right Row 2 (Cols 2-3): Profile */}
         <div className="about-cell about-cell--profile">
-          <h1 className="about-profile-heading">Profile</h1>
           <p className="about-profile-copy">
-            <strong>단순한 시선</strong>을 넘어 <strong>기억</strong>으로 남기는 디자이너{' '}
-            <strong>강지윤</strong>입니다.
-          </p>
-        </div>
-
-        {/* Right Row 3 Col 2: Character */}
-        <div className="about-cell about-cell--character about-line-top about-line-bottom about-line-right">
-          <h2 className="about-section-heading">Character</h2>
-          <p className="about-body-copy">
-            열정 넘치는, 긍정적인, 도전하는, 유연한,
+            안녕하세요!
             <br />
-            성실한, 빠른 실행력, 그리고 진심
+            새로운 것을 배우고, 더 나은 방향으로 다듬어나가는 과정을 좋아하는
+            디자이너 강지윤입니다.
+          </p>
+          <p className="about-profile-copy">
+            UI/UX 디자인부터 웹 퍼블리싱과 배포까지 이어지는 흐름을 이해하며,
+            SEO와 데이터 기반 콘텐츠로 사용자의 반응까지 함께 고민합니다.
+          </p>
+          <p className="about-profile-copy">
+            변화에 유연하게 적응하고 작은 디테일까지 꼼꼼하게 살피는 태도로,
+            브랜드와 사용자 모두에게 좋은 경험을 만들어가고 싶습니다.
           </p>
         </div>
 
-        {/* Right Row 3 Col 3: Experience */}
+        {/* Right Row 3 Col 2: Core Skills */}
+        <div className="about-cell about-cell--character about-line-top about-line-bottom about-line-right">
+          <h2 className="about-section-heading">Core Skills</h2>
+          <ul className="about-core-skills-list">
+            {CORE_SKILLS.map((item) => (
+              <li key={item.id} className="about-core-skills-item">
+                <span className="about-core-skills-item__label">
+                  {item.label}
+                </span>
+                <span className="about-core-skills-item__desc">
+                  {item.desc}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Right Row 3 Col 3: Education */}
         <div className="about-cell about-cell--experience about-line-top about-line-bottom">
-          <h2 className="about-section-heading">Experience</h2>
+          <h2 className="about-section-heading">Education</h2>
           <ul className="about-timeline-list">
-            {EXPERIENCES.map((item) => (
+            {EDUCATIONS.map((item) => (
               <li key={item.id} className="about-timeline-item">
                 <span className="about-timeline-item__date">{item.date}</span>
                 <span className="about-timeline-item__title">{item.title}</span>
@@ -368,11 +384,11 @@ export function AboutMePage({ onBack: _onBack }: AboutMePageProps = {}) {
           </ul>
         </div>
 
-        {/* Bottom Row Col 3: Education */}
+        {/* Bottom Row Col 3: License */}
         <div className="about-cell about-cell--education">
-          <h2 className="about-section-heading">Education</h2>
+          <h2 className="about-section-heading">License</h2>
           <ul className="about-timeline-list">
-            {EDUCATIONS.map((item) => (
+            {LICENSES.map((item) => (
               <li key={item.id} className="about-timeline-item">
                 <span className="about-timeline-item__date">{item.date}</span>
                 <span className="about-timeline-item__title">{item.title}</span>

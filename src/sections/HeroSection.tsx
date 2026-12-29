@@ -6,7 +6,6 @@ import './HeroSection.css'
 
 const TITLE_LETTERS = 'Portfolio'.split('')
 const HOVER_COLORS = ['#FADC85', '#A2CEF0', '#BFEA98', '#F66692', '#CC87FF']
-const PARALLAX_DEPTHS = [18, 28, 22, 32, 20, 26, 24, 30, 22]
 
 interface HeroSectionProps {
   onSelectFolder: (folderId: string) => void
@@ -75,36 +74,7 @@ export function HeroSection({ onSelectFolder }: HeroSectionProps) {
       })
     }, sectionEl)
 
-    // Mouse-reactive depth parallax for folders
-    const quickMovers = Array.from(folders).map((folderEl, idx) => ({
-      depth: PARALLAX_DEPTHS[idx % PARALLAX_DEPTHS.length],
-      xTo: gsap.quickTo(folderEl, 'x', { duration: 0.7, ease: 'power3.out' }),
-      yTo: gsap.quickTo(folderEl, 'y', { duration: 0.7, ease: 'power3.out' }),
-    }))
-
-    const handleMouseMove = (event: MouseEvent) => {
-      const nx = event.clientX / window.innerWidth - 0.5
-      const ny = event.clientY / window.innerHeight - 0.5
-
-      quickMovers.forEach(({ depth, xTo, yTo }) => {
-        xTo(nx * depth)
-        yTo(ny * depth)
-      })
-    }
-
-    const handleMouseLeave = () => {
-      quickMovers.forEach(({ xTo, yTo }) => {
-        xTo(0)
-        yTo(0)
-      })
-    }
-
-    window.addEventListener('mousemove', handleMouseMove, { passive: true })
-    document.documentElement.addEventListener('mouseleave', handleMouseLeave)
-
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove)
-      document.documentElement.removeEventListener('mouseleave', handleMouseLeave)
       ctx.revert()
     }
   }, [])

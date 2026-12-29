@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
@@ -408,9 +408,10 @@ export function BlogPerformanceSection() {
             <div className="blog-performance__summary">
               <p>
                 배경화면 소개 콘텐츠 외에도{' '}
-                <strong>맛집 솔직 리뷰글, 정보성 글 등</strong>
+                <strong>맛집 솔직 리뷰글, 정보성 글,</strong>
                 <br />
-                <strong>다채로운 주제</strong>를 꾸준히 다루며,
+                <strong>반려동물 관련 글 등 다채로운 주제</strong>를 꾸준히
+                다루며,
               </p>
               <p>
                 방문자의 관심과 공감을 기반으로{' '}
