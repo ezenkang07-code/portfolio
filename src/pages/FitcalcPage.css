@@ -244,11 +244,11 @@
   width: 100%;
   max-width: var(--page-max-width);
   margin: 0 auto;
-  padding: 88px var(--page-gutter) 84px;
+  padding: 88px var(--page-gutter) 88px;
   display: grid;
   grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
   gap: clamp(32px, 4vw, 72px);
-  align-items: center;
+  align-items: start;
 }
 
 .fitcalc-service__header {
@@ -276,7 +276,7 @@
 .fitcalc-service__stack {
   position: relative;
   width: min(100%, 640px);
-  aspect-ratio: 1.45 / 1;
+  aspect-ratio: 1.38 / 1;
   margin-left: auto;
 }
 
@@ -286,7 +286,7 @@
 }
 
 .fitcalc-service__card--1 {
-  top: 2%;
+  top: 6%;
   left: 23%;
   transform: rotate(-5deg);
 }
@@ -310,6 +310,215 @@
   object-fit: contain;
   user-select: none;
   will-change: transform;
+}
+
+.fitcalc-service__analyzer {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 24px var(--page-gutter) 104px;
+  display: grid;
+  grid-template-columns: minmax(240px, 440px) minmax(0, 1fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: center;
+}
+
+.fitcalc-service__analyzer-media {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.fitcalc-service__analyzer-img {
+  display: block;
+  width: 100%;
+  max-width: clamp(240px, 34vw, 440px);
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  box-shadow: 0 20px 44px rgba(17, 17, 17, 0.14);
+  image-rendering: -webkit-optimize-contrast;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+  user-select: none;
+}
+
+.fitcalc-service__analyzer-img:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 56px rgba(17, 17, 17, 0.22);
+}
+
+.fitcalc-service__analyzer-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: clamp(14.5px, 1.15vw, 16px);
+  font-weight: 400;
+  line-height: 1.8;
+  color: #111111;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.fitcalc-coupang {
+  width: 100%;
+}
+
+.fitcalc-coupang__inner {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 96px var(--page-gutter) 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 32px;
+}
+
+.fitcalc-coupang__heading {
+  align-self: flex-start;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: rgba(17, 17, 17, 0.58);
+}
+
+.fitcalc-coupang__media {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.fitcalc-coupang__img {
+  display: block;
+  width: 100%;
+  max-width: clamp(280px, 56vw, 760px);
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  box-shadow: 0 20px 44px rgba(17, 17, 17, 0.14);
+  image-rendering: -webkit-optimize-contrast;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+  user-select: none;
+}
+
+.fitcalc-coupang__img:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 56px rgba(17, 17, 17, 0.22);
+}
+
+.fitcalc-coupang__copy {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: clamp(14.5px, 1.15vw, 16px);
+  font-weight: 400;
+  line-height: 1.8;
+  color: #111111;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.fitcalc-formula {
+  width: 100%;
+  margin-top: 120px;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.88fr) minmax(0, 1.12fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.fitcalc-formula__lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 18px;
+}
+
+.fitcalc-formula__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background-color: rgba(17, 17, 17, 0.08);
+  font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #111111;
+}
+
+.fitcalc-formula__desc {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: clamp(14.5px, 1.15vw, 16px);
+  font-weight: 400;
+  line-height: 1.8;
+  color: #111111;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.fitcalc-formula__list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.fitcalc-formula__card {
+  padding: 20px 12px;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.14);
+  text-align: left;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.fitcalc-formula__card:first-child {
+  border-top: 1px solid rgba(17, 17, 17, 0.14);
+}
+
+.fitcalc-formula__card:hover {
+  background-color: rgba(255, 255, 255, 0.45);
+  transform: translateX(6px);
+}
+
+.fitcalc-formula__num {
+  padding-top: 3px;
+  font-family: 'Neujoh', sans-serif;
+  font-stretch: 75%;
+  font-size: 15px;
+  color: rgba(17, 17, 17, 0.45);
+}
+
+.fitcalc-formula__content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fitcalc-formula__title {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #111111;
+  word-break: keep-all;
+}
+
+.fitcalc-formula__text {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: rgba(17, 17, 17, 0.78);
+  word-break: keep-all;
 }
 
 .fitcalc-detail {
@@ -407,6 +616,32 @@
     padding: 56px var(--page-gutter) 48px;
     grid-template-columns: 1fr;
     gap: 40px;
+  }
+
+  .fitcalc-service__desc {
+    margin: 0;
+  }
+
+  .fitcalc-service__analyzer {
+    margin-top: 0;
+    padding: 16px var(--page-gutter) 64px;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .fitcalc-service__analyzer-img {
+    max-width: 100%;
+  }
+
+  .fitcalc-coupang__inner {
+    padding: 64px var(--page-gutter) 32px;
+    gap: 24px;
+  }
+
+  .fitcalc-formula {
+    margin-top: 64px;
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 
   .fitcalc-service__stack {

@@ -171,6 +171,11 @@
   user-select: none;
 }
 
+.work01-hero__tool-icon[src='/icon/chat-gpt.svg'],
+.work01-hero__tool-icon[src='/icon/git-hub.svg'] {
+  filter: brightness(0) invert(1);
+}
+
 .work01-hero__bottom {
   width: 100%;
   display: grid;
@@ -899,6 +904,11 @@
   height: 28px;
   object-fit: contain;
   user-select: none;
+}
+
+.work01-hero__tool-icon[src='/icon/chat-gpt.svg'],
+.work01-hero__tool-icon[src='/icon/git-hub.svg'] {
+  filter: brightness(0) invert(1);
 }
 
 .work01-hero__bottom {

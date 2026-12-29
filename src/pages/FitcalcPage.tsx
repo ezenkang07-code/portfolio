@@ -1,10 +1,33 @@
-﻿import { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
 import './FitcalcPage.css'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const FITCALC_FORMULA_CARDS = [
+  {
+    num: '01',
+    title: '일일 총 에너지 소비량 (TDEE)',
+    desc: '기초대사량(BMR)에 활동 계수를 반영해 하루 동안 실제로 소모하는 총 에너지를 산출합니다.',
+  },
+  {
+    num: '02',
+    title: '목표별 일일 권장 칼로리',
+    desc: '감량·유지·증량 등 설정한 목표에 맞춰 하루에 섭취해야 할 최적의 칼로리 기준을 제시합니다.',
+  },
+  {
+    num: '03',
+    title: '탄·단·지(매크로) 권장 섭취량',
+    desc: '목표 칼로리를 기반으로 탄수화물·단백질·지방의 균형 잡힌 일일 권장 섭취량(g)을 계산합니다.',
+  },
+  {
+    num: '04',
+    title: '목표 체중 도달 예상 기간',
+    desc: '일일 칼로리 차이를 바탕으로 목표 체중까지 도달하는 데 걸리는 예상 기간을 안내합니다.',
+  },
+] as const
 
 interface FitcalcPageProps {
   onBack: () => void
@@ -15,6 +38,8 @@ const FITCALC_SITE_URL = 'https://ad-site-nu.vercel.app/index.html'
 const FITCALC_TOOLS = [
   { src: '/icon/antigravity.svg', alt: 'Antigravity' },
   { src: '/icon/vs-code.svg', alt: 'VS Code' },
+  { src: '/icon/chat-gpt.svg', alt: 'ChatGPT' },
+  { src: '/icon/gemini.svg', alt: 'Gemini' },
 ]
 
 const FITCALC_SERVICE_CARDS = [
@@ -333,6 +358,194 @@ export function FitcalcPage({ onBack: _onBack }: FitcalcPageProps) {
         }
       }
 
+      // 2.2. Weight Change Analyzer (Service sub-section)
+      const analyzerSection = pageEl.querySelector<HTMLElement>(
+        '.fitcalc-service__analyzer',
+      )
+      if (analyzerSection) {
+        const media = analyzerSection.querySelector(
+          '.fitcalc-service__analyzer-media',
+        )
+        const copyParas = analyzerSection.querySelectorAll(
+          '.fitcalc-service__analyzer-copy p',
+        )
+
+        if (media) {
+          gsap.fromTo(
+            media,
+            { x: -36, scale: 0.94, opacity: 0 },
+            {
+              x: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.88,
+              ease: 'power3.out',
+              clearProps: 'opacity,scale',
+              scrollTrigger: {
+                trigger: analyzerSection,
+                start: 'top 60%',
+                once: true,
+              },
+              onComplete: () => {
+                gsap.to(media, {
+                  y: -9,
+                  duration: 3.2,
+                  repeat: -1,
+                  yoyo: true,
+                  ease: 'sine.inOut',
+                })
+              },
+            },
+          )
+        }
+
+        if (copyParas.length > 0) {
+          gsap.fromTo(
+            copyParas,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.12,
+              delay: 0.14,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: analyzerSection,
+                start: 'top 60%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
+      // 2.5. Data (Coupang Partners API) Section
+      const coupangSection = pageEl.querySelector<HTMLElement>(
+        '.fitcalc-coupang',
+      )
+      if (coupangSection) {
+        const heading = coupangSection.querySelector('.fitcalc-coupang__heading')
+        const media = coupangSection.querySelector('.fitcalc-coupang__media')
+        const copyParas = coupangSection.querySelectorAll(
+          '.fitcalc-coupang__copy p',
+        )
+
+        if (heading) {
+          gsap.fromTo(
+            heading,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: coupangSection,
+                start: 'top 58%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (media) {
+          gsap.fromTo(
+            media,
+            { y: 36, scale: 0.94, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.88,
+              ease: 'power3.out',
+              clearProps: 'opacity,scale',
+              scrollTrigger: {
+                trigger: coupangSection,
+                start: 'top 60%',
+                once: true,
+              },
+              onComplete: () => {
+                gsap.to(media, {
+                  y: -9,
+                  duration: 3.2,
+                  repeat: -1,
+                  yoyo: true,
+                  ease: 'sine.inOut',
+                })
+              },
+            },
+          )
+        }
+
+        if (copyParas.length > 0) {
+          gsap.fromTo(
+            copyParas,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.12,
+              delay: 0.14,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: coupangSection,
+                start: 'top 60%',
+                once: true,
+              },
+            },
+          )
+        }
+        const formulaLead = coupangSection.querySelector('.fitcalc-formula__lead')
+        const formulaCards = coupangSection.querySelectorAll(
+          '.fitcalc-formula__card',
+        )
+
+        if (formulaLead) {
+          gsap.fromTo(
+            formulaLead,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.fitcalc-formula',
+                start: 'top 60%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (formulaCards.length > 0) {
+          gsap.fromTo(
+            formulaCards,
+            { x: 28, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              duration: 0.72,
+              stagger: 0.1,
+              delay: 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.fitcalc-formula__list',
+                start: 'top 60%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
       // 3. Detail Mockup & Bottom Actions
       const detailSection = pageEl.querySelector<HTMLElement>('.fitcalc-detail')
       if (detailSection) {
@@ -610,6 +823,90 @@ export function FitcalcPage({ onBack: _onBack }: FitcalcPageProps) {
                 />
               </div>
             ))}
+          </div>
+        </div>
+
+        <div className="fitcalc-service__analyzer">
+          <div className="fitcalc-service__analyzer-media">
+            <img
+              src="/images/fitcalc-carculator-img.jpg"
+              alt="FITCALC 체중변화 분석기 화면"
+              className="fitcalc-service__analyzer-img"
+              draggable={false}
+            />
+          </div>
+
+          <div className="fitcalc-service__analyzer-copy">
+            <p>
+              <strong>체중변화 분석기</strong>는 단발성 수치 계산에 그치는 다른
+              계산기들과 달리,
+              <br />
+              사용자의{' '}
+              <strong>체중 변화를 꾸준히 분석하고 기록·관리할 수 있는 기능</strong>
+              에 초점을 맞췄습니다.
+            </p>
+            <p>
+              날짜별 체중 흐름을 한눈에 파악하며 목표 대비 변화 추이를
+              지속적으로 추적할 수 있어,
+              <br />
+              체계적인 건강 관리와 동기 부여에 실질적인 도움을 줍니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="fitcalc-coupang"
+        aria-label="FITCALC Coupang Partners API"
+        data-header-theme="mint"
+      >
+        <div className="fitcalc-coupang__inner">
+          <h2 className="fitcalc-coupang__heading">Data</h2>
+
+          <div className="fitcalc-coupang__media">
+            <img
+              src="/images/fitcalc-coupang.jpg"
+              alt="FITCALC 쿠팡 파트너스 API 연동 상품 화면"
+              className="fitcalc-coupang__img"
+              draggable={false}
+            />
+          </div>
+
+          <div className="fitcalc-coupang__copy">
+            <p>
+              <strong>쿠팡 파트너스 API를 생성·연동</strong>하여 추천 상품
+              정보를 실시간으로 불러오고,
+              <br />
+              연동된 쿠팡 상품을 구매하면{' '}
+              <strong>일정 비율의 리워드를 적립받는 수익 구조</strong>를
+              구축했습니다.
+            </p>
+          </div>
+
+          <div className="fitcalc-formula">
+            <div className="fitcalc-formula__lead">
+              <span className="fitcalc-formula__badge">
+                Mifflin-St Jeor Formula
+              </span>
+              <p className="fitcalc-formula__desc">
+                기초대사량 산출에 널리 활용되는{' '}
+                <strong>Mifflin-St Jeor 공식</strong>을 기반으로 신체 조건과
+                활동량을 반영해 일상적인 건강 관리에 필요한 4가지 핵심 지표를
+                계산할 수 있도록 구성했습니다.
+              </p>
+            </div>
+
+            <div className="fitcalc-formula__list">
+              {FITCALC_FORMULA_CARDS.map((item) => (
+                <article key={item.num} className="fitcalc-formula__card">
+                  <span className="fitcalc-formula__num">{item.num}</span>
+                  <div className="fitcalc-formula__content">
+                    <h3 className="fitcalc-formula__title">{item.title}</h3>
+                    <p className="fitcalc-formula__text">{item.desc}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>

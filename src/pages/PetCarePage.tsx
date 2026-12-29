@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useMagneticButtons } from '../hooks/useMagneticButtons'
@@ -15,6 +15,8 @@ const PETCARE_SITE_URL = 'https://vibe-web-front-gamma.vercel.app/'
 const PETCARE_TOOLS = [
   { src: '/icon/antigravity.svg', alt: 'Antigravity' },
   { src: '/icon/vs-code.svg', alt: 'VS Code' },
+  { src: '/icon/chat-gpt.svg', alt: 'ChatGPT' },
+  { src: '/icon/gemini.svg', alt: 'Gemini' },
 ]
 
 // Paths extracted from /public/icon/petcare-kv.svg
@@ -361,10 +363,30 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
         '.petcare-coupang',
       )
       if (coupangSection) {
+        const heading = coupangSection.querySelector('.petcare-coupang__heading')
         const media = coupangSection.querySelector('.petcare-coupang__media')
         const copyParas = coupangSection.querySelectorAll(
           '.petcare-coupang__copy p',
         )
+
+        if (heading) {
+          gsap.fromTo(
+            heading,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: coupangSection,
+                start: 'top 58%',
+                once: true,
+              },
+            },
+          )
+        }
 
         if (media) {
           gsap.fromTo(
@@ -504,6 +526,68 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
               },
             },
           )
+        }
+      }
+
+      // 3.5. Vibe Coding Prompts Section
+      const vibeSection = pageEl.querySelector<HTMLElement>('.petcare-vibe')
+      if (vibeSection) {
+        const copyParas = vibeSection.querySelectorAll('.petcare-vibe__copy p')
+        const cards = vibeSection.querySelectorAll('.petcare-vibe__card')
+
+        if (copyParas.length > 0) {
+          gsap.fromTo(
+            copyParas,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.12,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: vibeSection,
+                start: 'top 60%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (cards.length > 0) {
+          cards.forEach((card, index) => {
+            const floatEl = card.querySelector('.petcare-vibe__float')
+            gsap.fromTo(
+              card,
+              { y: 34, scale: 0.94, opacity: 0 },
+              {
+                y: 0,
+                scale: 1,
+                opacity: 1,
+                duration: 0.85,
+                delay: 0.1 + index * 0.12,
+                ease: 'power3.out',
+                clearProps: 'y,scale,opacity',
+                scrollTrigger: {
+                  trigger: vibeSection,
+                  start: 'top 60%',
+                  once: true,
+                },
+              },
+            )
+
+            if (floatEl) {
+              gsap.to(floatEl, {
+                y: index % 2 === 0 ? -11 : 11,
+                duration: 2.6 + index * 0.35,
+                delay: index * 0.25,
+                repeat: -1,
+                yoyo: true,
+                ease: 'sine.inOut',
+              })
+            }
+          })
         }
       }
 
@@ -878,6 +962,8 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
         data-header-theme="charcoal"
       >
         <div className="petcare-coupang__inner">
+          <h2 className="petcare-coupang__heading">Data</h2>
+
           <div className="petcare-coupang__media">
             <img
               src="/images/petcare-coupang.jpg"
@@ -939,6 +1025,107 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
                   className="petcare-filter__img petcare-tour__openapi-img"
                   draggable={false}
                 />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="petcare-vibe"
+        aria-label="PetCare+ Vibe Coding Prompts"
+        data-header-theme="charcoal"
+      >
+        <div className="petcare-vibe__inner">
+          <div className="petcare-vibe__stage">
+            <div className="petcare-vibe__left">
+              <div className="petcare-vibe__card petcare-vibe__card--1">
+                <div className="petcare-vibe__float">
+                  <div className="petcare-vibe__prompt">
+                    <div className="petcare-vibe__prompt-body">
+                      <p>
+                        방문자 수, 구글 애널리틱스, 네이버 애널리틱스 같은 기능이
+                        필요합니다.
+                        <br />
+                        PC /mobail, 기종, 아이피, 중복아이피면 횟수는 1개로
+                        취급, 어떤 경로를 통해서 접속했는지가 필요합니다.
+                        <br />
+                        관리자 페이지에 해당 기능을 추가해주세요.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="petcare-vibe__copy">
+              <p>
+                기획부터 기능 구현까지{' '}
+                <strong>바이브 코딩(Vibe Coding)</strong>을 활용하여,
+                <br />
+                필요한 기능과 동작 방식을 직접 프롬프트로 구체화하며 사이트를
+                완성했습니다.
+              </p>
+              <p>
+                방문자 통계·트래킹, 쿠팡 파트너스 상품 연동, SEO 메타 태그 관리
+                등
+                <br />
+                실제 서비스 운영에 필요한 기능들을 단계별 프롬프트로 설계하고
+                테스트하며 구현했습니다.
+              </p>
+            </div>
+
+            <div className="petcare-vibe__right">
+              <div className="petcare-vibe__card petcare-vibe__card--2">
+                <div className="petcare-vibe__float">
+                  <div className="petcare-vibe__prompt">
+                    <div className="petcare-vibe__prompt-body">
+                      <p>
+                        1. head 영역 관리
+                        <br />- 메타 태그(구글, 네이버, 사이트 등록 한 규칙)등이
+                        있어요.
+                      </p>
+                      <p>
+                        2. body 영역 관리
+                        <br />- 코드 수정, 구글 네이버 서치콘솔 등록
+                      </p>
+                      <p>
+                        위의 기능을 추가하고 작동이 되고있는지 직접 테스트까지
+                        하고 기능을 만들어줬으면 좋겠어.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="petcare-vibe__card petcare-vibe__card--3">
+                <div className="petcare-vibe__float">
+                  <div className="petcare-vibe__prompt">
+                    <div className="petcare-vibe__prompt-body">
+                      <p className="petcare-vibe__code">
+                        &lt;iframe
+                        <br />
+                        src=&quot;
+                        <span className="petcare-vibe__code-url">
+                          https://coupa.ng/example123
+                        </span>
+                        &quot; width=&quot;120&quot;
+                        <br />
+                        height=&quot;240&quot; frameborder=&quot;0&quot;
+                        <br />
+                        scrolling=&quot;no&quot;
+                        <br />
+                        referrerpolicy=&quot;unsafe-url&quot;&gt;
+                        <br />
+                        &lt;/iframe&gt;
+                      </p>
+                      <p>
+                        현재 이렇게 쿠팡에서 상품 정보를 받아오고 있어. 상품을
+                        추가할 때에는 해당 방식으로 변경을 해줬으면 좋겠어.
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

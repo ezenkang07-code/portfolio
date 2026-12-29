@@ -148,6 +148,7 @@
   user-select: none;
 }
 
+.work02-hero__tool-icon[src='/icon/chat-gpt.svg'],
 .work02-hero__tool-icon[src='/icon/git-hub.svg'] {
   filter: brightness(0) invert(1);
 }

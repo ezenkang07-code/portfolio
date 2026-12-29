@@ -39,6 +39,14 @@ const ABOUT_TOOLS = [
   { src: '/icon/gemini.svg', alt: 'Gemini', scale: 1 },
   { src: '/icon/notion.svg', alt: 'Notion', scale: 1 },
   { src: '/icon/blog.svg', alt: 'Naver Blog', scale: 1 },
+  { src: '/icon/html.svg', alt: 'HTML', scale: 1 },
+  { src: '/icon/css.svg', alt: 'CSS', scale: 1 },
+  { src: '/icon/jquery.svg', alt: 'jQuery', scale: 1 },
+  { src: '/icon/javascript.svg', alt: 'JavaScript', scale: 1 },
+  { src: '/icon/claude.svg', alt: 'Claude', scale: 1 },
+  { src: '/icon/canva.svg', alt: 'Canva', scale: 1 },
+  { src: '/icon/powerpoint.svg', alt: 'PowerPoint', scale: 1 },
+  { src: '/icon/muse.svg', alt: 'Muse', scale: 1 },
 ]
 
 export function AboutMePage({ onBack: _onBack }: AboutMePageProps = {}) {
