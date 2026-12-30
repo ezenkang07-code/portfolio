@@ -9,6 +9,12 @@ gsap.registerPlugin(ScrollTrigger)
 // 네이버 블로그 바로가기 링크를 아래에 입력해 주세요.
 const BLOG_URL = 'https://blog.naver.com/eomandahn77'
 
+const FEATURED_TAGS = [
+  { label: '#먼작귀', className: 'blog-featured__tag--1' },
+  { label: '#아이패드배경화면', className: 'blog-featured__tag--2' },
+  { label: '#노트북배경화면', className: 'blog-featured__tag--3' },
+] as const
+
 export function BlogPerformanceSection() {
   const sectionRef = useRef<HTMLElement>(null)
   const actionsRef = useRef<HTMLDivElement>(null)
@@ -190,6 +196,43 @@ export function BlogPerformanceSection() {
         const featuredMedia = featured.querySelector<HTMLElement>(
           '.blog-featured__media',
         )
+        const featuredTags = sectionEl.querySelectorAll<HTMLElement>(
+          '.blog-featured__tag',
+        )
+
+        if (featuredTags.length > 0) {
+          gsap.fromTo(
+            featuredTags,
+            { scale: 0.72, opacity: 0 },
+            {
+              scale: 1,
+              opacity: 1,
+              duration: 0.65,
+              stagger: 0.08,
+              delay: 0.1,
+              ease: 'back.out(1.7)',
+              clearProps: 'scale,opacity',
+              scrollTrigger: {
+                trigger: featured,
+                start: 'top 58%',
+                once: true,
+              },
+            },
+          )
+
+          featuredTags.forEach((tag, idx) => {
+            if (window.innerWidth > 1120) {
+              gsap.to(tag, {
+                y: idx % 2 === 0 ? -8 : 8,
+                duration: 2.6 + (idx % 3) * 0.4,
+                delay: 0.25 + idx * 0.15,
+                repeat: -1,
+                yoyo: true,
+                ease: 'sine.inOut',
+              })
+            }
+          })
+        }
 
         if (featuredInsight) {
           gsap.fromTo(
@@ -462,60 +505,73 @@ export function BlogPerformanceSection() {
           </div>
         </div>
 
-        <div className="blog-featured">
-          <div className="blog-featured__left">
-            <div className="blog-featured__top-card">
-              <div className="blog-performance__card">
-                <img
-                  src="/images/blog02.jpg"
-                  alt="단일 게시물 누적 조회수 6,237, 누적 공감수 15 현황"
-                  className="blog-performance__img"
-                  draggable={false}
-                />
+        <div className="blog-featured-wrap">
+          <div className="blog-featured">
+            <div className="blog-featured__left">
+              <div className="blog-featured__top-card">
+                <div className="blog-performance__card">
+                  <img
+                    src="/images/blog02.jpg"
+                    alt="단일 게시물 누적 조회수 6,237, 누적 공감수 15 현황"
+                    className="blog-performance__img"
+                    draggable={false}
+                  />
+                </div>
+                <p className="blog-performance__note">
+                  &lsquo;먼작귀 아이패드 노트북 고화질 배경화면&rsquo; 블로그
+                  글의 누적 성과입니다.
+                </p>
               </div>
-              <p className="blog-performance__note">
-                &lsquo;먼작귀 아이패드 노트북 고화질 배경화면&rsquo; 블로그 글의
-                누적 성과입니다.
-              </p>
+
+              <div className="blog-featured__insight">
+                <div className="blog-performance__summary">
+                  <p>
+                    2030 타깃의 관심이 높던 <strong>치이카와(먼작귀)</strong>{' '}
+                    트렌드와 배경화면 수요에 맞춰
+                    <br />
+                    주제를 선정했습니다.
+                  </p>
+                  <p>
+                    검색량이 높은{' '}
+                    <strong>
+                      &lsquo;먼작귀&rsquo;, &lsquo;아이패드 배경화면&rsquo;,
+                      &lsquo;노트북 배경화면&rsquo;
+                    </strong>{' '}
+                    키워드로 제목을 짓고,
+                    <br />
+                    <strong>모바일 유입이 많은 점</strong>을 고려해{' '}
+                    <strong>가독성 좋은 줄바꿈과 여백</strong>으로 본문을
+                    구성했습니다.
+                  </p>
+                  <p>
+                    그 결과 <strong>누적 조회수 약 6,300회</strong>를 달성했고,
+                    유입 데이터를 바탕으로 다음 글에서도 키워드
+                    <br />
+                    배치와 모바일 가독성을 최우선으로 작성하게 되었습니다.
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <div className="blog-featured__insight">
-              <div className="blog-performance__summary">
-                <p>
-                  2030 타깃의 관심이 높던 <strong>치이카와(먼작귀)</strong>{' '}
-                  트렌드와 배경화면 수요에 맞춰
-                  <br />
-                  주제를 선정했습니다.
-                </p>
-                <p>
-                  검색량이 높은{' '}
-                  <strong>
-                    &lsquo;먼작귀&rsquo;, &lsquo;아이패드 배경화면&rsquo;,
-                    &lsquo;노트북 배경화면&rsquo;
-                  </strong>{' '}
-                  키워드로 제목을 짓고,
-                  <br />
-                  <strong>모바일 유입이 많은 점</strong>을 고려해{' '}
-                  <strong>가독성 좋은 줄바꿈과 여백</strong>으로 본문을
-                  구성했습니다.
-                </p>
-                <p>
-                  그 결과 <strong>누적 조회수 약 6,300회</strong>를 달성했고,
-                  유입 데이터를 바탕으로 다음 글에서도 키워드
-                  <br />
-                  배치와 모바일 가독성을 최우선으로 작성하게 되었습니다.
-                </p>
-              </div>
+            <div className="blog-featured__media">
+              <img
+                src="/images/blog-body-ios.png"
+                alt="모바일 사용자를 고려해 가독성 좋은 줄바꿈으로 작성한 네이버 블로그 본문 화면"
+                className="blog-featured__iphone"
+                draggable={false}
+              />
             </div>
           </div>
 
-          <div className="blog-featured__media">
-            <img
-              src="/images/blog-body-ios.png"
-              alt="모바일 사용자를 고려해 가독성 좋은 줄바꿈으로 작성한 네이버 블로그 본문 화면"
-              className="blog-featured__iphone"
-              draggable={false}
-            />
+          <div className="blog-featured__tags" aria-label="대표 블로그 글 해시태그">
+            {FEATURED_TAGS.map((tag) => (
+              <span
+                key={tag.label}
+                className={`blog-featured__tag ${tag.className}`}
+              >
+                {tag.label}
+              </span>
+            ))}
           </div>
         </div>
 
