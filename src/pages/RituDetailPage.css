@@ -70,7 +70,8 @@
 
 .ritu-detail-viewer__img {
   display: block;
-  width: 100%;
+  width: calc(100% + 4px);
+  max-width: none;
   height: auto;
   user-select: none;
 }

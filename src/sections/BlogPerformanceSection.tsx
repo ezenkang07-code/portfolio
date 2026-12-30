@@ -111,9 +111,6 @@ export function BlogPerformanceSection() {
         const leftCol = performance.querySelector<HTMLElement>(
           '.blog-performance__col--left',
         )
-        const arrowEl = performance.querySelector<HTMLElement>(
-          '.blog-performance__arrow',
-        )
         const blocks = performance.querySelectorAll<HTMLElement>(
           '.blog-performance__block',
         )
@@ -131,27 +128,6 @@ export function BlogPerformanceSection() {
               opacity: 1,
               duration: 0.8,
               ease: 'power3.out',
-              clearProps: 'transform,opacity',
-              scrollTrigger: {
-                trigger: performance,
-                start: 'top 58%',
-                once: true,
-              },
-            },
-          )
-        }
-
-        if (arrowEl) {
-          gsap.fromTo(
-            arrowEl,
-            { x: -16, scale: 0.7, opacity: 0 },
-            {
-              x: 0,
-              scale: 1,
-              opacity: 1,
-              duration: 0.6,
-              delay: 0.18,
-              ease: 'back.out(1.8)',
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: performance,
@@ -198,6 +174,109 @@ export function BlogPerformanceSection() {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: performance,
+                start: 'top 58%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
+      const featured = sectionEl.querySelector<HTMLElement>('.blog-featured')
+      if (featured) {
+        const featuredInsight = featured.querySelector<HTMLElement>(
+          '.blog-featured__insight',
+        )
+        const featuredMedia = featured.querySelector<HTMLElement>(
+          '.blog-featured__media',
+        )
+
+        if (featuredInsight) {
+          gsap.fromTo(
+            featuredInsight,
+            { x: -28, y: 20, opacity: 0 },
+            {
+              x: 0,
+              y: 0,
+              opacity: 1,
+              duration: 0.82,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: featured,
+                start: 'top 58%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (featuredMedia) {
+          gsap.fromTo(
+            featuredMedia,
+            { x: 28, y: 20, opacity: 0 },
+            {
+              x: 0,
+              y: 0,
+              opacity: 1,
+              duration: 0.82,
+              delay: 0.14,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: featured,
+                start: 'top 58%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
+
+      const adpost = sectionEl.querySelector<HTMLElement>('.blog-adpost')
+      if (adpost) {
+        const adpostCards = adpost.querySelectorAll<HTMLElement>(
+          '.blog-adpost__card',
+        )
+        const adpostInsight = adpost.querySelector<HTMLElement>(
+          '.blog-adpost__insight',
+        )
+
+        if (adpostCards.length > 0) {
+          gsap.fromTo(
+            adpostCards,
+            { y: 34, scale: 0.95, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.8,
+              stagger: 0.16,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: adpost,
+                start: 'top 58%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (adpostInsight) {
+          gsap.fromTo(
+            adpostInsight,
+            { x: 28, y: 20, opacity: 0 },
+            {
+              x: 0,
+              y: 0,
+              opacity: 1,
+              duration: 0.82,
+              delay: 0.16,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: adpost,
                 start: 'top 58%',
                 once: true,
               },
@@ -311,25 +390,18 @@ export function BlogPerformanceSection() {
 
         <div className="blog-performance">
           <div className="blog-performance__col blog-performance__col--left">
-            <p className="blog-performance__caption">*네이버 블로그 홈 현황</p>
-            <img
-              src="/images/blog-iphone.png"
-              alt="네이버 블로그 오늘 방문자 149, 전체 방문자 33,940 기록"
-              className="blog-performance__iphone"
-              draggable={false}
-            />
-          </div>
-
-          <div className="blog-performance__arrow" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M4 12h15m0 0-5-5m5 5-5 5"
-                stroke="#111111"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <div className="blog-performance__block">
+              <p className="blog-performance__caption">*일별 방문자 추이 현황</p>
+              <div className="blog-performance__card">
+                <img
+                  src="/images/blog-day.jpg"
+                  alt="네이버 블로그 일별 방문자 추이 현황"
+                  className="blog-performance__img"
+                  draggable={false}
+                />
+              </div>
+              <p className="blog-performance__note">2026.11.06 - 2026.11.20</p>
+            </div>
           </div>
 
           <div className="blog-performance__col blog-performance__col--center">
@@ -349,8 +421,50 @@ export function BlogPerformanceSection() {
 
             <div className="blog-performance__block">
               <p className="blog-performance__caption">
-                *단일 게시물 누적 조회수 및 반응 현황
+                *블로그 유입 경로 분석
               </p>
+              <div className="blog-performance__card">
+                <img
+                  src="/images/blog-location.jpg"
+                  alt="네이버 블로그 사용자 유입 경로 분석 지표"
+                  className="blog-performance__img"
+                  draggable={false}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="blog-performance__col blog-performance__col--insight">
+            <div className="blog-performance__bracket">
+              <div className="blog-performance__summary">
+                <p>
+                  트렌드 키워드와 2030 타깃의 관심사를 반영한 콘텐츠를 제작해
+                  네이버 블로그를
+                  <br />
+                  직접 운영·분석하였습니다.
+                </p>
+                <p>
+                  약 4달간 운영해 온 블로그에서{' '}
+                  <strong>전체 방문 수 약 34,000회</strong>(일 평균{' '}
+                  <strong>약 250명</strong> 방문)를
+                  <br />
+                  기록하였으며, 성별·연령별 분포와{' '}
+                  <strong>실제 유입 경로 데이터</strong>를 함께 살펴보았습니다.
+                </p>
+                <p>
+                  2040 여성 타깃의 높은 반응 비중과 검색·외부 유입 흐름을
+                  파악하며 실전 콘텐츠
+                  <br />
+                  마케팅의 감각을 익혔습니다.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="blog-featured">
+          <div className="blog-featured__left">
+            <div className="blog-featured__top-card">
               <div className="blog-performance__card">
                 <img
                   src="/images/blog02.jpg"
@@ -364,26 +478,93 @@ export function BlogPerformanceSection() {
                 누적 성과입니다.
               </p>
             </div>
-          </div>
 
-          <div className="blog-performance__col blog-performance__col--insight">
-            <div className="blog-performance__bracket">
+            <div className="blog-featured__insight">
               <div className="blog-performance__summary">
                 <p>
-                  트렌드 키워드와 2030 타깃의 관심사를 반영한 콘텐츠를 제작해
-                  네이버 블로그를 직접 운영·분석하였습니다.
+                  2030 타깃의 관심이 높던 <strong>치이카와(먼작귀)</strong>{' '}
+                  트렌드와 배경화면 수요에 맞춰
+                  <br />
+                  주제를 선정했습니다.
                 </p>
                 <p>
-                  <strong>전체 방문 수 33,940회</strong>(일 평균{' '}
-                  <strong>200명 이상</strong> 방문)를 기록하였으며, 단일
-                  포스팅으로만 누적 <strong>조회수 6,237회</strong>를
-                  달성하였습니다.
+                  검색량이 높은{' '}
+                  <strong>
+                    &lsquo;먼작귀&rsquo;, &lsquo;아이패드 배경화면&rsquo;,
+                    &lsquo;노트북 배경화면&rsquo;
+                  </strong>{' '}
+                  키워드로 제목을 짓고,
+                  <br />
+                  <strong>모바일 유입이 많은 점</strong>을 고려해{' '}
+                  <strong>가독성 좋은 줄바꿈과 여백</strong>으로 본문을
+                  구성했습니다.
                 </p>
                 <p>
-                  유입 통계를 통해 2040 여성 타깃의 높은 반응 비중을 확인하며
-                  실전 콘텐츠 마케팅의 흐름을 익혔습니다.
+                  그 결과 <strong>누적 조회수 약 6,300회</strong>를 달성했고,
+                  유입 데이터를 바탕으로 다음 글에서도 키워드
+                  <br />
+                  배치와 모바일 가독성을 최우선으로 작성하게 되었습니다.
                 </p>
               </div>
+            </div>
+          </div>
+
+          <div className="blog-featured__media">
+            <img
+              src="/images/blog-body-ios.png"
+              alt="모바일 사용자를 고려해 가독성 좋은 줄바꿈으로 작성한 네이버 블로그 본문 화면"
+              className="blog-featured__iphone"
+              draggable={false}
+            />
+          </div>
+        </div>
+
+        <div className="blog-adpost">
+          <div className="blog-adpost__media">
+            <div className="blog-performance__card blog-adpost__card blog-adpost__card--1">
+              <img
+                src="/images/blog-adpost01.jpg"
+                alt="네이버 블로그 본문 상단 애드포스트 광고 노출 화면"
+                className="blog-performance__img"
+                draggable={false}
+              />
+            </div>
+
+            <div className="blog-performance__card blog-adpost__card blog-adpost__card--2">
+              <img
+                src="/images/blog-adpost02.jpg"
+                alt="네이버 블로그 본문 중간 애드포스트 광고 노출 화면"
+                className="blog-performance__img"
+                draggable={false}
+              />
+            </div>
+          </div>
+
+          <div className="blog-adpost__right">
+            <div className="blog-adpost__insight">
+              <div className="blog-performance__summary">
+                <p>
+                  꾸준한 포스팅과 방문자 유입을 바탕으로{' '}
+                  <strong>네이버 애드포스트(AdPost)를 신청·승인</strong>받아
+                  블로그 수익화 구조를 구축했습니다.
+                </p>
+                <p>
+                  블로그 글 사이사이에 자연스럽게 광고가 노출되도록 배치하여,
+                  <br />
+                  콘텐츠 조회와 클릭이{' '}
+                  <strong>실질적인 광고 수익으로 이어지는 경험</strong>을
+                  쌓았습니다.
+                </p>
+              </div>
+            </div>
+
+            <div className="blog-performance__card blog-adpost__card blog-adpost__money-card">
+              <img
+                src="/images/blog-adpost-money.jpg"
+                alt="네이버 애드포스트 광고 수익 정산 현황"
+                className="blog-performance__img"
+                draggable={false}
+              />
             </div>
           </div>
         </div>

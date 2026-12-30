@@ -22,13 +22,14 @@ const EDUCATIONS = [
     ),
   },
   { id: 'edu-1', title: '연수여자고등학교 졸업', date: '2026.02' },
-  { id: 'edu-2', title: '연성중학교 졸업', date: '2023.02' },
 ]
 
 const LICENSES = [
   { id: 'lic-1', date: '2026.10', title: 'GTQ 1급' },
   { id: 'lic-2', date: '2026.10', title: '웹디자인기능사' },
 ]
+
+const RESUME_PDF_URL = '/resume.pdf'
 
 const CORE_SKILLS = [
   {
@@ -331,34 +332,44 @@ export function AboutMePage({ onBack: _onBack }: AboutMePageProps = {}) {
           </ul>
         </div>
 
-        {/* Bottom Row Col 1: Name, Birth, Contact */}
+        {/* Bottom Row Col 1: Name, Birth, Contact & Resume PDF */}
         <div className="about-cell about-cell--identity about-line-right">
-          <div className="about-identity-header">
-            <span className="about-identity-name">강지윤</span>
-            <span className="about-identity-birth">2007. 03. 20</span>
+          <div className="about-identity-info">
+            <div className="about-identity-header">
+              <span className="about-identity-name">강지윤</span>
+              <span className="about-identity-birth">2007. 03. 20</span>
+            </div>
+
+            <dl className="about-contact">
+              <div className="about-contact__row">
+                <dt className="about-contact__label">Phone.</dt>
+                <dd className="about-contact__value">
+                  <a href="tel:01056186545" className="about-contact__link">
+                    010 5618 6545
+                  </a>
+                </dd>
+              </div>
+              <div className="about-contact__row">
+                <dt className="about-contact__label">Email.</dt>
+                <dd className="about-contact__value">
+                  <a
+                    href="mailto:kangjy0320@naver.com"
+                    className="about-contact__link"
+                  >
+                    kangjy0320@naver.com
+                  </a>
+                </dd>
+              </div>
+            </dl>
           </div>
 
-          <dl className="about-contact">
-            <div className="about-contact__row">
-              <dt className="about-contact__label">Phone.</dt>
-              <dd className="about-contact__value">
-                <a href="tel:01056186545" className="about-contact__link">
-                  010 5618 6545
-                </a>
-              </dd>
-            </div>
-            <div className="about-contact__row">
-              <dt className="about-contact__label">Email.</dt>
-              <dd className="about-contact__value">
-                <a
-                  href="mailto:kangjy0320@naver.com"
-                  className="about-contact__link"
-                >
-                  kangjy0320@naver.com
-                </a>
-              </dd>
-            </div>
-          </dl>
+          <a
+            href={RESUME_PDF_URL}
+            download="강지윤_이력서.pdf"
+            className="about-resume-btn"
+          >
+            이력서 PDF
+          </a>
         </div>
 
         {/* Bottom Row Col 2: Tools */}
