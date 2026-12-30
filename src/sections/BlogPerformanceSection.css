@@ -355,11 +355,13 @@
 }
 
 .blog-adpost__right {
+  align-self: start;
+  margin-top: clamp(140px, 14vw, 220px);
   display: flex;
   flex-direction: column;
   gap: 28px;
   width: 100%;
-  max-width: 520px;
+  max-width: 560px;
   justify-self: end;
 }
 
@@ -368,7 +370,7 @@
 }
 
 .blog-adpost__money-card {
-  max-width: clamp(300px, 34vw, 480px);
+  max-width: clamp(320px, 38vw, 560px);
 }
 
 .blog-engagement {
@@ -568,11 +570,13 @@
 }
 
 .blog-adpost__right {
+  align-self: start;
+  margin-top: clamp(140px, 14vw, 220px);
   display: flex;
   flex-direction: column;
   gap: 28px;
   width: 100%;
-  max-width: 520px;
+  max-width: 560px;
   justify-self: end;
 }
 
@@ -581,7 +585,7 @@
 }
 
 .blog-adpost__money-card {
-  max-width: clamp(300px, 34vw, 480px);
+  max-width: clamp(320px, 38vw, 560px);
 }
 
 .blog-engagement {
@@ -722,6 +726,7 @@
 
   .blog-adpost__right,
   .blog-adpost__insight {
+    margin-top: 0;
     max-width: 100%;
     align-items: center;
     text-align: center;

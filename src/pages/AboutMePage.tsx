@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { AiWorkflowSection } from '../sections/AiWorkflowSection'
 import './AboutMePage.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -55,23 +56,32 @@ const CORE_SKILLS = [
 ]
 
 const ABOUT_TOOLS = [
+  // Design
   { src: '/icon/photoshop.svg', alt: 'Photoshop', scale: 1 },
-  { src: '/icon/figma.svg', alt: 'Figma', scale: 1.04 },
-  { src: '/icon/vs-code.svg', alt: 'VS Code', scale: 0.98 },
-  { src: '/icon/antigravity.svg', alt: 'Antigravity', scale: 1.12 },
-  { src: '/icon/git-hub.svg', alt: 'GitHub', scale: 1 },
-  { src: '/icon/chat-gpt.svg', alt: 'ChatGPT', scale: 1 },
-  { src: '/icon/gemini.svg', alt: 'Gemini', scale: 1 },
-  { src: '/icon/notion.svg', alt: 'Notion', scale: 1 },
-  { src: '/icon/blog.svg', alt: 'Naver Blog', scale: 1 },
+  { src: '/icon/figma.svg', alt: 'Figma', scale: 1 },
+  { src: '/icon/canva.svg', alt: 'Canva', scale: 1 },
+  // Frontend & Dev
   { src: '/icon/html.svg', alt: 'HTML', scale: 1 },
   { src: '/icon/css.svg', alt: 'CSS', scale: 1 },
-  { src: '/icon/jquery.svg', alt: 'jQuery', scale: 1 },
   { src: '/icon/javascript.svg', alt: 'JavaScript', scale: 1 },
+  { src: '/icon/jquery.svg', alt: 'jQuery', scale: 1 },
+  { src: '/icon/react.svg', alt: 'React', scale: 1 },
+  { src: '/icon/vs-code.svg', alt: 'VS Code', scale: 1 },
+  { src: '/icon/git-hub.svg', alt: 'GitHub', scale: 1 },
+  { src: '/icon/vercel.svg', alt: 'Vercel', scale: 1 },
+  // AI
+  { src: '/icon/antigravity.svg', alt: 'Antigravity', scale: 1.12 },
+  { src: '/icon/chat-gpt.svg', alt: 'ChatGPT', scale: 1 },
+  { src: '/icon/gemini.svg', alt: 'Gemini', scale: 1 },
   { src: '/icon/claude.svg', alt: 'Claude', scale: 1 },
-  { src: '/icon/canva.svg', alt: 'Canva', scale: 1 },
-  { src: '/icon/powerpoint.svg', alt: 'PowerPoint', scale: 1 },
   { src: '/icon/muse.svg', alt: 'Muse', scale: 1 },
+  // Docs, Collaboration & Content
+  { src: '/icon/notion.svg', alt: 'Notion', scale: 1 },
+  { src: '/icon/slack.svg', alt: 'Slack', scale: 1 },
+  { src: '/icon/flow.svg', alt: 'Flow', scale: 1 },
+  { src: '/icon/powerpoint.svg', alt: 'PowerPoint', scale: 1 },
+  { src: '/icon/doks.svg', alt: 'Doks', scale: 1 },
+  { src: '/icon/blog.svg', alt: 'Naver Blog', scale: 1 },
 ]
 
 export function AboutMePage({ onBack: _onBack }: AboutMePageProps = {}) {
@@ -248,13 +258,14 @@ export function AboutMePage({ onBack: _onBack }: AboutMePageProps = {}) {
   }, [])
 
   return (
-    <section
-      ref={sectionRef}
-      id="about-me"
-      className="about-page"
-      aria-label="About Me"
-      data-header-theme="light"
-    >
+    <>
+      <section
+        ref={sectionRef}
+        id="about-me"
+        className="about-page"
+        aria-label="About Me"
+        data-header-theme="light"
+      >
       <div className="about-page__topbar" aria-hidden="true" />
 
       <div className="about-bento">
@@ -409,5 +420,8 @@ export function AboutMePage({ onBack: _onBack }: AboutMePageProps = {}) {
         </div>
       </div>
     </section>
+
+      <AiWorkflowSection />
+    </>
   )
 }

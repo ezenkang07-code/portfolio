@@ -25,143 +25,144 @@ type GlassTheme =
   | 'olive'
 
 const ABOUT_FOLDER_ID = 'folder-9'
-const WORK_MENU_ORDER = [
+const PROJECT_MENU_ORDER = [
   'folder-1', // dewly
   'folder-5', // RITU
   'folder-4', // SIPD
   'folder-3', // TEMENOS
   'folder-2', // MELLOWAY
+]
+const ARCHIVE_MENU_ORDER = [
   'folder-6', // FITCALC
   'folder-7', // Pet Care +
   'folder-8', // Naver blog
 ]
-const WORK_FOLDERS = HERO_FOLDERS.filter(
-  (item) => item.id !== ABOUT_FOLDER_ID,
-).sort(
-  (a, b) => WORK_MENU_ORDER.indexOf(a.id) - WORK_MENU_ORDER.indexOf(b.id),
-)
+
+const sortByOrder = (ids: string[]) =>
+  HERO_FOLDERS.filter((item) => ids.includes(item.id)).sort(
+    (a, b) => ids.indexOf(a.id) - ids.indexOf(b.id),
+  )
+
+const PROJECT_FOLDERS = sortByOrder(PROJECT_MENU_ORDER)
+const ARCHIVE_FOLDERS = sortByOrder(ARCHIVE_MENU_ORDER)
+
+type OpenMenu = 'project' | 'archive' | null
 
 export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
   const [isHidden, setIsHidden] = useState(false)
   const [isAtTop, setIsAtTop] = useState(true)
-  const [isWorkOpen, setIsWorkOpen] = useState(false)
+  const [openMenu, setOpenMenu] = useState<OpenMenu>(null)
   const [work04Section, setWork04Section] = useState<GlassTheme>('sky')
   const [themedSection, setThemedSection] = useState<GlassTheme>('charcoal')
   const headerRef = useRef<HTMLElement>(null)
-  const menuWrapRef = useRef<HTMLDivElement>(null)
-  const panelRef = useRef<HTMLDivElement>(null)
-  const menuBtnRef = useRef<HTMLButtonElement>(null)
-  const barTopRef = useRef<SVGLineElement>(null)
-  const barMidRef = useRef<SVGLineElement>(null)
-  const barBotRef = useRef<SVGLineElement>(null)
-  const tlRef = useRef<gsap.core.Timeline | null>(null)
-  const isOpenRef = useRef(false)
+  const navRef = useRef<HTMLElement>(null)
+  const projectPanelRef = useRef<HTMLDivElement>(null)
+  const archivePanelRef = useRef<HTMLDivElement>(null)
+  const projectBtnRef = useRef<HTMLButtonElement>(null)
+  const archiveBtnRef = useRef<HTMLButtonElement>(null)
+  const projectTlRef = useRef<gsap.core.Timeline | null>(null)
+  const archiveTlRef = useRef<gsap.core.Timeline | null>(null)
+  const openMenuRef = useRef<OpenMenu>(null)
   const lastScrollYRef = useRef(0)
   const isKv = activeFolderId === null
-  const isWorkActive = WORK_FOLDERS.some((item) => item.id === activeFolderId)
+  const isMenuOpen = openMenu !== null
+  const isProjectActive =
+    PROJECT_FOLDERS.some((item) => item.id === activeFolderId) ||
+    activeFolderId === 'dewly-detail' ||
+    activeFolderId === 'ritu-detail'
+  const isArchiveActive = ARCHIVE_FOLDERS.some(
+    (item) => item.id === activeFolderId,
+  )
 
-  const setMenuOpenState = useCallback((nextOpen: boolean) => {
-    isOpenRef.current = nextOpen
-    setIsWorkOpen(nextOpen)
-    const tl = tlRef.current
-    if (!tl) return
+  const setMenuOpenState = useCallback((nextMenu: OpenMenu) => {
+    const prevMenu = openMenuRef.current
+    if (prevMenu === nextMenu) return
 
-    if (nextOpen) {
-      tl.play()
-    } else {
-      tl.reverse()
+    openMenuRef.current = nextMenu
+    setOpenMenu(nextMenu)
+
+    if (prevMenu === 'project') {
+      projectTlRef.current?.reverse()
+    } else if (prevMenu === 'archive') {
+      archiveTlRef.current?.reverse()
+    }
+
+    if (nextMenu === 'project') {
+      projectTlRef.current?.play()
+    } else if (nextMenu === 'archive') {
+      archiveTlRef.current?.play()
     }
   }, [])
 
   useEffect(() => {
-    const panel = panelRef.current
-    const barTop = barTopRef.current
-    const barMid = barMidRef.current
-    const barBot = barBotRef.current
-    if (!panel || !barTop || !barMid || !barBot) {
+    const projectPanel = projectPanelRef.current
+    const archivePanel = archivePanelRef.current
+    if (!projectPanel || !archivePanel) {
       return
     }
 
-    const links = Array.from(
-      panel.querySelectorAll<HTMLElement>('.site-header__menu-link'),
-    )
+    const buildPanelTimeline = (panel: HTMLElement) => {
+      const links = Array.from(
+        panel.querySelectorAll<HTMLElement>('.site-header__menu-link'),
+      )
+      const tl = gsap.timeline({ paused: true })
+      tl.from(
+        panel,
+        {
+          autoAlpha: 0,
+          yPercent: -10,
+          scale: 0.6,
+          duration: 0.65,
+          transformOrigin: 'top right',
+          ease: 'back.out(1.8)',
+          easeReverse: 'power3.out',
+        },
+        0,
+      ).from(
+        links,
+        {
+          opacity: 0,
+          y: 6,
+          duration: 0.3,
+          ease: 'power2.out',
+          easeReverse: true,
+          stagger: 0.05,
+        },
+        0.12,
+      )
+      return tl
+    }
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ paused: true })
-      tl.to(
-        barMid,
-        { opacity: 0, duration: 0.15, ease: 'power2.in', easeReverse: true },
-        0,
-      )
-        .to(
-          barTop,
-          {
-            attr: { x1: 3, y1: 3, x2: 13, y2: 13 },
-            duration: 0.28,
-            ease: 'power3.inOut',
-          },
-          0,
-        )
-        .to(
-          barBot,
-          {
-            attr: { x1: 13, y1: 3, x2: 3, y2: 13 },
-            duration: 0.28,
-            ease: 'power3.inOut',
-          },
-          0,
-        )
-        .from(
-          panel,
-          {
-            autoAlpha: 0,
-            yPercent: -10,
-            scale: 0.6,
-            duration: 0.8,
-            transformOrigin: 'top right',
-            ease: 'back.out(2)',
-            easeReverse: 'power3.out',
-          },
-          0.08,
-        )
-        .from(
-          links,
-          {
-            opacity: 0,
-            y: 6,
-            duration: 0.32,
-            ease: 'power2.out',
-            easeReverse: true,
-            stagger: 0.05,
-          },
-          0.2,
-        )
-
-      tlRef.current = tl
+      projectTlRef.current = buildPanelTimeline(projectPanel)
+      archiveTlRef.current = buildPanelTimeline(archivePanel)
     })
 
     return () => {
-      tlRef.current = null
+      projectTlRef.current = null
+      archiveTlRef.current = null
       ctx.revert()
     }
   }, [])
 
   useEffect(() => {
-    if (!isWorkOpen) return
+    if (!isMenuOpen) return
 
     const handlePointerDown = (event: MouseEvent) => {
-      if (
-        menuWrapRef.current &&
-        !menuWrapRef.current.contains(event.target as Node)
-      ) {
-        setMenuOpenState(false)
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setMenuOpenState(null)
       }
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setMenuOpenState(false)
-        menuBtnRef.current?.focus()
+        const closingMenu = openMenuRef.current
+        setMenuOpenState(null)
+        if (closingMenu === 'project') {
+          projectBtnRef.current?.focus()
+        } else if (closingMenu === 'archive') {
+          archiveBtnRef.current?.focus()
+        }
       }
     }
 
@@ -171,7 +172,7 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
       window.removeEventListener('mousedown', handlePointerDown)
       window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [isWorkOpen, setMenuOpenState])
+  }, [isMenuOpen, setMenuOpenState])
 
   useLayoutEffect(() => {
     lastScrollYRef.current = window.scrollY
@@ -233,8 +234,8 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
 
       if (currentY > lastScrollYRef.current && currentY > 60) {
         setIsHidden(true)
-        if (isOpenRef.current) {
-          setMenuOpenState(false)
+        if (openMenuRef.current !== null) {
+          setMenuOpenState(null)
         }
       } else if (currentY < lastScrollYRef.current) {
         setIsHidden(false)
@@ -272,8 +273,8 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
       className={`site-header${
         !isKv ? ` site-header--glass site-header--glass-${glassTheme}` : ''
       }${!isKv && isAtTop ? ' site-header--kv-transparent' : ''}${
-        !isKv && isHidden && !isWorkOpen ? ' site-header--hidden' : ''
-      }${isWorkOpen ? ' site-header--menu-open' : ''}`}
+        !isKv && isHidden && !isMenuOpen ? ' site-header--hidden' : ''
+      }${isMenuOpen ? ' site-header--menu-open' : ''}`}
     >
       <div className="site-header__inner">
         <div className="site-header__spacer" aria-hidden="true" />
@@ -282,7 +283,7 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
           type="button"
           className="site-header__brand"
           onClick={() => {
-            if (isOpenRef.current) setMenuOpenState(false)
+            if (openMenuRef.current !== null) setMenuOpenState(null)
             onSelectFolder(null)
             scrollToTop()
           }}
@@ -290,7 +291,11 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
           Jiyoon’s Portfolio
         </button>
 
-        <nav className="site-header__nav" aria-label="Portfolio Navigation">
+        <nav
+          ref={navRef}
+          className="site-header__nav"
+          aria-label="Portfolio Navigation"
+        >
           <button
             type="button"
             className={`site-header__link${
@@ -299,85 +304,54 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
                 : ''
             }`}
             onClick={() => {
-              if (isOpenRef.current) setMenuOpenState(false)
+              if (openMenuRef.current !== null) setMenuOpenState(null)
               onSelectFolder(ABOUT_FOLDER_ID)
             }}
           >
-            About me
+            About
           </button>
 
-          <div ref={menuWrapRef} className="site-header__menu-wrap">
+          <div className="site-header__menu-wrap">
             <button
-              ref={menuBtnRef}
+              ref={projectBtnRef}
               type="button"
-              className={`site-header__hamburger${isWorkOpen ? ' site-header__hamburger--open' : ''}${
-                isWorkActive ? ' site-header__hamburger--active' : ''
+              className={`site-header__link site-header__menu-trigger${
+                isProjectActive ? ' site-header__link--active' : ''
               }`}
               aria-label={
-                isWorkOpen ? 'Close navigation menu' : 'Open navigation menu'
+                openMenu === 'project'
+                  ? 'Close project menu'
+                  : 'Open project menu'
               }
-              aria-expanded={isWorkOpen}
-              aria-controls="site-menu-panel"
+              aria-expanded={openMenu === 'project'}
+              aria-controls="site-project-panel"
               aria-haspopup="menu"
-              onClick={() => setMenuOpenState(!isOpenRef.current)}
+              onClick={() =>
+                setMenuOpenState(
+                  openMenuRef.current === 'project' ? null : 'project',
+                )
+              }
             >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 16 16"
-                fill="none"
-                aria-hidden="true"
-              >
-                <line
-                  ref={barTopRef}
-                  className="site-header__bar"
-                  x1="2"
-                  y1="5"
-                  x2="14"
-                  y2="5"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-                <line
-                  ref={barMidRef}
-                  className="site-header__bar"
-                  x1="2"
-                  y1="8"
-                  x2="14"
-                  y2="8"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-                <line
-                  ref={barBotRef}
-                  className="site-header__bar"
-                  x1="2"
-                  y1="11"
-                  x2="14"
-                  y2="11"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-              </svg>
+              Project
             </button>
 
             <div
-              ref={panelRef}
-              id="site-menu-panel"
+              ref={projectPanelRef}
+              id="site-project-panel"
               className="site-header__panel"
               role="menu"
-              aria-hidden={!isWorkOpen}
+              aria-hidden={openMenu !== 'project'}
             >
-              <nav className="site-header__panel-nav" aria-label="Work Projects">
-                {WORK_FOLDERS.map((folder, index) => (
+              <nav
+                className="site-header__panel-nav"
+                aria-label="Project Pages"
+              >
+                {PROJECT_FOLDERS.map((folder, index) => (
                   <button
                     key={folder.id}
                     type="button"
                     role="menuitem"
-                    tabIndex={isWorkOpen ? 0 : -1}
+                    tabIndex={openMenu === 'project' ? 0 : -1}
                     className={`site-header__menu-link${
                       activeFolderId === folder.id
                         ? ' site-header__menu-link--active'
@@ -385,7 +359,68 @@ export function Header({ activeFolderId, onSelectFolder }: HeaderProps) {
                     }`}
                     onClick={() => {
                       onSelectFolder(folder.id)
-                      setMenuOpenState(false)
+                      setMenuOpenState(null)
+                    }}
+                  >
+                    <span>{folder.label}</span>
+                    <span className="site-header__link-num">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                  </button>
+                ))}
+              </nav>
+            </div>
+          </div>
+
+          <div className="site-header__menu-wrap">
+            <button
+              ref={archiveBtnRef}
+              type="button"
+              className={`site-header__link site-header__menu-trigger${
+                isArchiveActive ? ' site-header__link--active' : ''
+              }`}
+              aria-label={
+                openMenu === 'archive'
+                  ? 'Close archive menu'
+                  : 'Open archive menu'
+              }
+              aria-expanded={openMenu === 'archive'}
+              aria-controls="site-archive-panel"
+              aria-haspopup="menu"
+              onClick={() =>
+                setMenuOpenState(
+                  openMenuRef.current === 'archive' ? null : 'archive',
+                )
+              }
+            >
+              Archive
+            </button>
+
+            <div
+              ref={archivePanelRef}
+              id="site-archive-panel"
+              className="site-header__panel"
+              role="menu"
+              aria-hidden={openMenu !== 'archive'}
+            >
+              <nav
+                className="site-header__panel-nav"
+                aria-label="Archive Pages"
+              >
+                {ARCHIVE_FOLDERS.map((folder, index) => (
+                  <button
+                    key={folder.id}
+                    type="button"
+                    role="menuitem"
+                    tabIndex={openMenu === 'archive' ? 0 : -1}
+                    className={`site-header__menu-link${
+                      activeFolderId === folder.id
+                        ? ' site-header__menu-link--active'
+                        : ''
+                    }`}
+                    onClick={() => {
+                      onSelectFolder(folder.id)
+                      setMenuOpenState(null)
                     }}
                   >
                     <span>{folder.label}</span>

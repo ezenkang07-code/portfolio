@@ -41,8 +41,8 @@
 .work01-hero-section {
   position: relative;
   width: 100%;
-  margin-top: -65px;
-  padding-top: 65px;
+  margin-top: -73px;
+  padding-top: 73px;
   min-height: 100vh;
   overflow: hidden;
   display: flex;
@@ -169,11 +169,6 @@
   height: 28px;
   object-fit: contain;
   user-select: none;
-}
-
-.work01-hero__tool-icon[src='/icon/chat-gpt.svg'],
-.work01-hero__tool-icon[src='/icon/git-hub.svg'] {
-  filter: brightness(0) invert(1);
 }
 
 .work01-hero__bottom {
@@ -904,11 +899,6 @@
   height: 28px;
   object-fit: contain;
   user-select: none;
-}
-
-.work01-hero__tool-icon[src='/icon/chat-gpt.svg'],
-.work01-hero__tool-icon[src='/icon/git-hub.svg'] {
-  filter: brightness(0) invert(1);
 }
 
 .work01-hero__bottom {

@@ -50,15 +50,51 @@ function App() {
     getFolderIdFromHash(),
   )
   const pageRef = useRef<HTMLDivElement>(null)
+  const exitTweenRef = useRef<gsap.core.Tween | null>(null)
+  const pendingFolderRef = useRef<string | null | undefined>(undefined)
 
   const handleSelectFolder = (folderId: string | null) => {
-    if (folderId === activeFolderId) return
-    setActiveFolderId(folderId)
-    window.history.pushState({ folderId }, '', getHashForFolder(folderId))
+    if (folderId === activeFolderId && pendingFolderRef.current === undefined) {
+      return
+    }
+    if (pendingFolderRef.current === folderId) return
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    const pageEl = pageRef.current
+
+    if (prefersReducedMotion || !pageEl) {
+      exitTweenRef.current?.kill()
+      exitTweenRef.current = null
+      pendingFolderRef.current = undefined
+      setActiveFolderId(folderId)
+      window.history.pushState({ folderId }, '', getHashForFolder(folderId))
+      return
+    }
+
+    exitTweenRef.current?.kill()
+    pendingFolderRef.current = folderId
+
+    exitTweenRef.current = gsap.to(pageEl, {
+      opacity: 0,
+      y: -16,
+      duration: 0.28,
+      ease: 'power2.inOut',
+      onComplete: () => {
+        exitTweenRef.current = null
+        pendingFolderRef.current = undefined
+        setActiveFolderId(folderId)
+        window.history.pushState({ folderId }, '', getHashForFolder(folderId))
+      },
+    })
   }
 
   useEffect(() => {
     const handlePopState = (event: PopStateEvent) => {
+      exitTweenRef.current?.kill()
+      exitTweenRef.current = null
+      pendingFolderRef.current = undefined
       const stateFolderId =
         (event.state as { folderId?: string | null } | null)?.folderId ?? null
       setActiveFolderId(stateFolderId ?? getFolderIdFromHash())
@@ -66,6 +102,9 @@ function App() {
 
     window.addEventListener('popstate', handlePopState)
     return () => {
+      exitTweenRef.current?.kill()
+      exitTweenRef.current = null
+      pendingFolderRef.current = undefined
       window.removeEventListener('popstate', handlePopState)
     }
   }, [])
@@ -113,13 +152,18 @@ function App() {
     const pageEl = pageRef.current
     if (!pageEl) return
 
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.set(pageEl, { opacity: 1, y: 0, clearProps: 'transform,opacity' })
+      return
+    }
+
     const tween = gsap.fromTo(
       pageEl,
-      { opacity: 0, y: 18 },
+      { opacity: 0, y: 28 },
       {
         opacity: 1,
         y: 0,
-        duration: 0.45,
+        duration: 0.72,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
       },
