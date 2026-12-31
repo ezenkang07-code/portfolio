@@ -1,3 +1,11 @@
+@media (pointer: fine) {
+  html,
+  body,
+  body * {
+    cursor: none !important;
+  }
+}
+
 .custom-cursor {
   position: fixed;
   top: 0;
@@ -5,19 +13,42 @@
   z-index: 9999;
   pointer-events: none;
   will-change: transform;
+  opacity: 0;
+  transition: opacity 0.16s ease;
 }
 
-.custom-cursor__image {
+.custom-cursor--visible {
+  opacity: 1;
+}
+
+.custom-cursor__pointer {
   display: block;
-  width: 18px;
+  width: 17px;
   height: auto;
+  transform: translate(-2px, -2px);
+  transform-origin: 2px 2px;
+  transition:
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.18s ease;
   user-select: none;
+}
+
+.custom-cursor__pointer--light {
+  filter: brightness(0) invert(1);
+}
+
+.custom-cursor__pointer--interactive {
+  transform: translate(-2px, -2px);
+}
+
+.custom-cursor__pointer--pressed {
+  transform: translate(-2px, -2px) scale(0.9);
 }
 
 .custom-cursor__badge {
   position: absolute;
   left: 24px;
-  top: 2px;
+  top: 6px;
   padding: 3px 15px;
   border-radius: 999px;
   border: 0.7px solid transparent;

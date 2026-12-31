@@ -315,6 +315,7 @@ export function AboutMePage({ onBack: _onBack }: AboutMePageProps = {}) {
 
         {/* Right Row 3 Col 2: Core Skills */}
         <div className="about-cell about-cell--character about-line-top about-line-bottom about-line-right">
+          <span className="about-line-top-bar" aria-hidden="true" />
           <h2 className="about-section-heading">Core Skills</h2>
           <ul className="about-core-skills-list">
             {CORE_SKILLS.map((item) => (
@@ -332,6 +333,7 @@ export function AboutMePage({ onBack: _onBack }: AboutMePageProps = {}) {
 
         {/* Right Row 3 Col 3: Education */}
         <div className="about-cell about-cell--experience about-line-top about-line-bottom">
+          <span className="about-line-top-bar" aria-hidden="true" />
           <h2 className="about-section-heading">Education</h2>
           <ul className="about-timeline-list">
             {EDUCATIONS.map((item) => (

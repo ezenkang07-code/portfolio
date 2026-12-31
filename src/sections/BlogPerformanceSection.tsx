@@ -220,8 +220,9 @@ export function BlogPerformanceSection() {
             },
           )
 
-          featuredTags.forEach((tag, idx) => {
-            if (window.innerWidth > 1120) {
+          const mm = gsap.matchMedia()
+          mm.add('(min-width: 1121px)', () => {
+            featuredTags.forEach((tag, idx) => {
               gsap.to(tag, {
                 y: idx % 2 === 0 ? -8 : 8,
                 duration: 2.6 + (idx % 3) * 0.4,
@@ -230,7 +231,7 @@ export function BlogPerformanceSection() {
                 yoyo: true,
                 ease: 'sine.inOut',
               })
-            }
+            })
           })
         }
 
