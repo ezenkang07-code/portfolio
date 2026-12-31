@@ -82,6 +82,23 @@
   filter: brightness(0) invert(1);
 }
 
+@media (max-width: 768px) {
+  .kv-email {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    transform: translateY(100%);
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .kv-email.is-open {
+    transform: translateY(0);
+  }
+}
+
 @media (max-width: 600px) {
   .kv-email {
     padding: 96px var(--page-gutter) 28px;

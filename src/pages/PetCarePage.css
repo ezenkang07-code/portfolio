@@ -381,8 +381,8 @@
   padding: 56px var(--page-gutter) 48px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
   gap: 32px;
 }
 
@@ -397,7 +397,7 @@
 .petcare-coupang__media {
   width: 100%;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .petcare-coupang__img {
@@ -577,7 +577,7 @@
 }
 
 .petcare-detail__desc {
-  font-family: 'Pretendard', sans-serif;
+  font-family: 'Noto Sans KR', sans-serif;
   font-size: 17px;
   font-weight: 500;
   line-height: 1.75;
@@ -686,7 +686,14 @@
     padding: 40px var(--page-gutter) 28px;
   }
 
+  .petcare-tour__right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
   .petcare-tour__openapi {
+    order: -1;
     align-self: flex-start;
     max-width: min(320px, 100%);
   }
@@ -697,23 +704,35 @@
 
   .petcare-vibe__stage {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
   }
 
   .petcare-vibe__copy {
-    order: -1;
+    order: 1;
+    word-break: keep-all;
   }
 
-  .petcare-vibe__left,
+  .petcare-vibe__copy br {
+    display: none;
+  }
+
   .petcare-vibe__right {
+    order: 2;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: center;
-    gap: 20px;
+    gap: 12px;
+  }
+
+  .petcare-vibe__left {
+    order: 3;
+    flex-direction: row;
+    justify-content: center;
   }
 
   .petcare-vibe__card {
     max-width: min(240px, 46vw);
+    width: 100%;
   }
 
   .petcare-vibe__card--2,

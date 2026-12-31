@@ -60,16 +60,35 @@ export function HeroSection({ onSelectFolder }: HeroSectionProps) {
         '-=0.45',
       )
 
-      floats.forEach((floatEl, idx) => {
-        gsap.to(floatEl, {
-          y: idx % 2 === 0 ? -15 : -19,
-          x: idx % 2 === 0 ? 8 : -8,
-          rotation: idx % 2 === 0 ? 3.5 : -3.5,
-          duration: 2.2 + (idx % 4) * 0.25,
-          delay: 0.15 + (idx % 4) * 0.2,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
+      const mm = gsap.matchMedia()
+
+      mm.add('(min-width: 769px)', () => {
+        floats.forEach((floatEl, idx) => {
+          gsap.to(floatEl, {
+            y: idx % 2 === 0 ? -15 : -19,
+            x: idx % 2 === 0 ? 8 : -8,
+            rotation: idx % 2 === 0 ? 3.5 : -3.5,
+            duration: 2.2 + (idx % 4) * 0.25,
+            delay: 0.15 + (idx % 4) * 0.2,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+          })
+        })
+      })
+
+      mm.add('(max-width: 768px)', () => {
+        floats.forEach((floatEl, idx) => {
+          gsap.to(floatEl, {
+            y: idx % 2 === 0 ? -5 : -6,
+            x: idx % 2 === 0 ? 2 : -2,
+            rotation: idx % 2 === 0 ? 1.2 : -1.2,
+            duration: 2.8 + (idx % 4) * 0.3,
+            delay: 0.15 + (idx % 4) * 0.2,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+          })
         })
       })
     }, sectionEl)
@@ -105,6 +124,10 @@ export function HeroSection({ onSelectFolder }: HeroSectionProps) {
   }
 
   const handleScrollDown = () => {
+    if (window.matchMedia('(max-width: 768px)').matches) {
+      window.dispatchEvent(new CustomEvent('portfolio-mobile-footer-toggle'))
+      return
+    }
     const emailSection = document.querySelector('.kv-email')
     emailSection?.scrollIntoView({ behavior: 'smooth' })
   }

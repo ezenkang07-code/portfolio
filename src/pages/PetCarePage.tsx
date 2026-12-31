@@ -617,7 +617,7 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
                 force3D: true,
                 scrollTrigger: {
                   trigger: detailSection,
-                  start: 'top 60%',
+                  start: 'top 85%',
                   once: true,
                 },
               },
@@ -638,7 +638,7 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: '.petcare-detail-mockup',
-                start: 'top 60%',
+                start: 'top 90%',
                 once: true,
               },
             },
@@ -648,17 +648,15 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
         if (bottomActions) {
           gsap.fromTo(
             bottomActions,
-            { y: 30, scale: 0.94, opacity: 0 },
+            { y: 18 },
             {
               y: 0,
-              scale: 1,
-              opacity: 1,
-              duration: 0.75,
+              duration: 0.65,
               ease: 'power3.out',
-              clearProps: 'transform,opacity',
+              clearProps: 'transform',
               scrollTrigger: {
-                trigger: bottomActions,
-                start: 'top 90%',
+                trigger: '.petcare-detail-mockup',
+                start: 'top 92%',
                 once: true,
               },
             },
@@ -692,21 +690,58 @@ export function PetCarePage({ onBack: _onBack }: PetCarePageProps) {
     }
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline()
+      const mm = gsap.matchMedia()
 
-      stepEls.forEach((stepEl, index) => {
-        const startTime = index * 0.32
-        tl.fromTo(
-          stepEl,
-          { opacity: 0, scale: 0.72 },
-          {
-            opacity: 0.9,
-            scale: 1,
-            duration: 0.28,
-            ease: 'back.out(1.7)',
+      mm.add('(min-width: 821px)', () => {
+        const tl = gsap.timeline()
+
+        stepEls.forEach((stepEl, index) => {
+          const startTime = index * 0.32
+          tl.fromTo(
+            stepEl,
+            { opacity: 0, scale: 0.72 },
+            {
+              opacity: 0.9,
+              scale: 1,
+              duration: 0.28,
+              ease: 'back.out(1.7)',
+            },
+            startTime,
+          )
+        })
+      })
+
+      mm.add('(max-width: 820px)', () => {
+        const topDownSteps = [...stepEls].reverse()
+        topDownSteps.forEach((stepEl, i) => {
+          const origIdx = stepEls.length - 1 - i
+          gsap.set(stepEl, {
+            opacity: 0,
+            scale: 0.72,
+            rotation: PAW_STEPS[origIdx].rotate + 180,
+          })
+        })
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: trailEl,
+            start: 'top 78%',
+            once: true,
           },
-          startTime,
-        )
+        })
+
+        topDownSteps.forEach((stepEl, index) => {
+          tl.to(
+            stepEl,
+            {
+              opacity: 0.9,
+              scale: 1,
+              duration: 0.28,
+              ease: 'back.out(1.7)',
+            },
+            index * 0.24,
+          )
+        })
       })
     }, trailEl)
 
