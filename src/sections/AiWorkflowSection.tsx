@@ -101,6 +101,58 @@ export function AiWorkflowSection() {
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
+    const restorers: Array<() => void> = []
+
+    const splitTextIntoChars = (el: Element): HTMLSpanElement[] => {
+      const originalHtml = el.innerHTML
+      const originalAriaLabel = el.getAttribute('aria-label')
+      el.setAttribute(
+        'aria-label',
+        (el.textContent ?? '').replace(/\s+/g, ' ').trim(),
+      )
+      restorers.push(() => {
+        el.innerHTML = originalHtml
+        if (originalAriaLabel === null) {
+          el.removeAttribute('aria-label')
+        } else {
+          el.setAttribute('aria-label', originalAriaLabel)
+        }
+      })
+
+      const chars: HTMLSpanElement[] = []
+
+      const appendSplitNodes = (parent: Node, target: Node) => {
+        parent.childNodes.forEach((node) => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            const text = (node.textContent ?? '').replace(/\s+/g, ' ')
+            for (const ch of text) {
+              const span = document.createElement('span')
+              span.textContent = ch === ' ' ? '\u00A0' : ch
+              span.setAttribute('aria-hidden', 'true')
+              span.style.display = 'inline-block'
+              span.style.opacity = '0'
+              target.appendChild(span)
+              chars.push(span)
+            }
+          } else if (node.nodeType === Node.ELEMENT_NODE) {
+            const elNode = node as Element
+            if (elNode.tagName === 'BR') {
+              target.appendChild(elNode.cloneNode(false))
+            } else {
+              const cloned = elNode.cloneNode(false)
+              appendSplitNodes(elNode, cloned)
+              target.appendChild(cloned)
+            }
+          }
+        })
+      }
+
+      const fragment = document.createDocumentFragment()
+      appendSplitNodes(el, fragment)
+      el.replaceChildren(fragment)
+      return chars
+    }
+
     const ctx = gsap.context(() => {
       const headerEls = sectionEl.querySelectorAll<HTMLElement>(
         '.ai-workflow__title, .ai-workflow__subtitle',
@@ -145,10 +197,37 @@ export function AiWorkflowSection() {
           },
         )
       }
+
+      const closingEl = sectionEl.querySelector<HTMLElement>(
+        '.ai-workflow__closing',
+      )
+      if (closingEl) {
+        const chars = splitTextIntoChars(closingEl)
+        if (chars.length > 0) {
+          gsap.fromTo(
+            chars,
+            { opacity: 0, y: '1.5rem', force3D: true },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.4,
+              stagger: 0.02,
+              ease: 'power2.out',
+              force3D: true,
+              scrollTrigger: {
+                trigger: closingEl,
+                start: 'top 85%',
+                once: true,
+              },
+            },
+          )
+        }
+      }
     }, sectionEl)
 
     return () => {
       ctx.revert()
+      restorers.forEach((restore) => restore())
     }
   }, [])
 
@@ -185,23 +264,6 @@ export function AiWorkflowSection() {
 
             <div className="ai-pillar-card__top">
               <h3 className="ai-pillar-card__title">{card.title}</h3>
-
-              <svg
-                className="ai-pillar-card__orbit"
-                viewBox="0 0 240 96"
-                fill="none"
-                aria-hidden="true"
-              >
-                <ellipse
-                  cx="120"
-                  cy="48"
-                  rx="114"
-                  ry="34"
-                  transform="rotate(6 120 48)"
-                  stroke="currentColor"
-                  strokeWidth="1"
-                />
-              </svg>
             </div>
 
             <ul className="ai-pillar-card__list">
@@ -236,6 +298,15 @@ export function AiWorkflowSection() {
           </article>
         ))}
       </div>
+
+      <p className="ai-workflow__closing">
+        AI는 결과물을 대신 만들어주는 도구가 아니라,{' '}
+        <strong>아이디어를 더 빠르게 검증하고 완성도를 높이는 파트너</strong>
+        입니다.
+        <br />
+        반복 작업과 시행착오를 줄인 만큼, 기획 의도와 디자인의 디테일에 더 깊이
+        집중하고 있습니다.
+      </p>
     </section>
   )
 }
