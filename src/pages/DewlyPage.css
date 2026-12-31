@@ -942,7 +942,7 @@
   }
 
   .dewly-story__right {
-    padding: 16px var(--page-gutter) 56px;
+    display: none;
   }
 
   .dewly-hero-section {
@@ -951,6 +951,7 @@
 
   .dewly-detail__inner {
     padding: 64px var(--page-gutter);
+    gap: 56px;
   }
 
   .dewly-brand-guide__grid {
@@ -961,6 +962,11 @@
   .dewly-color-graphic__grid {
     grid-template-columns: 1fr;
     gap: 48px;
+  }
+
+  .dewly-color-layout {
+    max-width: 248px;
+    gap: 18px;
   }
 
   .dewly-brand-guide__left {

@@ -16,6 +16,12 @@
   user-select: none;
 }
 
+@media (max-width: 820px) {
+  body.is-subpage .site-footer {
+    display: none;
+  }
+}
+
 @media (max-width: 768px) {
   .site-footer {
     right: 20px;

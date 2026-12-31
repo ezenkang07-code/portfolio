@@ -6,6 +6,8 @@ import './KvEmailSection.css'
 gsap.registerPlugin(ScrollTrigger)
 
 const CONTACT_EMAIL = 'kangjy0320@naver.com'
+const BLOG_URL = 'https://blog.naver.com/eomandahn77'
+const INSTAGRAM_URL = 'https://www.instagram.com/kkeeyux/'
 
 export function KvEmailSection() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -68,6 +70,43 @@ export function KvEmailSection() {
       >
         {CONTACT_EMAIL}
       </button>
+
+      <div className="kv-email__bottom">
+        <p className="kv-email__copyright">
+          © copyright KANGJIYOON. All Right Reserved.
+        </p>
+
+        <div className="kv-email__socials" aria-label="소셜 링크">
+          <a
+            href={BLOG_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="kv-email__social-link"
+            aria-label="Naver Blog"
+          >
+            <img
+              src="/icon/footer-blog.svg"
+              alt=""
+              className="kv-email__social-icon"
+              draggable={false}
+            />
+          </a>
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="kv-email__social-link"
+            aria-label="Instagram"
+          >
+            <img
+              src="/icon/footer-insta.svg"
+              alt=""
+              className="kv-email__social-icon"
+              draggable={false}
+            />
+          </a>
+        </div>
+      </div>
     </section>
   )
 }

@@ -2,7 +2,7 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  padding: 140px 24px 110px;
+  padding: 140px var(--page-gutter) 36px;
   border-top-left-radius: clamp(40px, 6vw, 84px);
   border-top-right-radius: clamp(40px, 6vw, 84px);
   overflow: hidden;
@@ -11,7 +11,8 @@
   background-size: 20px 20px;
   background-attachment: fixed;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
 }
 
 .kv-email__link {
@@ -31,4 +32,69 @@
   text-decoration: none;
   word-break: break-all;
   cursor: pointer;
+}
+
+.kv-email__bottom {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin-top: clamp(72px, 8vw, 112px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.kv-email__copyright {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.kv-email__socials {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.kv-email__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  opacity: 0.82;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.kv-email__social-link:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.kv-email__social-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+@media (max-width: 600px) {
+  .kv-email {
+    padding: 96px var(--page-gutter) 28px;
+  }
+
+  .kv-email__bottom {
+    margin-top: 56px;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .kv-email__copyright {
+    font-size: 12px;
+  }
 }

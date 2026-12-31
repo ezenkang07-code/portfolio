@@ -928,7 +928,7 @@
   }
 
   .work04-story__right {
-    padding: 16px var(--page-gutter) 56px;
+    display: none;
   }
 
   .work04-hero-section {
@@ -937,6 +937,7 @@
 
   .work04-detail__inner {
     padding: 64px var(--page-gutter);
+    gap: 56px;
   }
 
   .work04-brand-guide__grid {
@@ -947,6 +948,11 @@
   .work04-color-graphic__grid {
     grid-template-columns: 1fr;
     gap: 48px;
+  }
+
+  .work04-color-layout {
+    max-width: 248px;
+    gap: 18px;
   }
 
   .work04-brand-guide__left {

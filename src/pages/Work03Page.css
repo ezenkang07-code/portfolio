@@ -792,8 +792,8 @@
 
 @media (max-width: 820px) {
   .work03-detail__inner {
-    padding: 64px var(--page-gutter) 88px;
-    gap: 112px;
+    padding: 64px var(--page-gutter);
+    gap: 56px;
   }
 
   .work03-brand-guide__grid {
@@ -817,8 +817,13 @@
     gap: 32px;
   }
 
+  .work03-package__visual {
+    justify-content: center;
+  }
+
   .work03-package__media {
     height: clamp(270px, 72vw, 330px);
+    justify-content: center;
     gap: clamp(8px, 2vw, 16px);
   }
 

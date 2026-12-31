@@ -124,6 +124,7 @@ function App() {
   const isDetailViewer = isRituDetail || isDewlyDetail
 
   useEffect(() => {
+    document.body.classList.toggle('is-subpage', activeFolderId !== null)
     document.body.classList.toggle('is-dewly', isDewly)
     document.body.classList.toggle('is-work-01', isWork01)
     document.body.classList.toggle('is-work-02', isWork02)
@@ -134,6 +135,7 @@ function App() {
     document.body.classList.toggle('is-about-me', isAboutMe)
     document.body.classList.toggle('is-ritu-detail', isDetailViewer)
     return () => {
+      document.body.classList.remove('is-subpage')
       document.body.classList.remove('is-dewly')
       document.body.classList.remove('is-work-01')
       document.body.classList.remove('is-work-02')
@@ -144,7 +146,7 @@ function App() {
       document.body.classList.remove('is-about-me')
       document.body.classList.remove('is-ritu-detail')
     }
-  }, [isDewly, isWork01, isWork02, isWork03, isWork04, isFitcalc, isPetCare, isAboutMe, isDetailViewer])
+  }, [activeFolderId, isDewly, isWork01, isWork02, isWork03, isWork04, isFitcalc, isPetCare, isAboutMe, isDetailViewer])
 
   useEffect(() => {
     scrollToTop()

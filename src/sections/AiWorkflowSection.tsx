@@ -125,14 +125,29 @@ export function AiWorkflowSection() {
         parent.childNodes.forEach((node) => {
           if (node.nodeType === Node.TEXT_NODE) {
             const text = (node.textContent ?? '').replace(/\s+/g, ' ')
-            for (const ch of text) {
-              const span = document.createElement('span')
-              span.textContent = ch === ' ' ? '\u00A0' : ch
-              span.setAttribute('aria-hidden', 'true')
-              span.style.display = 'inline-block'
-              span.style.opacity = '0'
-              target.appendChild(span)
-              chars.push(span)
+            const tokens = text.split(/( )/)
+            for (const token of tokens) {
+              if (!token) continue
+              if (token === ' ') {
+                target.appendChild(document.createTextNode(' '))
+                continue
+              }
+
+              const wordSpan = document.createElement('span')
+              wordSpan.style.display = 'inline-block'
+              wordSpan.style.whiteSpace = 'nowrap'
+
+              for (const ch of token) {
+                const span = document.createElement('span')
+                span.textContent = ch
+                span.setAttribute('aria-hidden', 'true')
+                span.style.display = 'inline-block'
+                span.style.opacity = '0'
+                wordSpan.appendChild(span)
+                chars.push(span)
+              }
+
+              target.appendChild(wordSpan)
             }
           } else if (node.nodeType === Node.ELEMENT_NODE) {
             const elNode = node as Element
@@ -300,12 +315,18 @@ export function AiWorkflowSection() {
       </div>
 
       <p className="ai-workflow__closing">
-        AI는 결과물을 대신 만들어주는 도구가 아니라,{' '}
-        <strong>아이디어를 더 빠르게 검증하고 완성도를 높이는 파트너</strong>
+        AI는 결과물을 대신 만들어주는 도구가 아니라,
+        <br className="ai-workflow__br-mobile" />{' '}
+        <strong>
+          아이디어를 더 빠르게 검증하고 완성도를 높이는
+          <br className="ai-workflow__br-mobile" /> 파트너
+        </strong>
         입니다.
-        <br />
-        반복 작업과 시행착오를 줄인 만큼, 기획 의도와 디자인의 디테일에 더 깊이
-        집중하고 있습니다.
+        <br className="ai-workflow__br-desktop" /> 반복 작업과 시행착오를 줄인
+        만큼,
+        <br className="ai-workflow__br-mobile" /> 기획 의도와 디자인의 디테일에
+        더 깊이
+        <br className="ai-workflow__br-mobile" /> 집중하고 있습니다.
       </p>
     </section>
   )

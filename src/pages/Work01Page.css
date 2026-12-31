@@ -917,6 +917,7 @@
 
   .work01-detail__inner {
     padding: 64px var(--page-gutter);
+    gap: 56px;
   }
 
   .work01-brand-guide__grid {
@@ -938,6 +939,11 @@
     font-size: 12.5px;
   }
 
+  .work01-fleet {
+    padding-top: 44px;
+    border-top: 1px solid rgba(226, 232, 240, 0.22);
+  }
+
   .work01-fleet__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 20px;
@@ -949,11 +955,27 @@
   }
 
   .work01-story__left {
+    min-width: 0;
+    width: 100%;
     padding: 56px var(--page-gutter);
   }
 
+  .work01-story__stanza {
+    overflow-wrap: break-word;
+  }
+
   .work01-story__right {
+    min-width: 0;
+    width: 100%;
     padding: 16px var(--page-gutter) 56px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .work01-story__orbit {
+    width: min(320px, 78vw);
+    margin: 0 auto;
   }
 
   .work01-service__inner {
@@ -964,5 +986,9 @@
   .work01-service__row--event {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+
+  .work01-service__row--event .work01-service__media-col {
+    order: -1;
   }
 }

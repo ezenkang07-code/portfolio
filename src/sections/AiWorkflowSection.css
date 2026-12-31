@@ -196,6 +196,14 @@
   color: #111111;
 }
 
+.ai-workflow__br-mobile {
+  display: none;
+}
+
+.ai-workflow__br-desktop {
+  display: inline;
+}
+
 @media (max-width: 980px) {
   .ai-pillar-grid {
     grid-template-columns: 1fr;
@@ -210,5 +218,19 @@
 @media (max-width: 600px) {
   .ai-workflow {
     padding: 56px var(--page-gutter) 80px;
+  }
+
+  .ai-workflow__closing {
+    font-size: 14px;
+    line-height: 1.75;
+    max-width: 100%;
+  }
+
+  .ai-workflow__br-mobile {
+    display: inline;
+  }
+
+  .ai-workflow__br-desktop {
+    display: none;
   }
 }
