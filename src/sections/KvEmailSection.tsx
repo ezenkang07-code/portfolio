@@ -21,7 +21,7 @@ export function KvEmailSection() {
   }, [isMobileOpen])
 
   const handleCopyEmail = (event: MouseEvent<HTMLButtonElement>) => {
-    navigator.clipboard?.writeText(CONTACT_EMAIL).catch(() => {})
+    navigator.clipboard?.writeText(CONTACT_EMAIL).catch(() => { })
     window.dispatchEvent(
       new CustomEvent('portfolio-email-copied', {
         detail: { x: event.clientX, y: event.clientY },
